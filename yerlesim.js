@@ -11,7 +11,7 @@ const S=new T.Scene,kam=new T.PerspectiveCamera(40,1,.5,1500);
 let top_=1,inen=0;
 const ilerle=()=>{$('yb').style.width=Math.min(100,inen/top_*100)+'%'};
 async function iki_(){const[x,y]=(await Promise.all([al("v/model_a.txt",1),al("v/model_b.txt",1)])).map(q=>new Uint8Array(q)),u=new Uint8Array(x.length+y.length);u.set(x);u.set(y,x.length);return u.buffer}
-async function al(u,say){const q=await fetch(u+'?s=20261224c');if(!q.ok)throw Error(u+' '+q.status);
+async function al(u,say){const q=await fetch(u+'?s=20261224d');if(!q.ok)throw Error(u+' '+q.status);
   if(!say||!q.body?.getReader){const b=await q.arrayBuffer();if(say){inen+=b.byteLength;ilerle()}return b}
   const o=q.body.getReader(),p=[];let n=0;for(;;){const{done,value}=await o.read();if(done)break;p.push(value);n+=value.length;inen+=value.length;ilerle()}
   const b=new Uint8Array(n);let k=0;for(const x of p){b.set(x,k);k+=x.length}return b.buffer}

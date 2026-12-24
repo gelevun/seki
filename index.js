@@ -1,4 +1,4 @@
-import {baslat,M_} from './motor.js?s=20261224c';
+import {baslat,M_} from './motor.js?s=20261224d';
 {
 const $=i=>document.getElementById(i),kok=document.documentElement,lim=M_.lim,az=M_.az;
 // ---------- acilis: logonun yarigindan iceri ----------
@@ -18,7 +18,7 @@ function duraklar(){const e=M_.villalar.find(v=>v.id===4),z=e.z0,ex=29.75,ey=33.
    {s:0.55,hx:ex+6.6,hy:z+3.5,hz:ey+8.7,a:0,e:.10,u:40,f:36,g:1,d:{u:46,f:44}},
    {s:1,hx:ex+6.6,hy:z+3.5,hz:ey+8.7,a:-.16,e:.13,u:29,f:36,g:1,kx:.13,d:{u:35,f:46,ky:.13}},
    {s:1.35,hx:ex+6.6,hy:z+3.5,hz:ey+8.7,a:-.24,e:.15,u:28,f:36,g:1,kx:.13,d:{u:34,f:46,ky:.13}},
-   {s:2,hx:51,hy:0,hz:31,a:-.04,e:.66,u:122,f:36,g:1,kx:-.03,ky:.17,d:{hx:44,hz:20,a:-.9,e:.9,u:186,f:46,ky:.135}},
+   {s:2,hx:51,hy:0,hz:31,a:-.04,e:.66,u:122,f:36,g:1,kx:-.03,ky:.17,d:{hx:42.6,hz:20.6,a:-.9,e:.9,u:188,f:46,ky:.135}},
    {s:3,hx:ex+7.0,hy:z+3.9,hz:ey+8.7,a:.12,e:.035,u:15.5,f:40,g:1,kx:-.15,d:{hx:ex+7.2,u:17,f:50,ky:.12}},
    {s:3.3,hx:ex+7.0,hy:z+4.1,hz:ey+8.7,a:.02,e:.05,u:15,f:40,g:1,kx:-.15,d:{hx:ex+7.2,u:17,f:50,ky:.12}},
    {s:4,hx:ex+4.6,hy:z+1.5,hz:ey+12.0,a:-.80,e:.17,u:15,f:44,g:1,kx:-.15,d:{hx:ex+5.2,hy:z+1.2,a:-.92,e:.26,u:20,f:54,ky:.13}},
@@ -42,7 +42,7 @@ const G={ust:{acik:0},zemin:{acik:0},kapi:{acik:0}};
 function etiketler(){const e=M_.villalar.find(v=>v.id===4),k=(g,t,x,y,h,kc,s='m2')=>{const el=document.createElement('span');el.className=s+(kc?' kc':'');el.innerHTML=t;$('et').append(el);M_.ISARET.push({el,p:[x,h,y],grup:G[g]});(G[g].els??=[]).push(el)};
   for(const[t,x,y,c]of[['16,8 m²',255,190],['4,3',645,150,1],['4,6',822,150,1],['14 m²',700,372],['11,6 m²',290,560],['3,6',105,775,1],['4,4',105,1010,1],['17 m²',395,905],['12 m²',715,650],['15,4 m²',1030,880],['3,4',1115,545,1]])k('ust',t,29.75+x/100,33.6+y/100,e.z0+4.6,c);
   for(const[t,x,y,c]of[['14,6 m²',300,170],['3,2',115,385,1],['2,4',290,385,1],['4,1',741,230,1],['12 m²',700,372],['31 m²',300,770],['10 m²',722,690],['13,2 m²',1050,640]])k('zemin',t,29.75+x/100,33.6+y/100,e.z0+1.1,c);
-  for(const[i,x,y]of[[1,3.6,45.8],[2,5.4,29.2],[3,19.6,8.1],[4,44.6,47.4],[5,37.9,8.1],[6,71,35.2],[7,53.4,6.8],[8,82.1,30],[9,104.4,9]]){const v=M_.villalar.find(v=>v.id===i);k('kapi',`<svg viewBox="0 0 20 24"><path d="M2 23V2H15V23M15 23H18M2 23H0M11.4 12.5V13.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>${i}`,x,y,v.z0+2.2,0,'kp')}}
+  for(const[i,x,y]of[[1,3.4,46.9],[2,5.2,30.2],[3,7.1,11.8],[4,44,47.6],[5,44.5,8.7],[6,69.8,35.3],[7,53.6,5.6],[8,78.1,31.3],[9,104.8,10.1]]){const v=M_.villalar.find(v=>v.id===i);k('kapi',`<svg viewBox="0 0 20 24"><path d="M2 23V2H15V23M15 23H18M2 23H0M11.4 12.5V13.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>${i}`,x,y,v.z0+2.2,0,'kp')}}
 const ac=(g,a)=>{if(G[g].acik===a)return;G[g].acik=a;for(const e of G[g].els??[])e.classList.toggle('acik',!!a)};
 // ---------- iceri ----------
 let icte=false;const eski=$('eski'),cv=$('c');
