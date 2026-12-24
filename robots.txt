@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://seki.live/sitemap.xml
