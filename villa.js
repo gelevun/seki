@@ -5,9 +5,9 @@ const az=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const telefon=matchMedia('(pointer:coarse)').matches&&Math.min(screen.width,screen.height)<900;
 const PANO=[
  {id:'galeri',ad:'Yemek alanı ve galeri',p:[7.2,1.6,5.4],yon:0,egim:-.03},
- {id:'salon',ad:'Salon',p:[4.25,1.55,7.25],yon:.95,egim:-.02},
+ {id:'salon',ad:'Salon',p:[4.35,1.55,6.4],yon:.72,egim:-.02},
  {id:'ust',ad:'Üst kat',p:[7.2,5.1,3.95],yon:0,egim:-.16},
- {id:'yatak',ad:'Yatak odası',p:[2.75,5.05,9.5],yon:-.72,egim:-.12},
+ {id:'yatak',ad:'Yatak odası',p:[2.75,5.05,9.2],yon:-.72,egim:-.12},
  {id:'havuz',ad:'Havuz başı, akşam',p:[9.3,1.6,20.2],yon:2.75,egim:.03,aks:1}];
 // yayina hazir olan 360 kareler ve isik halleri
 const HAZIR=['galeri','salon','ust','yatak','havuz'],AKSAM=true;for(let i=PANO.length;i--;)if(!HAZIR.includes(PANO[i].id))PANO.splice(i,1);if(!AKSAM)$('isik').hidden=true;if(!PANO.length)$('yer').hidden=true;
@@ -19,7 +19,7 @@ const S=new T.Scene,kam=new T.PerspectiveCamera(40,1,.1,900);
 let top_=1,inen=0;
 const ilerle=()=>{$('yb').style.width=Math.min(100,inen/top_*100)+'%'};
 async function iki_(){const[x,y]=(await Promise.all([al("v/model_a.txt",1),al("v/model_b.txt",1)])).map(q=>new Uint8Array(q)),u=new Uint8Array(x.length+y.length);u.set(x);u.set(y,x.length);return u.buffer}
-async function al(u,say){const q=await fetch(u+'?s=20261224d');if(!q.ok)throw Error(u+' '+q.status);
+async function al(u,say){const q=await fetch(u+'?s=20261224e');if(!q.ok)throw Error(u+' '+q.status);
   if(!say||!q.body?.getReader){const b=await q.arrayBuffer();if(say){inen+=b.byteLength;ilerle()}return b}
   const o=q.body.getReader(),p=[];let n=0;for(;;){const{done,value}=await o.read();if(done)break;p.push(value);n+=value.length;inen+=value.length;ilerle()}
   const b=new Uint8Array(n);let k=0;for(const x of p){b.set(x,k);k+=x.length}return b.buffer}
@@ -124,7 +124,7 @@ w=instanceMatrix*w;
 w=modelMatrix*w;
 gl_Position=projectionMatrix*viewMatrix*w;}`,f:`uniform vec3 r[2];varying float t_;void main(){gl_FragColor=vec4(t_<.5?r[0]:r[1],1.);}`}));
   // aksam lamba parlamasi
-  const LP=[];for(const[x,y,z]of[[7,2.45,6.3],[7.35,1.85,6.95],[7.1,2.8,7.6]])LP.push(x,y,z,.95);for(const[x,z]of[[9.4,9.7],[10.45,9.7],[11.5,9.7],[1.2,11.2],[2.9,11.2],[4.6,11.2]])LP.push(x,3.13,z,.38);
+  const LP=[];for(const[x,y,z]of[[7,2.45,6.3],[7.35,1.85,6.95],[7.1,2.8,7.6]])LP.push(x,y,z,.95);for(const[x,z]of[[9.4,9.9],[10.45,9.9],[11.5,9.9],[1.2,11.85],[2.9,11.85],[4.6,11.85]])LP.push(x,3.13,z,.38);
   const pg=new T.InstancedBufferGeometry;pg.setAttribute('position',new T.BufferAttribute(new Float32Array([-1,-1,0,1,-1,0,1,1,0,-1,1,0]),3));pg.setIndex([0,1,2,0,2,3]);const h=[];for(const dx of[0,-18.25,18.25])for(let i=0;i<LP.length;i+=4)h.push(LP[i]+dx,LP[i+1],LP[i+2],LP[i+3]);pg.setAttribute('a1',new T.InstancedBufferAttribute(new Float32Array(h),4));pg.instanceCount=h.length/4;
   parlak=new T.Mesh(pg,M({v:`attribute vec4 a1;varying vec2 q_;void main(){q_=position.xy;vec4 v=viewMatrix*vec4(a1.xyz,1.);v.xy+=position.xy*a1.w;v.z+=.25;gl_Position=projectionMatrix*v;}`,f:`varying vec2 q_;void main(){float d=length(q_);float a=pow(max(1.-d,0.),2.6);gl_FragColor=vec4(vec3(1.,.72,.42)*a*.42,0.);}`,o:{transparent:true,depthWrite:false,blending:T.CustomBlending,blendSrc:T.OneFactor,blendDst:T.OneFactor}}));parlak.frustumCulled=false;parlak.renderOrder=5;parlak.visible=false;sahneler.add(parlak);
   const gk=new T.Mesh(new T.SphereGeometry(10,48,32),gokM);gk.frustumCulled=false;gk.renderOrder=-2;sahneler.add(gk);

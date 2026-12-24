@@ -11,7 +11,7 @@ const S=new T.Scene,kam=new T.PerspectiveCamera(40,1,.5,1500);
 let top_=1,inen=0;
 const ilerle=()=>{};
 async function iki_(){const[x,y]=(await Promise.all([al("v/model_a.txt",1),al("v/model_b.txt",1)])).map(q=>new Uint8Array(q)),u=new Uint8Array(x.length+y.length);u.set(x);u.set(y,x.length);return u.buffer}
-async function al(u,say){const q=await fetch(u+'?s=20261224d');if(!q.ok)throw Error(u+' '+q.status);
+async function al(u,say){const q=await fetch(u+'?s=20261224e');if(!q.ok)throw Error(u+' '+q.status);
   if(!say||!q.body?.getReader){const b=await q.arrayBuffer();if(say){inen+=b.byteLength;ilerle()}return b}
   const o=q.body.getReader(),p=[];let n=0;for(;;){const{done,value}=await o.read();if(done)break;p.push(value);n+=value.length;inen+=value.length;ilerle()}
   const b=new Uint8Array(n);let k=0;for(const x of p){b.set(x,k);k+=x.length}return b.buffer}
@@ -91,7 +91,7 @@ function kur(){
   const sp=[],si=[];YJ.havuz.forEach(([a,b,c,d,z],i)=>{const h=z-.13;sp.push(a,h,d,c,h,d,c,h,b,a,h,b);si.push(...[0,1,2,0,2,3].map(v=>v+i*4))});const sg=new T.BufferGeometry;sg.setAttribute('position',new T.BufferAttribute(new Float32Array(sp),3));sg.setIndex(si);const sm=new T.Mesh(sg,suM);sm.renderOrder=3;sm.frustumCulled=false;sahneler.add(sm);
   const cm=(k,o)=>{const q=ar(k),f=new Float32Array(q.length);for(let i=0;i<f.length;i++)f[i]=q[i]*o;const g=new T.BufferGeometry;g.setAttribute('position',new T.BufferAttribute(f,3));return g};
   const zm=new T.Mesh(cm('yerg',.01),yerM);zm.material.side=T.DoubleSide;zm.frustumCulled=false;sahneler.add(zm);
-  const LP=[];for(const[x,y,w,s]of[[7,2.45,6.3,.95],[7.35,1.85,6.95,.95],[7.1,2.8,7.6,.95],[9.4,3.13,9.7,.4],[11.5,3.13,9.7,.4],[1.2,3.13,11.2,.4],[2.9,3.13,11.2,.4],[4.6,3.13,11.2,.4]])for(const v of YJ.villa)LP.push(v[3]?v[1]+12.25-x:v[1]+x,y+v[5],v[2]+w,s);
+  const LP=[];for(const[x,y,w,s]of[[7,2.45,6.3,.95],[7.35,1.85,6.95,.95],[7.1,2.8,7.6,.95],[9.4,3.13,9.9,.4],[11.5,3.13,9.9,.4],[1.2,3.13,11.85,.4],[2.9,3.13,11.85,.4],[4.6,3.13,11.85,.4]])for(const v of YJ.villa)LP.push(v[3]?v[1]+12.25-x:v[1]+x,y+v[5],v[2]+w,s);
   const pg=new T.InstancedBufferGeometry;pg.setAttribute('position',new T.BufferAttribute(new Float32Array([-1,-1,0,1,-1,0,1,1,0,-1,1,0]),3));pg.setIndex([0,1,2,0,2,3]);pg.setAttribute('a1',new T.InstancedBufferAttribute(new Float32Array(LP),4));pg.instanceCount=LP.length/4;
   parlak=new T.Mesh(pg,M({v:`attribute vec4 a1;varying vec2 q_;void main(){q_=position.xy;vec4 v=viewMatrix*vec4(a1.xyz,1.);v.xy+=position.xy*a1.w*1.3;v.z+=.3;gl_Position=projectionMatrix*v;}`,f:`varying vec2 q_;uniform float gece;void main(){float d=length(q_);float a=pow(max(1.-d,0.),2.4)*gece*gece;gl_FragColor=vec4(vec3(1.,.72,.42)*a*.45,0.);}`,o:{transparent:true,depthWrite:false,blending:T.CustomBlending,blendSrc:T.OneFactor,blendDst:T.OneFactor}}));parlak.frustumCulled=false;parlak.renderOrder=5;parlak.visible=false;sahneler.add(parlak);
   const gk=new T.Mesh(new T.SphereGeometry(10,48,32),gokM);gk.frustumCulled=false;gk.renderOrder=-2;sahneler.add(gk);
@@ -106,7 +106,7 @@ async function isikYukle(k,say){const e=await Promise.all(Object.entries(DOKU(k)
   for(const a of'ABCDE')mat[a].uniforms[n].value=d[a];mat.E_.uniforms[n].value=d.E;mat.A_.uniforms[n].value=d.A;mat.B_.uniforms[n].value=d.B;
   if(k==='aks'){U.uzak2.value=d.uzak;U.yans2.value=d.yans;yerH2.value=d.yer;alanH2.value=d.alan}else{U.uzak.value=d.uzak;U.yans.value=d.yans;yerH.value=d.yer;alanH.value=d.alan;mat.B_.uniforms.hk.value=mat.B_.uniforms.hk.value??d.B}isikVar[k]=true;if(k==='gun')doku('Bk_gun.webp').then(t=>mat.B_.uniforms.hk.value=t).catch(()=>{})}
 // ---------- 360 ----------
-const PANO={galeri:{p:[7.2,1.6,5.4],yon:0,egim:-.03},salon:{p:[4.25,1.55,7.25],yon:.95,egim:-.02},ust:{p:[7.2,5.1,3.95],yon:0,egim:-.16},yatak:{p:[2.75,5.05,9.5],yon:-.72,egim:-.12},havuz:{p:[9.3,1.6,20.2],yon:2.75,egim:.03}};
+const PANO={galeri:{p:[7.2,1.6,5.4],yon:0,egim:-.03},salon:{p:[4.35,1.55,6.4],yon:.72,egim:-.02},ust:{p:[7.2,5.1,3.95],yon:0,egim:-.16},yatak:{p:[2.75,5.05,9.2],yon:-.72,egim:-.12},havuz:{p:[9.3,1.6,20.2],yon:2.75,egim:.03}};
 const PS=new T.Scene,pk={a:{value:null},b:{value:null},g:{value:0}};
 const pm=new T.Mesh(new T.SphereGeometry(5,64,40),new T.ShaderMaterial({uniforms:pk,vertexShader:`varying vec3 d_;void main(){d_=position;vec4 p=projectionMatrix*mat4(mat3(viewMatrix))*vec4(position,1.);gl_Position=p.xyww;}`,fragmentShader:`uniform sampler2D a,b;uniform float g;varying vec3 d_;${KURE}void main(){gl_FragColor=vec4(ikil(a,b,kure(normalize(d_)),0.,g),1.);}`,side:T.BackSide,depthTest:false,depthWrite:false}));pm.frustumCulled=false;PS.add(pm);
 const pd={};const panoYukle=k=>pd[k]??=doku(`p_${k}.webp`,{sar:1,duz:1}).catch(e=>{delete pd[k];throw e});

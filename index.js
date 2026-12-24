@@ -1,4 +1,4 @@
-import {baslat,M_} from './motor.js?s=20261224d';
+import {baslat,M_} from './motor.js?s=20261224e';
 {
 const $=i=>document.getElementById(i),kok=document.documentElement,lim=M_.lim,az=M_.az;
 // ---------- acilis: logonun yarigindan iceri ----------
@@ -12,7 +12,7 @@ function kapiCiz(t){const W=innerWidth,H=innerHeight,l=Math.min(H*.34,W*.56);kok
 // ---------- bolumler ----------
 const bol=[...document.querySelectorAll('[data-n]')],det=$('det'),bas=document.querySelector('header'),per=$('per');let orta=[],Hs=0;const kartlar=[...document.querySelectorAll('.bol>div')];
 function olc(){const y=scrollY;orta=bol.map(b=>{const r=b.getBoundingClientRect();return[+b.dataset.n,r.top+y,r.height]});Hs=innerHeight}
-function duraklar(){const e=M_.villalar.find(v=>v.id===4),z=e.z0,ex=29.75,ey=33.6;
+function duraklar(){const e=M_.villalar.find(v=>v.id===4),z=e.z0,ex=29.068,ey=34.291;
   M_.duraklar([
    {s:0,hx:ex+7.2,hy:z+3.6,hz:ey+8.7,a:0,e:.10,u:44,f:36,g:1,d:{u:46,f:38}},
    {s:0.55,hx:ex+6.6,hy:z+3.5,hz:ey+8.7,a:0,e:.10,u:40,f:36,g:1,d:{u:46,f:44}},
@@ -40,9 +40,9 @@ function nerede(){const m=scrollY+Hs/2;let i=0;while(i<orta.length-1&&m>orta[i+1
 // ---------- etiketler ----------
 const G={ust:{acik:0},zemin:{acik:0},kapi:{acik:0}};
 function etiketler(){const e=M_.villalar.find(v=>v.id===4),k=(g,t,x,y,h,kc,s='m2')=>{const el=document.createElement('span');el.className=s+(kc?' kc':'');el.innerHTML=t;$('et').append(el);M_.ISARET.push({el,p:[x,h,y],grup:G[g]});(G[g].els??=[]).push(el)};
-  for(const[t,x,y,c]of[['16,8 m²',255,190],['4,3',645,150,1],['4,6',822,150,1],['14 m²',700,372],['11,6 m²',290,560],['3,6',105,775,1],['4,4',105,1010,1],['17 m²',395,905],['12 m²',715,650],['15,4 m²',1030,880],['3,4',1115,545,1]])k('ust',t,29.75+x/100,33.6+y/100,e.z0+4.6,c);
-  for(const[t,x,y,c]of[['14,6 m²',300,170],['3,2',115,385,1],['2,4',290,385,1],['4,1',741,230,1],['12 m²',700,372],['31 m²',300,770],['10 m²',722,690],['13,2 m²',1050,640]])k('zemin',t,29.75+x/100,33.6+y/100,e.z0+1.1,c);
-  for(const[i,x,y]of[[1,3.4,46.9],[2,5.2,30.2],[3,7.1,11.8],[4,44,47.6],[5,44.5,8.7],[6,69.8,35.3],[7,53.6,5.6],[8,78.1,31.3],[9,104.8,10.1]]){const v=M_.villalar.find(v=>v.id===i);k('kapi',`<svg viewBox="0 0 20 24"><path d="M2 23V2H15V23M15 23H18M2 23H0M11.4 12.5V13.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>${i}`,x,y,v.z0+2.2,0,'kp')}}
+  for(const[t,x,y,c]of[['14,4 m²',395,170],['6,2',720,110,1],['13,5 m²',700,372],['13,5 m²',250,585],['3,4',100,745,1],['5',140,985,1],['16,6 m²',330,740],['12 m²',715,650],['15,4 m²',1030,1005],['3,4',1115,545,1],['6,4 m²',290,1205]])k('ust',t,29.068+x/100,34.291+y/100,e.z0+4.6,c);
+  for(const[t,x,y,c]of[['13,8 m²',300,250],['4,3',470,190,1],['2,5',690,235,1],['7,5 m²',620,365],['36,2 m²',300,925],['10 m²',722,710],['16,3 m²',1050,560],['3,1',1130,210,1]])k('zemin',t,29.068+x/100,34.291+y/100,e.z0+1.1,c);
+  for(const[i,x,y]of[[1,3.4,46.9],[2,5.0,29.4],[3,7.1,11.8],[4,44.5,47.5],[5,45.1,14.5],[6,69.8,35.3],[7,51.5,5.6],[8,78.1,31.3],[9,104.8,10.1]]){const v=M_.villalar.find(v=>v.id===i);k('kapi',`<svg viewBox="0 0 20 24"><path d="M2 23V2H15V23M15 23H18M2 23H0M11.4 12.5V13.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>${i}`,x,y,v.z0+2.2,0,'kp')}}
 const ac=(g,a)=>{if(G[g].acik===a)return;G[g].acik=a;for(const e of G[g].els??[])e.classList.toggle('acik',!!a)};
 // ---------- iceri ----------
 let icte=false;const eski=$('eski'),cv=$('c');

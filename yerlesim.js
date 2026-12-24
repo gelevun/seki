@@ -11,7 +11,7 @@ const S=new T.Scene,kam=new T.PerspectiveCamera(40,1,.5,1500);
 let top_=1,inen=0;
 const ilerle=()=>{$('yb').style.width=Math.min(100,inen/top_*100)+'%'};
 async function iki_(){const[x,y]=(await Promise.all([al("v/model_a.txt",1),al("v/model_b.txt",1)])).map(q=>new Uint8Array(q)),u=new Uint8Array(x.length+y.length);u.set(x);u.set(y,x.length);return u.buffer}
-async function al(u,say){const q=await fetch(u+'?s=20261224d');if(!q.ok)throw Error(u+' '+q.status);
+async function al(u,say){const q=await fetch(u+'?s=20261224e');if(!q.ok)throw Error(u+' '+q.status);
   if(!say||!q.body?.getReader){const b=await q.arrayBuffer();if(say){inen+=b.byteLength;ilerle()}return b}
   const o=q.body.getReader(),p=[];let n=0;for(;;){const{done,value}=await o.read();if(done)break;p.push(value);n+=value.length;inen+=value.length;ilerle()}
   const b=new Uint8Array(n);let k=0;for(const x of p){b.set(x,k);k+=x.length}return b.buffer}
@@ -95,7 +95,7 @@ function kur(){
   const sp=[],si=[];YJ.havuz.forEach(([a,b,c,d,z],i)=>{const h=z-.13;sp.push(a,h,d,c,h,d,c,h,b,a,h,b);si.push(...[0,1,2,0,2,3].map(v=>v+i*4))});const sg=new T.BufferGeometry;sg.setAttribute('position',new T.BufferAttribute(new Float32Array(sp),3));sg.setIndex(si);const sm=new T.Mesh(sg,suM);sm.renderOrder=3;sm.frustumCulled=false;sahneler.add(sm);
   const cm=(k,o)=>{const q=ar(k),f=new Float32Array(q.length);for(let i=0;i<f.length;i++)f[i]=q[i]*o;const g=new T.BufferGeometry;g.setAttribute('position',new T.BufferAttribute(f,3));return g};
   const zm=new T.Mesh(cm('yerg',.01),yerM);zm.material.side=T.DoubleSide;zm.frustumCulled=false;sahneler.add(zm);
-  const LP=[];for(const[x,y,w,s]of[[7,2.45,6.3,.95],[7.35,1.85,6.95,.95],[7.1,2.8,7.6,.95],[9.4,3.13,9.7,.4],[11.5,3.13,9.7,.4],[1.2,3.13,11.2,.4],[2.9,3.13,11.2,.4],[4.6,3.13,11.2,.4]])for(const v of YJ.villa)LP.push(v[3]?v[1]+12.25-x:v[1]+x,y+v[5],v[2]+w,s);
+  const LP=[];for(const[x,y,w,s]of[[7,2.45,6.3,.95],[7.35,1.85,6.95,.95],[7.1,2.8,7.6,.95],[9.4,3.13,9.9,.4],[11.5,3.13,9.9,.4],[1.2,3.13,11.85,.4],[2.9,3.13,11.85,.4],[4.6,3.13,11.85,.4]])for(const v of YJ.villa)LP.push(v[3]?v[1]+12.25-x:v[1]+x,y+v[5],v[2]+w,s);
   const pg=new T.InstancedBufferGeometry;pg.setAttribute('position',new T.BufferAttribute(new Float32Array([-1,-1,0,1,-1,0,1,1,0,-1,1,0]),3));pg.setIndex([0,1,2,0,2,3]);pg.setAttribute('a1',new T.InstancedBufferAttribute(new Float32Array(LP),4));pg.instanceCount=LP.length/4;
   parlak=new T.Mesh(pg,M({v:`attribute vec4 a1;varying vec2 q_;void main(){q_=position.xy;vec4 v=viewMatrix*vec4(a1.xyz,1.);v.xy+=position.xy*a1.w*1.3;v.z+=.3;gl_Position=projectionMatrix*v;}`,f:`varying vec2 q_;void main(){float d=length(q_);float a=pow(max(1.-d,0.),2.4);gl_FragColor=vec4(vec3(1.,.72,.42)*a*.45,0.);}`,o:{transparent:true,depthWrite:false,blending:T.CustomBlending,blendSrc:T.OneFactor,blendDst:T.OneFactor}}));parlak.frustumCulled=false;parlak.renderOrder=5;parlak.visible=false;sahneler.add(parlak);
   const gk=new T.Mesh(new T.SphereGeometry(10,48,32),gokM);gk.frustumCulled=false;gk.renderOrder=-2;sahneler.add(gk);
@@ -124,7 +124,7 @@ function git(v){dokun();ipucu(0);secV=v;b0=EV0();if(!v){H.h.copy(b0.h);Object.as
 const yer=$('yer'),D_=[],NK=[];
 function dugme(v){const b=document.createElement('button');b.textContent=v?v.id:'Tümü';b.ariaLabel=v?v.id+' numaralı villa':'Bütün yerleşim';b.onclick=()=>git(v);yer.append(b);D_.push([v,b])}
 function dugmeler(){dugme(null);for(const v of[...villalar].sort((a,b)=>a.id-b.id)){dugme(v);const b=document.createElement('button');b.textContent=v.id;b.ariaLabel=v.id+' numaralı villaya yaklaş';b.className='yok';b.onclick=()=>git(v);$('nk').append(b);NK.push([v,b])}isaretle()}
-function isaretle(){$('alt').textContent=secV?`${secV.id} numaralı villa`:'Dokuz villa, her biri 408 m² parselde';for(const[v,b]of D_)b.ariaCurrent=v===secV?'true':'false'}
+function isaretle(){$('alt').textContent=secV?`${secV.id} numaralı villa`:'Dokuz villa, her biri 410 m² parselde';for(const[v,b]of D_)b.ariaCurrent=v===secV?'true':'false'}
 let ipT;function ipucu(m){const e=$('ipucu');clearTimeout(ipT);if(!m){e.classList.add('yok');return}e.textContent=m;e.classList.remove('yok');ipT=setTimeout(()=>e.classList.add('yok'),4200)}
 let degis=false;
 for(const k of['gun','aks'])$(k).onclick=async()=>{if(degis||secili===k)return;degis=true;dokun();const y=setTimeout(()=>{top_=telefon?4e6:6e6;inen=0;ilerle();$('yy').textContent='Işık değişiyor';$('yb').parentNode.style.display='';$('yuk').classList.remove('yok')},300);
