@@ -1,61 +1,118 @@
 <!DOCTYPE html>
-<html lang="tr"><head><meta charset="utf-8"><title>Seki | Villayı çevir, içine bak</title>
-<meta name="description" content="Seki villasını gündüz ve akşam ışığında 3B gez.">
-<link rel="canonical" href="https://seki.live/villa.html">
-<meta property="og:type" content="website"><meta property="og:site_name" content="Seki"><meta property="og:locale" content="tr_TR"><meta property="og:title" content="Seki | Villayı çevir, içine bak"><meta property="og:description" content="Seki villasını gündüz ve akşam ışığında 3B gez."><meta property="og:url" content="https://seki.live/villa.html"><meta property="og:image" content="https://seki.live/paylas.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
-<link rel="apple-touch-icon" href="isaret.png">
-
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<title>Seki | Villayı çevir, içine bak</title>
+<meta name="description" content="Seki villasını gündüz ve akşam ışığında 3B incele, odaların 360° görünümüne gir.">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#1a2126">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<link rel="canonical" href="https://seki.live/villa.html">
+<link rel="manifest" href="site.webmanifest">
 <link rel="icon" href="isaret.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="isaret.png">
+<link rel="preload" href="geo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="geoe.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" as="image" href="poster_villa.webp" media="(min-aspect-ratio: 3/4)" fetchpriority="high">
+<link rel="preload" as="image" href="poster_villa_m.webp" media="(max-aspect-ratio: 3/4)" fetchpriority="high">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Seki">
+<meta property="og:locale" content="tr_TR">
+<meta property="og:title" content="Seki | Villayı çevir, içine bak">
+<meta property="og:description" content="Seki villasını gündüz ve akşam ışığında 3B incele, odaların 360° görünümüne gir.">
+<meta property="og:url" content="https://seki.live/villa.html">
+<meta property="og:image" content="https://seki.live/paylas.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Seki villası 3B dış görünümü">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Seki | Villayı çevir, içine bak">
+<meta name="twitter:description" content="Seki villasını gündüz ve akşam ışığında 3B incele, odaların 360° görünümüne gir.">
+<meta name="twitter:image" content="https://seki.live/paylas.jpg">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Seki","item":"https://seki.live/"},{"@type":"ListItem","position":2,"name":"Villa 3B","item":"https://seki.live/villa.html"}]}</script>
+
 <style>
-@font-face{font-family:Geo;src:url(geo.woff2) format('woff2');font-weight:100 900;unicode-range:U+0000-00FF,U+0131,U+2000-206F,U+2212}
-@font-face{font-family:Geo;src:url(geoe.woff2) format('woff2');font-weight:100 900;unicode-range:U+0100-0130,U+0132-02FF}
-:root{color-scheme:dark}
+@font-face{font-family:Geo;src:url(geo.woff2) format('woff2');font-weight:100 900;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+2000-206F,U+2212}
+@font-face{font-family:Geo;src:url(geoe.woff2) format('woff2');font-weight:100 900;font-display:swap;unicode-range:U+0100-0130,U+0132-02FF}
+
+:root{color-scheme:dark;--sb:env(safe-area-inset-bottom)}
 *{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;height:100%;overflow:hidden;background:#1a2126;color:#fff;font:16px/1.4 Geo,system-ui,sans-serif;overscroll-behavior:none}
 button{font:inherit;color:inherit;border:0;background:none;padding:0;cursor:pointer}
+a{color:inherit}
 :focus-visible{outline:3px solid #fff;outline-offset:2px}
 [hidden]{display:none!important}
+.sr-only{position:absolute;clip-path:inset(50%);overflow:hidden;width:1px;height:1px;margin:-1px;padding:0;border:0;white-space:nowrap}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
-</style></head><body>
-<style>
+header{position:fixed;z-index:8;inset:env(safe-area-inset-top) 0 auto;padding:12px 16px;display:flex;gap:10px;align-items:center;justify-content:space-between;pointer-events:none}
+header>*{pointer-events:auto}
+.hsol{display:flex;align-items:center;gap:12px}
+.hsag{display:flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+.geri{display:flex;flex-direction:column;align-items:flex-start;gap:4px;text-decoration:none;color:#fff}
+.mk{height:26px;width:auto;display:block}.mk path{fill:#fff}.mk .yr{fill:#ffc98a}
+.snav{display:flex;gap:4px;background:#0f161bb8;padding:3px;border-radius:22px;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.snav a{text-decoration:none;font-size:13px;font-weight:520;height:36px;padding:0 11px;border-radius:18px;display:inline-flex;align-items:center;white-space:nowrap}
+.snav a[aria-current=page]{background:#ffffff24}
+.snav a.cta{background:#ffc98a;color:#141b20;font-weight:620}
+.sec{display:flex;background:#0f161bb8;border-radius:22px;padding:3px;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.sec button{height:36px;padding:0 13px;border-radius:18px;font-weight:560;font-size:14px}
+.sec [aria-pressed=true]{background:#fff;color:#141b20}
+.sec button:disabled{opacity:.45}
+.arac{height:40px;padding:0 13px;border-radius:20px;background:#0f161bc4;font-size:14px;font-weight:540;display:inline-flex;align-items:center;gap:6px;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.arac:hover{background:#1b252de6}
+.arac.vurgu{background:#fff;color:#141b20}
+@media(max-width:860px){.snav{display:none}}
+
 #sahne{position:fixed;inset:0;background:#8fa9c2 url(poster_villa.webp) center/cover}
 @media(max-aspect-ratio:3/4){#sahne{background-image:url(poster_villa_m.webp)}}
 #sahne canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none;outline:0}
 #eski{opacity:0;pointer-events:none}
 #golge{position:fixed;inset:0;pointer-events:none;background:linear-gradient(#0a10147a,#0a101400 130px),linear-gradient(#0a101400 calc(100% - 230px),#0a1014a6)}
-header{position:fixed;inset:env(safe-area-inset-top) 0 auto;padding:14px 16px;display:flex;gap:12px;align-items:center;justify-content:space-between;pointer-events:none}
-header>*{pointer-events:auto}
-.geri{display:flex;flex-direction:column;align-items:flex-start;gap:5px;text-decoration:none;color:#fff}.mk{height:28px;width:auto;display:block}.mk path{fill:#fff}.mk .yr{fill:#ffc98a}
-h1{margin:0;font-size:21px;font-weight:650;line-height:1.1;letter-spacing:-.01em}
-.sec{display:flex;background:#0f161bb8;border-radius:24px;padding:3px}
-.sec button{height:40px;padding:0 15px;border-radius:20px;font-weight:560;font-size:15px}
-.sec [aria-pressed=true]{background:#fff;color:#141b20}
-.sec button:disabled{opacity:.45}
-</style>
-<div id="sahne"><canvas id="c" tabindex="0" aria-label="Villanın 3B görünümü. Sürükleyerek çevir, iki parmakla ya da tekerlekle yaklaştır."></canvas><canvas id="eski"></canvas><div id="nk"></div></div>
-<div id="golge"></div>
-<header><a class="geri" href="index.html" aria-label="Seki, ana sayfa"><svg class="mk" viewBox="0 0 315 100" role="img" aria-label="Seki"><path d="M0 18H44V100H0Z M56 0H100V82H56Z"/><path class="yr" d="M44 18H56V82H44Z"/><path transform="translate(128 86) scale(1.02)" d="M22.99 1.33Q16.99 1.33 11.88 -0.28Q6.76 -1.89 3.18 -4.71L7.34 -13.28Q10.78 -10.82 14.91 -9.41Q19.04 -7.99 22.93 -7.99Q27.04 -7.99 29.29 -9.32Q31.53 -10.65 31.53 -13.1Q31.53 -15.36 29.55 -16.43Q27.57 -17.5 21.99 -18.69Q13.03 -20.42 8.94 -23.88Q4.85 -27.33 4.85 -33.4Q4.85 -37.71 7.24 -40.98Q9.62 -44.26 13.82 -46.09Q18.01 -47.93 23.48 -47.93Q28.83 -47.93 33.57 -46.45Q38.31 -44.98 41.74 -42.31L37.77 -33.69Q35.98 -35.18 33.66 -36.29Q31.33 -37.39 28.77 -38Q26.21 -38.61 23.73 -38.61Q20.17 -38.61 17.96 -37.34Q15.75 -36.08 15.75 -33.82Q15.75 -31.52 17.79 -30.42Q19.83 -29.33 25.19 -28.12Q34.49 -26.14 38.46 -22.85Q42.43 -19.56 42.43 -13.66Q42.43 -9.13 39.99 -5.76Q37.55 -2.39 33.17 -0.53Q28.79 1.33 22.99 1.33Z M75.79 -4.82Q68.28 -4.82 62.61 -7.87Q56.93 -10.93 53.76 -16.41Q50.59 -21.9 50.59 -29.21Q50.59 -34.53 52.42 -39.01Q54.26 -43.49 57.59 -46.78Q60.93 -50.06 65.43 -51.86Q69.94 -53.67 75.3 -53.67Q81.15 -53.67 85.73 -51.6Q90.31 -49.53 93.33 -45.82Q96.35 -42.11 97.57 -37.12Q98.78 -32.13 97.84 -26.28H61.94Q61.91 -22.73 63.67 -20.07Q65.44 -17.41 68.68 -15.92Q71.92 -14.43 76.29 -14.43Q80.26 -14.43 83.92 -15.56Q87.57 -16.69 90.7 -18.96L94.93 -10.53Q92.74 -8.79 89.5 -7.5Q86.26 -6.21 82.68 -5.52Q79.1 -4.82 75.79 -4.82ZM62.66 -34.83H86.14Q86.01 -39.35 83.11 -41.95Q80.2 -44.55 75.01 -44.55Q69.87 -44.55 66.51 -41.95Q63.15 -39.35 62.66 -34.83Z M109.09 -12.4V-78.64H121.2V-41.16L137.6 -58.49H151.77L135.55 -40.45L153.77 -12.4H139.36L126.76 -32.55L121.2 -26.84V-12.4Z M163.28 -18.6V-64.69H175.39V-18.6ZM169.34 -72.34Q166.24 -72.34 163.98 -74.31Q161.73 -76.27 161.73 -79.52Q161.73 -82.76 163.98 -84.72Q166.24 -86.69 169.34 -86.69Q172.44 -86.69 174.69 -84.72Q176.95 -82.76 176.95 -79.52Q176.95 -76.27 174.69 -74.31Q172.44 -72.34 169.34 -72.34Z"/></svg></a><div class="sec" id="isik" role="group" aria-label="Işık"><button id="gun" aria-pressed="true">Gündüz</button><button id="aks" aria-pressed="false">Akşam</button></div></header>
-<style>
-#nk button{touch-action:none;position:absolute;left:0;top:0;width:44px;height:44px;margin:-22px;display:grid;place-items:center;transition:opacity .3s}
-#nk button::before{content:"";width:17px;height:17px;border-radius:50%;background:#fff;box-shadow:0 0 0 5px #ffffff52,0 2px 10px #000a}
-#ipucu{position:fixed;left:50%;bottom:calc(192px + env(safe-area-inset-bottom));transform:translateX(-50%);background:#0f161bc9;padding:9px 16px;border-radius:20px;font-size:15px;white-space:nowrap;transition:opacity .5s;pointer-events:none}
-footer{position:fixed;inset:auto 0 0;padding:0 0 calc(10px + env(safe-area-inset-bottom))}
+#nk button{touch-action:none;position:absolute;left:0;top:0;min-width:44px;height:44px;margin:-22px 0 0 -22px;display:flex;align-items:center;gap:8px;padding:0 12px 0 13px;transition:opacity .3s}
+#nk button::before{content:"";flex:0 0 16px;width:16px;height:16px;border-radius:50%;background:#fff;box-shadow:0 0 0 5px #ffffff52,0 2px 10px #000a}
+#nk button span{background:#0f161bd9;color:#fff;font-size:13px;font-weight:560;padding:4px 9px;border-radius:12px;white-space:nowrap;box-shadow:0 2px 10px #0006;transition:opacity .2s}
+@media(hover:hover){#nk button span{opacity:.85}#nk button:hover span,#nk button:focus-visible span{opacity:1;background:#fff;color:#141b20}}
+#ipucu{position:fixed;left:50%;bottom:calc(194px + var(--sb));transform:translateX(-50%);background:#0f161bd4;padding:9px 16px;border-radius:20px;font-size:15px;white-space:nowrap;transition:opacity .5s;pointer-events:none}
+footer{position:fixed;inset:auto 0 0;padding:0 0 calc(10px + var(--sb))}
 #yer{display:flex;align-items:flex-start;gap:8px;overflow-x:auto;padding:4px 16px;scrollbar-width:none;scroll-snap-type:x proximity}
 #yer::-webkit-scrollbar{display:none}
 #yer a,#yer button{flex:0 0 108px;scroll-snap-align:center;text-align:left;font-size:14px;font-weight:560;line-height:1.2}
-#yer a{color:#fff;text-decoration:none}#yer i{display:block;height:74px;border-radius:9px;background:#33414b center/cover;margin-bottom:5px;box-shadow:inset 0 0 0 1px #ffffff40}
+#yer a{color:#fff;text-decoration:none}
+#yer i{display:block;height:74px;border-radius:9px;background:#33414b center/cover;margin-bottom:5px;box-shadow:inset 0 0 0 1px #ffffff40}
 #yer [aria-current=true] i{box-shadow:inset 0 0 0 3px #fff}
 footer p{margin:7px 16px 0;font-size:13px;color:#ffffffc7}
-@media(min-width:760px){#yer{justify-content:center}footer p{text-align:center}#yer a,#yer button{flex-basis:138px}#yer i{height:90px}#ipucu{bottom:182px}}
+@media(min-width:760px){#yer{justify-content:center}footer p{text-align:center}#yer a,#yer button{flex-basis:138px}#yer i{height:90px}#ipucu{bottom:186px}}
 @media(max-height:480px){#yer i{height:46px}#yer a,#yer button{flex-basis:84px;font-size:13px}#ipucu{bottom:112px}footer p{display:none}}
 #yuk{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);width:min(250px,70vw);text-align:center;font-weight:560;text-shadow:0 1px 12px #000b;transition:opacity .5s;pointer-events:none}
 #yuk b{display:block;height:4px;border-radius:2px;background:#ffffff4d;margin-top:10px;overflow:hidden}
 #yuk b i{display:block;height:100%;width:0;background:#fff}
 .yok{opacity:0!important;pointer-events:none!important}
+
 </style>
-<div id="ipucu" class="yok">Çevirmek için sürükle</div>
+</head>
+<body>
+<header>
+  <div class="hsol">
+    <a class="geri" href="./" aria-label="Seki, ana sayfa"><svg class="mk" viewBox="0 0 315 100" role="img" aria-label="Seki"><path d="M0 18H44V100H0Z M56 0H100V82H56Z"/><path class="yr" d="M44 18H56V82H44Z"/><path transform="translate(128 86) scale(1.02)" d="M22.99 1.33Q16.99 1.33 11.88 -0.28Q6.76 -1.89 3.18 -4.71L7.34 -13.28Q10.78 -10.82 14.91 -9.41Q19.04 -7.99 22.93 -7.99Q27.04 -7.99 29.29 -9.32Q31.53 -10.65 31.53 -13.1Q31.53 -15.36 29.55 -16.43Q27.57 -17.5 21.99 -18.69Q13.03 -20.42 8.94 -23.88Q4.85 -27.33 4.85 -33.4Q4.85 -37.71 7.24 -40.98Q9.62 -44.26 13.82 -46.09Q18.01 -47.93 23.48 -47.93Q28.83 -47.93 33.57 -46.45Q38.31 -44.98 41.74 -42.31L37.77 -33.69Q35.98 -35.18 33.66 -36.29Q31.33 -37.39 28.77 -38Q26.21 -38.61 23.73 -38.61Q20.17 -38.61 17.96 -37.34Q15.75 -36.08 15.75 -33.82Q15.75 -31.52 17.79 -30.42Q19.83 -29.33 25.19 -28.12Q34.49 -26.14 38.46 -22.85Q42.43 -19.56 42.43 -13.66Q42.43 -9.13 39.99 -5.76Q37.55 -2.39 33.17 -0.53Q28.79 1.33 22.99 1.33Z M75.79 -4.82Q68.28 -4.82 62.61 -7.87Q56.93 -10.93 53.76 -16.41Q50.59 -21.9 50.59 -29.21Q50.59 -34.53 52.42 -39.01Q54.26 -43.49 57.59 -46.78Q60.93 -50.06 65.43 -51.86Q69.94 -53.67 75.3 -53.67Q81.15 -53.67 85.73 -51.6Q90.31 -49.53 93.33 -45.82Q96.35 -42.11 97.57 -37.12Q98.78 -32.13 97.84 -26.28H61.94Q61.91 -22.73 63.67 -20.07Q65.44 -17.41 68.68 -15.92Q71.92 -14.43 76.29 -14.43Q80.26 -14.43 83.92 -15.56Q87.57 -16.69 90.7 -18.96L94.93 -10.53Q92.74 -8.79 89.5 -7.5Q86.26 -6.21 82.68 -5.52Q79.1 -4.82 75.79 -4.82ZM62.66 -34.83H86.14Q86.01 -39.35 83.11 -41.95Q80.2 -44.55 75.01 -44.55Q69.87 -44.55 66.51 -41.95Q63.15 -39.35 62.66 -34.83Z M109.09 -12.4V-78.64H121.2V-41.16L137.6 -58.49H151.77L135.55 -40.45L153.77 -12.4H139.36L126.76 -32.55L121.2 -26.84V-12.4Z M163.28 -18.6V-64.69H175.39V-18.6ZM169.34 -72.34Q166.24 -72.34 163.98 -74.31Q161.73 -76.27 161.73 -79.52Q161.73 -82.76 163.98 -84.72Q166.24 -86.69 169.34 -86.69Q172.44 -86.69 174.69 -84.72Q176.95 -82.76 176.95 -79.52Q176.95 -76.27 174.69 -74.31Q172.44 -72.34 169.34 -72.34Z"/></svg></a>
+    <h1 class="sr-only">Seki villası — 3B dış görünüm ve 360° iç mekân</h1>
+  </div>
+  <nav class="snav" aria-label="Sayfalar"><a href="./">Ana sayfa</a><a href="gez.html">İçinde yürü</a><a href="villa.html" aria-current="page">Villa 3B</a><a href="yerlesim.html">Yerleşim</a><a href="./#iletisim" class="cta">Ön talep</a></nav>
+  <div class="hsag">
+    <button id="dis-don" class="arac vurgu" type="button" hidden>← Dış görünüme dön</button>
+    <button id="sifirla" class="arac" type="button" title="Kamerayı sıfırla">Sıfırla</button>
+    <button id="paylas-btn" class="arac" type="button">Paylaş</button>
+    <button id="tam-ekran" class="arac" type="button" aria-label="Tam ekran">⛶</button>
+    <div class="sec" id="isik" role="group" aria-label="Işık"><button type="button" id="gun" aria-pressed="true">Gündüz</button><button type="button" id="aks" aria-pressed="false">Akşam</button></div>
+  </div>
+</header>
+<main id="sahne">
+  <canvas id="c" tabindex="0" aria-label="Villanın 3B görünümü. Sürükleyerek çevir, iki parmakla ya da tekerlekle yaklaştır."></canvas>
+  <canvas id="eski"></canvas>
+  <div id="nk"></div>
+</main>
+<div id="golge"></div>
+<div id="ipucu" class="yok" role="status">Çevirmek için sürükle</div>
 <footer><nav id="yer" aria-label="Bakış noktaları"></nav><p>Bilgisayarda hesaplanmış görüntüdür. Malzeme, renk ve bitkiler temsilîdir.</p></footer>
 <div id="yuk" role="status"><span id="yy">Yükleniyor</span><b><i id="yb"></i></b></div>
-<script type="module" src="villa.js?s=20261224e"></script>
+<script type="module" src="villa.js?s=20261226v3"></script>
 </body></html>
