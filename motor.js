@@ -3,7 +3,7 @@ import * as T from './three.module.min.js';
 import {
   $, lim, az, telefon, dusukMu, binAl, dokuYukle,
   KAR, KURE, GUR, RUZ, parcaKur, camGeoKur, isikGeoKur
-} from './ortak.js?s=20261226v3';
+} from './ortak.js?s=20261226v6';
 
 const cv = $('c');
 let r;
@@ -370,7 +370,7 @@ function ciz() {
   if (icerde > 0.5 && pn) {
     kam.clearViewOffset();
     const y = bak.y, p = bak.p;
-    kam.fov = dik() ? 80 : 64;
+    kam.fov = innerWidth < innerHeight ? Math.min(92, Math.max(80, 2 * Math.atan(0.5543 * innerHeight / innerWidth) * 180 / Math.PI)) : 66;
     kam.position.set(0, 0, 0);
     kam.lookAt(-Math.sin(y) * Math.cos(p), Math.sin(p), Math.cos(y) * Math.cos(p));
     kam.updateProjectionMatrix(); kam.updateMatrixWorld();

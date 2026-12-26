@@ -1,10 +1,10 @@
-// Seki 9 villa yerleşimi: parsel/kot/plan kartı, Vali Konağı yön işareti, derin bağlantı
+// Seki 9 villa yerleşimi: parsel/plan kartı, Vali Konağı yön işareti, derin bağlantı
 import * as T from './three.module.min.js';
 import {
   $, lim, az, telefon, dusukMu, binAl, dokuYukle, WA,
   KURE, GUR, RUZ, parcaKur, camGeoKur, isikGeoKur,
   fotografla, urlParam, urlGuncelle, linkKopyala, swKayit
-} from './ortak.js?s=20261226v3';
+} from './ortak.js?s=20261226v6';
 
 swKayit();
 const cv = $('c'), eski = $('eski');
@@ -329,11 +329,10 @@ function isaretle() {
   for (const [v, b] of D_) b.ariaCurrent = v === secV ? 'true' : 'false';
   if (!vkart) return;
   if (!secV) { vkart.hidden = true; return; }
-  const siraTxt = secV.y < 15 ? 'Üst sıra (Vali Konağı yamacı)' : 'Ön sıra (güney eğimi)';
+  const siraTxt = secV.y < 15 ? 'Kuzey sırası' : 'Güney sırası';
   $('vk-bas').textContent = `${secV.id} numaralı villa`;
   $('vk-sira').textContent = siraTxt;
   $('vk-parsel').textContent = `${secV.a.toFixed(1).replace('.', ',')} m²`;
-  $('vk-kot').textContent = `${secV.kot.toFixed(2).replace('.', ',')} m`;
   $('vk-plan').textContent = secV.ayna ? 'Aynalı 5+1' : 'Standart 5+1';
   $('vk-talep').href = `./?villa=${secV.id}#iletisim`;
   $('vk-wa').href = `https://wa.me/${WA}?text=${encodeURIComponent(`Merhaba, Seki projesindeki ${secV.id} numaralı villa hakkında bilgi almak istiyorum.`)}`;

@@ -4,7 +4,7 @@ import {
   $, lim, az, telefon, dusukMu, binAl, dokuYukle,
   KURE, GUR, RUZ, parcaKur, camGeoKur, isikGeoKur,
   fotografla, urlParam, urlGuncelle, swKayit, dialogFallback
-} from './ortak.js?s=20261226v3';
+} from './ortak.js?s=20261226v6';
 
 swKayit();
 dialogFallback();
@@ -372,6 +372,32 @@ function icParca(ad) {
 const IH = { I0: { value: null }, I1: { value: null } }, KATI = [], AYNA = [];
 let aynaMesh;
 
+// ---------- insan figürleri: gerçek boyda ölçek (ikisi de 1,75 m erkek) ----------
+const INSAN = [[8.22, 0.98, -0.022], [1.24, 9.92, 0.006]];
+async function insanKur() {
+  const { ar } = await binAl('v/insan.bin');
+  const p = ar('p'), n = p.length / 4, k = new Float32Array(n * 3);
+  for (let i = 0; i < n; i++) for (let j = 0; j < 3; j++) k[i * 3 + j] = p[i * 4 + j] / 65535 * 60 - 30;
+  const g = new T.BufferGeometry();
+  g.setAttribute('position', new T.BufferAttribute(k, 3));
+  for (const [a, b] of [['renk', 'c'], ['lg', 'g'], ['la', 'a']]) g.setAttribute(a, new T.BufferAttribute(ar(b).slice(), 4, true));
+  g.setIndex(new T.BufferAttribute(ar('i').slice(), 1));
+  sahneler.add(new T.Mesh(g, M({
+    u: G,
+    v: `attribute vec4 renk,lg,la;uniform float gece;varying vec3 r_,l_;void main(){r_=pow(renk.rgb,vec3(2.2));vec3 p=pow(mix(lg.rgb,la.rgb,gece),vec3(2.2));l_=p/max(1.-p,vec3(.012))*.5;gl_Position=projectionMatrix*viewMatrix*vec4(position,1.);}`,
+    f: `uniform float poz;varying vec3 r_,l_;${TON()}void main(){gl_FragColor=vec4(ton(r_*l_*poz),1.);}`
+  })));
+  // ayak altı temas gölgesi
+  for (const [x, z, y] of INSAN) {
+    const m = new T.Mesh(new T.PlaneGeometry(1.1, 0.9).rotateX(-Math.PI / 2).translate(x, y, z), M({
+      v: `varying vec2 q;void main(){q=uv*2.-1.;gl_Position=projectionMatrix*viewMatrix*vec4(position,1.);}`,
+      f: `varying vec2 q;void main(){float d=dot(q,q);gl_FragColor=vec4(0.,0.,0.,.62*exp(-d*5.5)*smoothstep(1.,.6,d));}`,
+      o: { transparent: true, depthWrite: false }
+    }));
+    m.renderOrder = 1; sahneler.add(m);
+  }
+}
+
 function icKur() {
   for (const k of ['I0', 'I1']) {
     const m = new T.Mesh(icParca(k), icM(IH[k]));
@@ -439,15 +465,15 @@ const icte_ = () => P.k === 2 || (P.k === 1 ? !balkonda() : evde(P.x, P.z));
 // Derin bağlantı oda başlangıç noktaları (?oda=salon vb.)
 const ODA_NOKTA = {
   giris: { x: 6.75, z: -2.9, k: 0, y: 0 },
-  salon: { x: 4.5, z: 5.8, k: 0, y: 0.65 },
-  mutfak: { x: 9.3, z: 5.0, k: 0, y: -0.6 },
+  salon: { x: 5.29, z: 4.8, k: 0, y: 0.65 },
+  mutfak: { x: 9.05, z: 4.96, k: 0, y: -0.44 },
   galeri: { x: 7.2, z: 5.0, k: 0, y: 0 },
   zeminoda: { x: 3.1, z: 3.4, k: 0, y: 2.3 },
-  ebeveyn: { x: 4.5, z: 7.3, k: 1, y: 0.25 },
+  ebeveyn: { x: 5.13, z: 6.82, k: 1, y: 0.52 },
   balkon: { x: 4.45, z: 12.0, k: 1, y: -0.5 },
   oda1: { x: 4.3, z: 2.3, k: 1, y: 1.9 },
-  oda2: { x: 3.0, z: 5.6, k: 1, y: 1.9 },
-  oda3: { x: 9.6, z: 7.0, k: 1, y: -0.4 },
+  oda2: { x: 3.44, z: 5.94, k: 1, y: 2.36 },
+  oda3: { x: 11.7, z: 7.45, k: 1, y: 0.6 },
   usthol: { x: 8.2, z: 3.8, k: 1, y: 0.2 },
   havuz: { x: 9.3, z: 19.9, k: 0, y: 2.85 }
 };
@@ -598,7 +624,8 @@ function harita(ad) {
   for (let i = 0; i < w * h; i++) s[i] = (f[i] ? -(Math.sqrt(e[i]) - 0.5) : Math.sqrt(a[i]) - 0.5) / c;
   const H = {
     x0, y0, w, h, c, s,
-    al(x, z) {
+    al(x, z) { return ad === 'g0' ? Math.min(this.al0(x, z), ...INSAN.map(q => Math.hypot(x - q[0], z - q[1]) - 0.24)) : this.al0(x, z); },
+    al0(x, z) {
       const u = Math.min(w - 1.001, Math.max(0, (x - x0) * c - 0.5));
       const v = Math.min(h - 1.001, Math.max(0, (z - y0) * c - 0.5));
       const i = u | 0, j = v | 0, fx = u - i, fy = v - j, k = j * w + i;
@@ -767,15 +794,15 @@ const yonu = (x, z) => Math.atan2(-(x - P.x), z - P.z);
 const TUR = [
   { k: 0, p: [6.75, -1.0], b: [6.9, 1.5, 8], t: 0.8, ad: 'Giriş kapısı — Ev, bahçe ve havuz aynı eksende' },
   { k: 0, p: [6.75, 3.55], b: [7.1, 1.3, 14], t: 2.6, ad: 'Giriş holü — Asansör yeri ve galeriye açılış' },
-  { k: 0, p: [4.75, 5.5], b: [1.8, 0.8, 9.4], t: 2.4, c: [3.0, 1.2, 11.4], u: 2, ad: 'Salon (36,2 m²) — Sürgülü camla terasa açılıyor' },
-  { k: 0, p: [9.2, 4.95], b: [11.5, 0.95, 7.2], t: 2.2, ad: 'Mutfak (16,3 m²) — Mermer ada ve teras çıkışı' },
+  { k: 0, p: [5.3, 4.8], b: [1.2, 0.95, 10.2], t: 2.6, c: [3.4, 1.1, 10.9], u: 2, ad: 'Salon (36,2 m²) — Sürgülü camla terasa açılıyor' },
+  { k: 0, p: [9.0, 4.65], b: [11.0, 1.0, 8.8], t: 2.6, ad: 'Mutfak (16,3 m²) — Mermer ada ve teras çıkışı' },
   { k: 0, p: [8.70, 6.6], b: [6.6, 3.9, 7.6], t: 2.8, ad: 'Galeri (6,70 m tavan) — İki kat boyunca açık yemek alanı' },
   { k: 1, p: [8.25, 3.75], b: [7.1, 2.2, 9], t: 3, ad: 'Üst hol — Galeriyi iki yandan saran aydınlık geçiş' },
-  { k: 1, p: [2.95, 5.7], b: [0.9, 4.3, 3.9], t: 2, ad: 'Yatak odası 2 (13,5 m²)' },
-  { k: 1, p: [4.5, 7.3], b: [3.8, 4.4, 11.3], t: 2.4, ad: 'Ebeveyn süiti (16,6 m²) — Banyo, giyinme ve balkon' },
+  { k: 1, p: [3.45, 6.0], b: [1.0, 4.35, 3.5], t: 2.2, ad: 'Yatak odası 2 (13,5 m²)' },
+  { k: 1, p: [5.15, 6.8], b: [2.6, 4.25, 11.2], t: 2.8, ad: 'Ebeveyn süiti (16,6 m²) — Banyo, giyinme ve balkon' },
   { k: 1, p: [4.45, 12.0], b: [7.6, 0.3, 15.6], t: 3, ad: 'Ebeveyn balkonu (6,4 m²) — Havuz ve bahçeye bakış' },
   { k: 1, p: [1.4, 9.4], b: [1.0, 4.7, 11.2], t: 1.4, ad: 'Giyinme odası (5 m²)' },
-  { k: 1, p: [9.65, 6.95], b: [11.2, 4.5, 10.6], t: 2.4, ad: 'Yatak odası 3 (15,4 m²) — Kendi banyosuyla' },
+  { k: 1, p: [11.7, 7.45], b: [9.6, 4.3, 10.5], t: 2.6, ad: 'Yatak odası 3 (15,4 m²) — Kendi banyosuyla' },
   { k: 0, p: [10.95, 8.0], ad: 'Zemin kata dönüş — Terasa çıkış' },
   { k: 0, p: [8.95, 9.75], b: [6, 0.4, 14.5], t: 1.4, ad: 'Teras (Seki) — Salondan havuza uzanan oturma alanı' },
   { k: 0, p: [12.35, 15.2], ad: 'Bahçe yürüyüşü' },
@@ -852,7 +879,12 @@ for (const k of ['gun', 'aks']) $(k).addEventListener('click', () => isikDegis(k
 
 // ---------- kamera ----------
 const enBoy = () => innerWidth / innerHeight;
-const gorus = () => enBoy() < 0.75 ? 78 : enBoy() < 1.2 ? 72 : 62;
+// Dik ekranda yatay görüş 58°'ye açılır, dikey 92°'yi geçmez: kenardaki eşya uzamaz
+const gorus = () => {
+  const o = enBoy();
+  if (o < 1) return lim(2 * Math.atan(Math.tan(29 * Math.PI / 180) / o) * 180 / Math.PI, 78, 92);
+  return o < 1.2 ? 74 : 66 - 4 * lim((o - 1.78) / 0.3, 0, 1);
+};
 let pozA = null;
 function kamKur(d) {
   const h = zemin(), y = 1 - Math.exp(-d * 11);
@@ -1096,7 +1128,7 @@ function arayuz() {
     sonB = kod;
     const e = $('m2');
     if (b >= 0) {
-      e.innerHTML = `<small>${BOL[b][8]}</small><span>${BOL[b][5]} m²</span>`;
+      e.innerHTML = `<small>${BOL[b][8]}</small><span>${BOL[b][5]} m²</span>${b > 3 && b < 9 ? '<small>70 m² açık alanda</small>' : ''}`;
       e.classList.remove('yok');
     } else if (balkonda()) {
       e.innerHTML = `<small>Ebeveyn balkonu</small><span>6,4 m²</span>`;
@@ -1170,7 +1202,7 @@ async function katlar() {
   G.parke.value = await doku('k6.webp', { say: 1, sar: 1, sarT: 1 });
 }
 
-import { al } from './ortak.js?s=20261226v3';
+import { al } from './ortak.js?s=20261226v6';
 const dokuRaw = u => al(u, sayac);
 
 (async () => {
@@ -1193,6 +1225,7 @@ const dokuRaw = u => al(u, sayac);
     G.egri.value = et;
     H0 = harita('g0'); H1 = harita('g1');
     kur(); icKur();
+    await insanKur().catch(e => console.warn('figür yüklenemedi', e));
     isikUygula(basIsik);
     IH.I0.value = hazir[basIsik].I0; IH.I1.value = hazir[basIsik].I1;
 

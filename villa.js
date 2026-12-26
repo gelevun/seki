@@ -4,7 +4,7 @@ import {
   $, lim, az, telefon, dusukMu, binAl, dokuYukle,
   KURE, GUR, RUZ, parcaKur, camGeoKur, isikGeoKur,
   fotografla, urlParam, urlGuncelle, linkKopyala, swKayit
-} from './ortak.js?s=20261226v3';
+} from './ortak.js?s=20261226v6';
 
 swKayit();
 const cv = $('c'), eski = $('eski');
@@ -352,7 +352,11 @@ pm.frustumCulled = false; PS.add(pm);
 const pd = {};
 const panoYukle = q => pd[q.id] ??= doku(`p_${q.id}.webp`, { sar: 1, duz: 1 }).catch(e => { delete pd[q.id]; throw e; });
 const yum = t => t < 0.5 ? 4 * t * t * t : 1 - (-2 * t + 2) ** 3 / 2;
-const panoF = () => enBoy() < 0.75 ? 82 : enBoy() < 1.2 ? 74 : 62;
+const panoF = () => {
+  const o = enBoy();
+  if (o < 1) return Math.min(92, Math.max(80, 2 * Math.atan(0.5543 / o) * 180 / Math.PI));
+  return o < 1.2 ? 74 : 66;
+};
 const bakYon = (y, p) => new T.Vector3(-Math.sin(y) * Math.cos(p), Math.sin(p), Math.cos(y) * Math.cos(p));
 
 let sira = 0;
@@ -412,7 +416,7 @@ dugme(null, 'poster_villa.webp');
 {
   const a = document.createElement('a'), i = document.createElement('i');
   a.href = 'gez.html';
-  i.style.backgroundImage = 'url(poster_gez.webp?s=20261226v3)';
+  i.style.backgroundImage = 'url(poster_gez.webp?s=20261226v6)';
   a.append(i, 'İçinde yürü');
   yer.append(a);
 }
