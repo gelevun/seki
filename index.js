@@ -1,5 +1,5 @@
-import { baslat, M_ } from './motor.js?s=20261226v6';
-import { $, lim, az, WA, fotografla, swKayit, urlParam } from './ortak.js?s=20261226v6';
+import { baslat, M_ } from './motor.js?s=20261226v7';
+import { $, lim, az, WA, fotografla, swKayit, urlParam } from './ortak.js?s=20261226v7';
 
 swKayit();
 const kok = document.documentElement;
@@ -300,7 +300,10 @@ if (uv && villaSel && [...villaSel.options].some(o => o.value === uv)) {
   villaSel.value = uv;
 }
 
-// ---------- erişilebilir ön talep / randevu formu (VPS API + statik WhatsApp yedeği) ----------
+// ---------- erişilebilir ön talep / randevu formu (Google tablosuna kayıt + WhatsApp yedeği) ----------
+const TALEP_URL = 'https://script.google.com/macros/s/AKfycbwVLYdHQgM6g6IEsl5L6y1BchhxrDyL52GKmTkksv6Yk5UjtkMoYi9USbYZnQM4WY9enA/exec'; // kayıt adresi (build.py > SITE['talep'])
+const kacis = s => s.replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
+let talepNo = '';
 const form = $('talep-form'), durum = $('f-durum'), gonderBtn = $('f-gonder');
 if (form) {
   const alanlar = [...form.querySelectorAll('input[required], select[required]')];
@@ -355,6 +358,14 @@ if (form) {
       return;
     }
 
+    const ep = $('f-eposta');
+    if (ep.value.trim() && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(ep.value.trim())) {
+      durum.className = 'f-durum hata';
+      durum.textContent = 'E-posta adresini kontrol edin ya da boş bırakın.';
+      ep.focus();
+      return;
+    }
+
     const veri = {
       ad: $('f-ad').value.trim(),
       tel: $('f-tel').value.trim(),
@@ -363,7 +374,8 @@ if (form) {
       konu: $('f-konu').value,
       not: $('f-not').value.trim(),
       kvkk: $('f-kvkk').checked,
-      website: $('f-hp')?.value || ''
+      website: $('f-hp')?.value || '',
+      no: talepNo ||= Date.now().toString(36) + Math.random().toString(36).slice(2, 8)
     };
 
     const waSatir = [
@@ -384,24 +396,28 @@ if (form) {
     durum.textContent = '';
 
     try {
-      const res = await fetch('/api/talep', {
+      // text/plain: tarayıcı ön sorgu (preflight) atmadan gönderir; Google bunu şart koşuyor
+      const res = await fetch(TALEP_URL, {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(veri)
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify(veri),
+        signal: AbortSignal.timeout(20000)
       });
-      if (res.ok) {
+      const sonuc = await res.json();
+      if (sonuc.ok) {
         durum.className = 'f-durum tamam';
-        durum.innerHTML = `<strong>Talebiniz alındı.</strong> En kısa sürede ${veri.tel} üzerinden sizinle iletişime geçeceğiz. Dilerseniz <a href="${waUrl}" target="_blank" rel="noopener">WhatsApp’tan doğrudan yazabilirsiniz</a>.`;
+        durum.innerHTML = `<strong>Talebiniz alındı.</strong> En kısa sürede sizi ${kacis(veri.tel)} numaralı telefonunuzdan arayacağız. Dilerseniz <a href="${waUrl}" target="_blank" rel="noopener">WhatsApp’tan doğrudan yazabilirsiniz</a>.`;
         form.reset();
+        talepNo = '';
         gonderBtn.textContent = eskiYazi;
         gonderBtn.disabled = false;
         return;
       }
-      throw new Error('HTTP ' + res.status);
+      throw new Error(sonuc.hata || 'kayıt');
     } catch {
-      // Statik barındırmada (GitHub Pages) hiçbir talep kaybolmaz: 1 dokunuşla WhatsApp'a hazır özet
-      durum.className = 'f-durum tamam';
-      durum.innerHTML = `<strong>Talebiniz hazır.</strong> Bilgilerinizi doğrudan WhatsApp üzerinden iletmek için aşağıdaki düğmeye dokunun:<br><a class="wa-btn" href="${waUrl}" target="_blank" rel="noopener">WhatsApp ile gönder</a>`;
+      // Kayıt yapılamadıysa talep kaybolmasın: 1 dokunuşla WhatsApp'a hazır özet
+      durum.className = 'f-durum hata';
+      durum.innerHTML = `<strong>Talebiniz kaydedilemedi.</strong> Yazdıklarınız duruyor. Tekrar deneyebilir ya da tek dokunuşla WhatsApp’tan iletebilirsiniz:<br><a class="wa-btn" href="${waUrl}" target="_blank" rel="noopener">WhatsApp ile gönder</a>`;
       gonderBtn.textContent = eskiYazi;
       gonderBtn.disabled = false;
     }
