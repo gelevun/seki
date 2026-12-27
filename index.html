@@ -134,14 +134,16 @@ main{position:relative;z-index:2;pointer-events:none}
   .bol,.sag{align-items:flex-end;justify-content:flex-start;padding-bottom:max(34px,env(safe-area-inset-bottom))}
   .bol{min-height:175vh}
   .kart{max-width:none;position:sticky;bottom:34px}
-  .kart p{font-size:17px;margin-top:10px}
-  .kart dd{font-size:30px}
-  .kart dl{gap:12px 26px;margin-top:16px}
-  #per,#per.sg,#per.alt{background:linear-gradient(0deg,#0b0e15c4,#0b0e1500 52%)}
+  .kart p{font-size:16px;line-height:1.45;margin-top:8px}
+  .kart dt{font-size:13px}
+  .kart dd{font-size:24px}
+  .kart dl{gap:10px 16px;margin-top:14px}
+  .kart .uz{display:none}
+  #per,#per.sg,#per.alt{background:linear-gradient(0deg,#0b0e15d0,#0b0e1599 calc(var(--kb,40vh)*.75),#0b0e1500 calc(var(--kb,40vh) + 70px))}
 }
 @media(min-width:801px){
   .kart{position:sticky;top:50%;transform:translateY(-50%)}
-  .bol{align-items:flex-start;padding-top:55vh;padding-bottom:45vh}
+  .bol{align-items:flex-start;padding-top:55vh;padding-bottom:20vh}
   .alcak .kart{top:68%;max-width:520px}
 }
 #ice{min-height:190vh}
@@ -149,6 +151,25 @@ main{position:relative;z-index:2;pointer-events:none}
 .cip{pointer-events:auto;display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
 .cip button{background:#171b22cc;color:#fff;border-radius:23px;min-height:46px;padding:0 18px;font-size:16px;font-weight:480;text-shadow:none}
 .cip [aria-pressed=true]{background:#fff;color:var(--ink)}
+@media(max-width:800px){
+  .kart h2{font-size:27px}
+  .cip{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:14px calc(-1*max(20px,5vw)) 0;padding:0 max(20px,5vw);touch-action:pan-x pan-y}
+  .cip::-webkit-scrollbar{display:none}
+  .cip button{flex:none;min-height:44px;padding:0 15px;font-size:15px}
+  .yuru{min-height:48px;font-size:16px;margin-top:12px}
+}
+@media(max-height:520px) and (min-width:560px){
+  .kart{max-width:400px}
+  .kart h2{font-size:24px}
+  .kart p{font-size:15px;line-height:1.4;margin-top:8px}
+  .kart dl{gap:8px 20px;margin-top:10px}
+  .kart dt{font-size:12px}
+  .kart dd{font-size:22px}
+  .kart .uz{display:none}
+  .cip{margin-top:10px}
+  .cip button,.yuru{min-height:40px;font-size:14px}
+  .yuru{margin-top:8px}
+}
 
 #det{position:relative;z-index:3;background:var(--kagit);padding:clamp(80px,11vh,130px) 0;pointer-events:auto}
 #det section{scroll-margin-top:84px}
@@ -327,10 +348,10 @@ footer#son{position:relative;z-index:2;min-height:130vh;display:flex;align-items
 <main id="basa">
   <section class="bol" data-n="0" aria-label="Açılış"></section>
   <section class="bol" data-n="1"><div class="kart"><h2>Komşusu Vali Konağı</h2><p>Seki, Balıkesir’in en prestijli bölgelerinden birinde. Yalnızca dokuz villa var, dokuzu da müstakil.</p><dl><div><dt>her parsel</dt><dd>410 m²</dd></div><div><dt>ev, brüt</dt><dd>235 m²</dd></div><div><dt>oda</dt><dd>5+1</dd></div></dl></div></section>
-  <section class="bol sag alcak" data-n="2"><div class="kart"><h2>Hem müstakil hem site</h2><p>Her villa tek başına duruyor. Girişi, bahçesi, havuzu ve iki araçlık otoparkı kendine ait; ortak duvar, ortak merdiven yok. Sitenin düzeni ve sekiz komşu ise yanı başında.<span class="kapi-not"><br><br>Numaralar her evin kendi girişini gösteriyor.</span></p></div></section>
+  <section class="bol sag alcak" data-n="2"><div class="kart"><h2>Hem müstakil hem site</h2><p>Her villa tek başına duruyor. Girişi, bahçesi, havuzu ve iki araçlık otoparkı kendine ait; ortak duvar, ortak merdiven yok.<span class="uz"> Sitenin düzeni ve sekiz komşu ise yanı başında.</span><span class="kapi-not"><br class="uz"><br>Numaralar her evin kendi girişini gösteriyor.</span></p></div></section>
   <section class="bol" data-n="3"><div class="kart"><h2>Evin ortası iki kat yüksek</h2><p>Yemek masasının üstü 6,70 metre boyunca açık. Güneye bakan cam, bahçeyi ve akşam ışığını evin içine alıyor.</p><dl><div><dt>tavan yüksekliği</dt><dd>6,70 m</dd></div><div><dt>tek cephede cam</dt><dd>16,8 m²</dd></div></dl></div></section>
   <section class="bol sag" data-n="4"><div class="kart"><h2>Isıtmalı havuz, salonun önünde</h2><p>Isı pompası havuzu ilkbahardan sonbahara kadar ılık tutar. Akşamları suyun içinden, saçakların altından ve bahçeden ışık gelir.</p></div></section>
-  <section class="bol" data-n="5"><div class="kart"><h2>Ev de havuz da güneşle ısınıyor</h2><p>Çatıdaki 38 panelin bir yılda ürettiği elektrik; ısı pompası, havuz ve elektrikli araç dahil evin harcayacağı kadar. Fazlası evin kendi bataryasında bekler, akşam ve kesintide evi besler.</p><dl><div><dt>güneş paneli</dt><dd>38</dd></div><div><dt>yılda, yaklaşık</dt><dd>18.400 kWh</dd></div><div><dt>enerji depolama</dt><dd>30 kWh</dd></div></dl></div></section>
+  <section class="bol" data-n="5"><div class="kart"><h2>Ev de havuz da güneşle ısınıyor</h2><p>Çatıdaki 38 panelin bir yılda ürettiği elektrik; ısı pompası, havuz ve elektrikli araç dahil evin harcayacağı kadar.<span class="uz"> Fazlası evin kendi bataryasında bekler, akşam ve kesintide evi besler.</span></p><dl><div><dt>güneş paneli</dt><dd>38</dd></div><div><dt>yılda, yaklaşık</dt><dd>18.400 kWh</dd></div><div><dt>enerji depolama</dt><dd>30 kWh</dd></div></dl></div></section>
   <section class="bol sag" data-n="6"><div class="kart"><h2>Seki, evin önünde oturulan yerdir</h2><p>Eskiden evlerin önüne, havuz kenarlarına yapılan oturma yerine seki denirdi. Burada o yer, salondan havuza uzanan teras. Bahçenin çevresini duvar ve sık leylandi kapatıyor, içerisi yalnızca size kalıyor.</p></div></section>
   <section class="bol" data-n="7"><div class="kart"><h2>5+1: beş oda, bir salon</h2><p>Dört oda üst katta, bir oda zeminde. Evin dört banyosu ve girişin yanında asansör yeri var. Şimdi çatıyı kaldırıp içine bakalım.</p></div></section>
   <section class="bol sag" data-n="8"><div class="kart"><h2>Üst katta dört yatak odası</h2><p>Odalar galeriyi iki yandan saran hole açılıyor. Ebeveyn odasının kendi banyosu, giyinme odası ve havuza bakan balkonu var.</p></div></section>
@@ -595,5 +616,5 @@ footer#son{position:relative;z-index:2;min-height:130vh;display:flex;align-items
   </div>
 </footer>
 
-<script type="module" src="index.js?s=20261226v7"></script>
+<script type="module" src="index.js?s=20261227v8"></script>
 </body></html>

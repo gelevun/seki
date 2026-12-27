@@ -4,7 +4,7 @@ import {
   $, lim, az, telefon, dusukMu, binAl, dokuYukle, WA,
   KURE, GUR, RUZ, parcaKur, camGeoKur, isikGeoKur,
   fotografla, urlParam, urlGuncelle, linkKopyala, swKayit
-} from './ortak.js?s=20261226v7';
+} from './ortak.js?s=20261227v8';
 
 swKayit();
 const cv = $('c'), eski = $('eski');
@@ -262,13 +262,23 @@ const K = { h: b0.h.clone(), a: b0.a, e: b0.e, u: b0.u };
 const H = { h: b0.h.clone(), a: b0.a, e: b0.e, u: b0.u };
 let secV = null, dokunuldu = false, siyah = 0;
 
+// Dar ekranda kart açılınca villa, üst çubukla kart arasındaki boşluğun ortasına kayar
+let oy = 0.045, oyH = 0.045;
+function kayma() {
+  oyH = innerHeight > 520 ? 0.045 : 0.02;
+  if (secV && vkart && innerWidth < 760) {
+    const ust = vkart.getBoundingClientRect().top;
+    if (ust > 60) oyH = 0.5 - (ust + 64) / 2 / innerHeight;
+  }
+}
+
 const altE = () => lim(Math.asin(lim(12 / K.u, 0, 0.95)), 0.10, 1.2);
 function disKam() {
   const e = Math.max(K.e, altE()), c = Math.cos(e);
   kam.position.set(K.h.x + Math.sin(K.a) * c * K.u, K.h.y + Math.sin(e) * K.u, K.h.z + Math.cos(K.a) * c * K.u);
   kam.fov = enBoy() < 0.75 ? 44 : 36;
   kam.lookAt(K.h);
-  kam.setViewOffset(innerWidth, innerHeight, 0, innerHeight * (innerHeight > 520 ? 0.045 : 0.02), innerWidth, innerHeight);
+  kam.setViewOffset(innerWidth, innerHeight, 0, innerHeight * oy, innerWidth, innerHeight);
 }
 
 function ciz() {
@@ -328,15 +338,17 @@ function isaretle() {
   $('alt').textContent = secV ? `${secV.id} numaralı villa` : 'Dokuz villa, her biri ~410 m² parselde';
   for (const [v, b] of D_) b.ariaCurrent = v === secV ? 'true' : 'false';
   if (!vkart) return;
-  if (!secV) { vkart.hidden = true; return; }
+  if (!secV) { vkart.hidden = true; kayma(); return; }
   const siraTxt = secV.y < 15 ? 'Kuzey sırası' : 'Güney sırası';
   $('vk-bas').textContent = `${secV.id} numaralı villa`;
   $('vk-sira').textContent = siraTxt;
   $('vk-parsel').textContent = `${secV.a.toFixed(1).replace('.', ',')} m²`;
   $('vk-plan').textContent = secV.ayna ? 'Aynalı 5+1' : 'Standart 5+1';
+  $('vk-ek').textContent = `, ${$('vk-parsel').textContent} parsel, ${$('vk-plan').textContent}`;
   $('vk-talep').href = `./?villa=${secV.id}#iletisim`;
   $('vk-wa').href = `https://wa.me/${WA}?text=${encodeURIComponent(`Merhaba, Seki projesindeki ${secV.id} numaralı villa hakkında bilgi almak istiyorum.`)}`;
   vkart.hidden = false;
+  kayma();
 }
 
 let ipT;
@@ -426,6 +438,7 @@ function boyut() {
   r.setSize(innerWidth, innerHeight, false);
   kam.aspect = enBoy();
   w0 = innerWidth * 1e4 + innerHeight;
+  kayma();
 }
 
 const v3 = new T.Vector3();
@@ -471,6 +484,7 @@ function adim(d) {
   K.a += (H.a - K.a) * y;
   K.e += (H.e - K.e) * y;
   K.u += (H.u - K.u) * y * 0.7;
+  oy += (oyH - oy) * y;
   ciz();
   noktalar();
 }

@@ -4,7 +4,7 @@ import {
   $, lim, az, telefon, dusukMu, binAl, dokuYukle,
   KURE, GUR, RUZ, parcaKur, camGeoKur, isikGeoKur,
   fotografla, urlParam, urlGuncelle, linkKopyala, swKayit
-} from './ortak.js?s=20261226v7';
+} from './ortak.js?s=20261227v8';
 
 swKayit();
 const cv = $('c'), eski = $('eski');
@@ -416,7 +416,7 @@ dugme(null, 'poster_villa.webp');
 {
   const a = document.createElement('a'), i = document.createElement('i');
   a.href = 'gez.html';
-  i.style.backgroundImage = 'url(poster_gez.webp?s=20261226v7)';
+  i.style.backgroundImage = 'url(poster_gez.webp?s=20261227v8)';
   a.append(i, 'İçinde yürü');
   yer.append(a);
 }
@@ -586,19 +586,40 @@ function ciz() {
 }
 
 const v3 = new T.Vector3();
+const kesis = (a, b) => a[0] < b[1] && b[0] < a[1] && a[2] < b[3] && b[2] < a[3];
+// Etiket sağa sığmıyorsa sola geçer, orada da başka etikete değiyorsa yalnızca nokta kalır
+function etiketYerles(acik) {
+  const dolu = acik.map(([, x, y]) => [x - 11, x + 11, y - 11, y + 11]);
+  acik.forEach(([b, x, y], i) => {
+    const w = b.__w ||= b.lastChild.offsetWidth;
+    if (!w) return;
+    const yan = s => s ? [x - 17 - w, x - 17, y - 13, y + 13] : [x + 17, x + 17 + w, y - 13, y + 13];
+    const olur = k => k[0] > 6 && k[1] < innerWidth - 6 && !dolu.some((d, j) => j !== i && kesis(k, d));
+    let s = b.__s ?? 0;
+    if (!olur(yan(s))) s = olur(yan(1 - s)) ? 1 - s : -1;
+    if (s >= 0) dolu.push(yan(s));
+    if (b.__c !== s) {
+      b.__c = s; if (s >= 0) b.__s = s;
+      b.classList.toggle('sola', s === 1); b.classList.toggle('salt', s < 0);
+    }
+  });
+}
 function noktalar() {
-  const g = kip === 'dis' && !ucus && hazirMi;
+  const g = kip === 'dis' && !ucus && hazirMi, acik = [], ustS = innerWidth < 600 ? 116 : 74;
   for (const [q, b] of NK) {
     let a = false;
     if (g) {
       v3.set(...q.p).project(kam);
       const x = (v3.x + 1) / 2 * innerWidth, y = (1 - v3.y) / 2 * innerHeight;
-      a = v3.z < 1 && x > 14 && x < innerWidth - 14 && y > 74 && y < innerHeight - 175 && (q.aks || Math.cos(K.a) > 0.15) && K.e < 1;
+      a = v3.z < 1 && x > 14 && x < innerWidth - 14 && y > ustS && y < innerHeight - 175 && (q.aks || Math.cos(K.a) > 0.15) && K.e < 1;
       if (q.id === 'yatak') a = a && K.a > -1.2;
-      b.style.transform = `translate(${x.toFixed(1)}px,${y.toFixed(1)}px)`;
+      if (a) acik.push([b, x, y]);
+      b.__x = x; b.__y = y;
     }
     b.classList.toggle('yok', !a);
   }
+  etiketYerles(acik);
+  if (g) for (const [, b] of NK) b.style.transform = `translate(${b.__x.toFixed(1)}px,${b.__y.toFixed(1)}px)${b.__c === 1 ? ' translateX(-100%)' : ''}`;
 }
 
 function kare(t) {

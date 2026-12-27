@@ -1,5 +1,5 @@
-import { baslat, M_ } from './motor.js?s=20261226v7';
-import { $, lim, az, WA, fotografla, swKayit, urlParam } from './ortak.js?s=20261226v7';
+import { baslat, M_ } from './motor.js?s=20261227v8';
+import { $, lim, az, WA, fotografla, swKayit, urlParam } from './ortak.js?s=20261227v8';
 
 swKayit();
 const kok = document.documentElement;
@@ -43,6 +43,7 @@ const bol = [...document.querySelectorAll('[data-n]')];
 const det = $('det'), bas = document.querySelector('header'), per = $('per');
 const kartlar = [...document.querySelectorAll('.bol>div')];
 const izNoktalar = [...document.querySelectorAll('#izle button')];
+const dar = matchMedia('(max-width:800px)');
 let orta = [], Hs = 0;
 
 function olc() {
@@ -162,10 +163,21 @@ function guncelle() {
   // Kapı her zaman kaydırmaya anında yanıt verir (yükleme sırasında donmaz)
   kapiCiz(t);
 
-  const dik = innerWidth < innerHeight, u0 = dik ? 0.40 : 0.15, u1 = dik ? 0.58 : 0.34;
+  // Bir sahnenin yazısı tamamen sönmeden sonrakininki başlamaz; arada yalnızca görüntü kalır
+  let enCok = 0, enKart = null;
   for (const k of kartlar) {
-    const r = k.getBoundingClientRect();
-    const o = lim(((r.top + r.height / 2) / Hs - u0) / (u1 - u0), 0, 1).toFixed(2);
+    const b = k.parentElement.getBoundingClientRect();
+    let g, c;
+    if (dar.matches) { // yazı altta sabit
+      g = (0.62 - b.top / Hs) / 0.16;
+      c = (b.bottom / Hs - 0.92) / 0.16;
+    } else { // yazı ortada: alttan girer, sahne biterken söner
+      const r = k.getBoundingClientRect();
+      g = (0.94 - (r.top + r.height / 2) / Hs) / 0.18;
+      c = (b.bottom / Hs - 1.06) / 0.18;
+    }
+    const o = lim(Math.min(g, c), 0, 1).toFixed(2);
+    if (+o > enCok) { enCok = +o; enKart = k; }
     if (k.__o !== o) {
       k.__o = o;
       k.style.opacity = o;
@@ -189,7 +201,9 @@ function guncelle() {
   gir(n > 9.66 && n < 10.62);
   if (n > 8 && !panoHazir) onYukle();
 
-  per.style.opacity = n > 0.75 && (n < 10.5 || n > 10.85) && t >= 1 ? 1 : 0;
+  // Karartma yazıyla birlikte gelir ve gider, yazının boyu kadar yer kaplar
+  per.style.opacity = t < 1 ? 0 : n > 10.85 ? 1 : enCok;
+  if (dar.matches) per.style.setProperty('--kb', (n > 10.85 ? Hs * 0.6 : (enKart?.offsetHeight ?? 0) + 34) + 'px');
   const r = Math.round(n), b = bol[r];
   per.classList.toggle('sg', !!b?.classList.contains('sag'));
   per.classList.toggle('alt', n > 10.8 || !!b?.classList.contains('alcak'));

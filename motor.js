@@ -3,7 +3,7 @@ import * as T from './three.module.min.js';
 import {
   $, lim, az, telefon, dusukMu, binAl, dokuYukle,
   KAR, KURE, GUR, RUZ, parcaKur, camGeoKur, isikGeoKur
-} from './ortak.js?s=20261226v7';
+} from './ortak.js?s=20261227v8';
 
 const cv = $('c');
 let r;
