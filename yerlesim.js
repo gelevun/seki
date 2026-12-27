@@ -4,7 +4,7 @@ import {
   $, lim, az, telefon, dusukMu, binAl, dokuYukle, WA,
   KURE, GUR, RUZ, parcaKur, camGeoKur, isikGeoKur,
   fotografla, urlParam, urlGuncelle, linkKopyala, swKayit
-} from './ortak.js?s=20261227v9';
+} from './ortak.js?s=20261227v10';
 
 swKayit();
 const cv = $('c'), eski = $('eski');
@@ -335,7 +335,7 @@ $('vk-kapat')?.addEventListener('click', () => git(null));
 $('vk-paylas')?.addEventListener('click', e => linkKopyala(e.currentTarget));
 
 function isaretle() {
-  $('alt').textContent = secV ? `${secV.id} numaralı villa` : 'Dokuz villa, her biri ~410 m² parselde';
+  $('alt').textContent = secV ? `${secV.id} numaralı villa` : 'Dokuz villa, her biri ~410 m² alanda';
   for (const [v, b] of D_) b.ariaCurrent = v === secV ? 'true' : 'false';
   if (!vkart) return;
   if (!secV) { vkart.hidden = true; kayma(); return; }
@@ -344,7 +344,7 @@ function isaretle() {
   $('vk-sira').textContent = siraTxt;
   $('vk-parsel').textContent = `${secV.a.toFixed(1).replace('.', ',')} m²`;
   $('vk-plan').textContent = secV.ayna ? 'Aynalı 5+1' : 'Standart 5+1';
-  $('vk-ek').textContent = `, ${$('vk-parsel').textContent} parsel, ${$('vk-plan').textContent}`;
+  $('vk-ek').textContent = `, ${$('vk-parsel').textContent} alan, ${$('vk-plan').textContent}`;
   $('vk-talep').href = `./?villa=${secV.id}#iletisim`;
   $('vk-wa').href = `https://wa.me/${WA}?text=${encodeURIComponent(`Merhaba, Seki projesindeki ${secV.id} numaralı villa hakkında bilgi almak istiyorum.`)}`;
   vkart.hidden = false;

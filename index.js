@@ -1,5 +1,5 @@
-import { baslat, M_ } from './motor.js?s=20261227v9';
-import { $, lim, az, WA, fotografla, swKayit, urlParam } from './ortak.js?s=20261227v9';
+import { baslat, M_ } from './motor.js?s=20261227v10';
+import { $, lim, az, WA, fotografla, swKayit, urlParam } from './ortak.js?s=20261227v10';
 
 swKayit();
 const kok = document.documentElement;

@@ -4,7 +4,7 @@ import {
   $, lim, az, telefon, dusukMu, binAl, dokuYukle,
   KURE, GUR, RUZ, parcaKur, camGeoKur, isikGeoKur,
   fotografla, urlParam, urlGuncelle, linkKopyala, swKayit
-} from './ortak.js?s=20261227v9';
+} from './ortak.js?s=20261227v10';
 
 swKayit();
 const cv = $('c'), eski = $('eski');
@@ -416,7 +416,7 @@ dugme(null, 'poster_villa.webp');
 {
   const a = document.createElement('a'), i = document.createElement('i');
   a.href = 'gez.html';
-  i.style.backgroundImage = 'url(poster_gez.webp?s=20261227v9)';
+  i.style.backgroundImage = 'url(poster_gez.webp?s=20261227v10)';
   a.append(i, 'İçinde yürü');
   yer.append(a);
 }
