@@ -78,8 +78,9 @@ tbody tr.secili{background:#ffc98a55}
 #et .acik{opacity:1}
 #et .kp{background:var(--isik);color:var(--ink);font-weight:640;font-size:18px;line-height:1;padding:7px 10px 7px 8px;border-radius:5px;display:flex;align-items:center;gap:6px;box-shadow:0 2px 14px #0008}
 #et .kp svg{height:19px;width:auto}
+#et .sis{background:#0d1a22e8;color:#fff;font-weight:560;font-size:15px;line-height:1;padding:8px 11px;border-radius:14px;border:1.5px solid #9ff0dc}#et .ck{border-color:#ffb066}#et .su{border-color:#6cc3ff}
 #et .m2{background:#fff;color:var(--ink);font-weight:600;font-size:19px;line-height:1;padding:7px 10px;border-radius:4px;box-shadow:0 2px 10px #0004}
-@media(max-width:700px){#et .kp{font-size:14px;padding:5px 7px 5px 6px;gap:4px}#et .kp svg{height:14px}#et .m2{font-size:16px;padding:6px 8px}#et .kc{display:none}}
+@media(max-width:700px){#et .kp{font-size:14px;padding:5px 7px 5px 6px;gap:4px}#et .kp svg{height:14px}#et .m2{font-size:16px;padding:6px 8px}#et .kc{display:none}#et .sis{font-size:12px;padding:6px 8px}}
 
 #kapi{position:fixed;inset:0;z-index:4;pointer-events:none}
 #kapi svg{position:absolute;inset:0;width:100%;height:100%}
@@ -130,7 +131,7 @@ main{position:relative;z-index:2;pointer-events:none}
 #per{position:fixed;inset:0;z-index:1;pointer-events:none;opacity:0;transition:opacity .4s;background:linear-gradient(90deg,#0b0e1599,#0b0e1500 58%)}
 #per.sg{background:linear-gradient(270deg,#0b0e1599,#0b0e1500 58%)}
 #per.alt{background:linear-gradient(0deg,#0b0e15cc,#0b0e1500 62%)}
-@media(max-width:800px){
+@media(max-width:800px),(max-aspect-ratio:4/5){
   .bol,.sag{align-items:flex-end;justify-content:flex-start;padding-bottom:max(34px,env(safe-area-inset-bottom))}
   .bol{min-height:175vh}
   .kart{max-width:none;position:sticky;bottom:34px}
@@ -141,7 +142,7 @@ main{position:relative;z-index:2;pointer-events:none}
   .kart .uz{display:none}
   #per,#per.sg,#per.alt{background:linear-gradient(0deg,#0b0e15d0,#0b0e1599 calc(var(--kb,40vh)*.75),#0b0e1500 calc(var(--kb,40vh) + 70px))}
 }
-@media(min-width:801px){
+@media(min-width:801px) and (min-aspect-ratio:801/1000){
   .kart{position:sticky;top:50%;transform:translateY(-50%)}
   .bol{align-items:flex-start;padding-top:55vh;padding-bottom:20vh}
   .alcak .kart{top:68%;max-width:520px}
@@ -151,7 +152,7 @@ main{position:relative;z-index:2;pointer-events:none}
 .cip{pointer-events:auto;display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
 .cip button{background:#171b22cc;color:#fff;border-radius:23px;min-height:46px;padding:0 18px;font-size:16px;font-weight:480;text-shadow:none}
 .cip [aria-pressed=true]{background:#fff;color:var(--ink)}
-@media(max-width:800px){
+@media(max-width:800px),(max-aspect-ratio:4/5){
   .kart h2{font-size:27px}
   .cip{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:14px calc(-1*max(20px,5vw)) 0;padding:0 max(20px,5vw);touch-action:pan-x pan-y}
   .cip::-webkit-scrollbar{display:none}
@@ -159,6 +160,7 @@ main{position:relative;z-index:2;pointer-events:none}
   .yuru{min-height:48px;font-size:16px;margin-top:12px}
 }
 @media(max-height:520px) and (min-width:560px){
+  #et .sis{font-size:12px;padding:6px 8px}#et .sis.kc{display:none}
   .kart{max-width:400px}
   .kart h2{font-size:24px}
   .kart p{font-size:15px;line-height:1.4;margin-top:8px}
@@ -217,12 +219,18 @@ main{position:relative;z-index:2;pointer-events:none}
 .ekler button::after{content:"+";position:absolute;right:14px;top:12px;width:24px;height:24px;border-radius:12px;background:var(--tas);color:var(--ink);display:grid;place-items:center;font-size:18px;line-height:1}
 .ekler [aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff}.ekler [aria-pressed=true] span{color:#ffffffc9}
 .ekler [aria-pressed=true]::after{content:"✓";background:var(--isik);font-size:14px;font-weight:700}
+.ekler button:has(img){padding:0 0 14px;overflow:hidden}.ekler img{display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;background:var(--tas);margin-bottom:10px}
+.ekler button:has(img) b,.ekler button:has(img) span{padding:0 16px}.ekler button:has(img)::after{right:12px;top:12px;width:30px;height:30px;border-radius:15px;background:#fff;font-size:20px;box-shadow:0 1px 6px #0004}.ekler [aria-pressed=true]:has(img)::after{background:var(--isik);font-size:16px}
+.donfoto{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:clamp(28px,5vh,50px)}.donfoto figure{margin:0}.donfoto img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;background:var(--tas)}.donfoto figcaption{padding-top:10px;font-size:16px;color:var(--mut)}
+@media(max-width:700px){.donfoto{grid-template-columns:minmax(0,1fr)}}
 .bodrum{margin-top:28px;background:var(--tas);border-radius:16px;padding:clamp(20px,3vw,36px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:20px 44px;align-items:center}
 .bodrum h3{font-size:24px;font-weight:560}.bodrum p{margin-top:8px}.bodrum .kucuk{font-size:15px;color:#474b53}.bodrum .ekler{grid-template-columns:repeat(2,minmax(0,1fr));margin-top:0}
 .ek-son{margin-top:24px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px 28px}.ek-son p{flex:1 1 300px;font-weight:560}
 #f-ekler{margin:0 0 16px;padding:10px 14px;border-radius:10px;background:var(--tas);font-size:15px;line-height:1.45}
 @media(max-width:1000px){.ekler{grid-template-columns:repeat(2,minmax(0,1fr))}.bodrum{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:560px){.ekler,.bodrum .ekler{grid-template-columns:minmax(0,1fr);gap:9px}.ekler button{min-height:64px;padding-block:12px}.ek-son .btn-koyu{width:100%}}
+@media(max-width:560px){.ekler,.bodrum .ekler{grid-template-columns:repeat(2,minmax(0,1fr))}.bodrum{padding:18px 14px}.ekler button:has(img) b,.ekler button:has(img) span{padding:0 11px}.ekler button:has(img)::after{right:8px;top:8px}.ekler button:not(:has(img)){grid-column:1/-1}}
+@media(max-width:339px){.ekler,.bodrum .ekler{grid-template-columns:minmax(0,1fr)}}
 .dipnot{margin-top:24px;color:var(--mut);font-size:15px;max-width:74ch}
 
 .iki{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:40px 56px;margin-top:34px}
@@ -366,11 +374,15 @@ footer#son{position:relative;z-index:2;min-height:130vh;display:flex;align-items
   <section class="bol sag alcak" data-n="2"><div class="kart"><h2>Hem müstakil hem site</h2><p>Her villa tek başına duruyor. Girişi, bahçesi, havuzu ve iki araçlık otoparkı kendine ait; ortak duvar, ortak merdiven yok.<span class="uz"> Sitenin düzeni ve sekiz komşu ise yanı başında.</span><span class="kapi-not"><br class="uz"><br>Numaralar her evin kendi girişini gösteriyor.</span></p></div></section>
   <section class="bol" data-n="3"><div class="kart"><h2>Evin ortası iki kat yüksek</h2><p>Yemek masasının üstü 6,70 metre boyunca açık. Güneye bakan cam, bahçeyi ve akşam ışığını evin içine alıyor.</p><dl><div><dt>tavan yüksekliği</dt><dd>6,70 m</dd></div><div><dt>tek cephede cam</dt><dd>16,8 m²</dd></div></dl></div></section>
   <section class="bol sag" data-n="4"><div class="kart"><h2>Isıtmalı havuz, salonun önünde</h2><p>Isı pompası havuzu ilkbahardan sonbahara kadar ılık tutar. Akşamları suyun içinden, saçakların altından ve bahçeden ışık gelir.</p></div></section>
+  <section class="bol" data-n="4.5"><div class="kart"><h2>Tek düğmeyle kapanan havuz</h2><p>Kapak suyun ısısını içeride, yaprağı dışarıda tutar. Tuzlu su sistemi klor kokusu bırakmaz.</p></div></section>
   <section class="bol" data-n="5"><div class="kart"><h2>Ev de havuz da güneşle ısınıyor</h2><p>Çatıdaki 38 panelin bir yılda ürettiği elektrik; ısı pompası, havuz ve elektrikli araç dahil evin harcayacağı kadar.<span class="uz"> Fazlası evin kendi bataryasında bekler, akşam ve kesintide evi besler.</span></p><dl><div><dt>güneş paneli</dt><dd>38</dd></div><div><dt>yılda, yaklaşık</dt><dd>18.400 kWh</dd></div><div><dt>enerji depolama</dt><dd>30 kWh</dd></div></dl></div></section>
   <section class="bol sag" data-n="6"><div class="kart"><h2>Seki, evin önünde oturulan yerdir</h2><p>Eskiden evlerin önüne, havuz kenarlarına yapılan oturma yerine seki denirdi. Burada o yer, salondan havuza uzanan teras. Bahçenin çevresini duvar ve sık leylandi kapatıyor, içerisi yalnızca size kalıyor.</p></div></section>
+  <section class="bol" data-n="6.4"><div class="kart"><h2>Mutfağın devamı dışarıda</h2><p>Izgara, evye, buzdolabı ve taş tezgâh yemek masasının yanında.<span class="uz"> Sofra kurulurken kimse içeride kalmaz.</span></p></div></section>
+  <section class="bol sag" data-n="6.7"><div class="kart"><h2>Havuzdan çıkınca sıcak duş</h2><p>Sıcak sulu dış duş havuzun hemen yanında. Bahçe boylu ağacı, sık çiti ve otomatik sulamasıyla teslim günü hazır.</p></div></section>
   <section class="bol" data-n="7"><div class="kart"><h2>5+1: beş oda, bir salon</h2><p>Dört oda üst katta, bir oda zeminde. Evin dört banyosu ve girişin yanında asansör yeri var. Şimdi çatıyı kaldırıp içine bakalım.</p></div></section>
   <section class="bol sag" data-n="8"><div class="kart"><h2>Üst katta dört yatak odası</h2><p>Odalar galeriyi iki yandan saran hole açılıyor. Ebeveyn odasının kendi banyosu, giyinme odası ve havuza bakan balkonu var.</p></div></section>
   <section class="bol sag" data-n="9"><div class="kart"><h2>Alt katta yaşam bahçeye açılıyor</h2><p>Kapıdan girince yemek masası, bahçe ve havuz aynı çizgide görünüyor. 36 m² salon ve 16 m² mutfak doğrudan terasa çıkıyor.</p></div></section>
+  <section class="bol" data-n="9.5"><div class="kart"><h2>Görmediğiniz konfor</h2><p>Pencere açmadan filtrelenmiş hava, bütün musluklarda arıtılmış su, kesintide devreye giren yedek depo. Girişte sizi tanıyan kapı, çevrede kamera ve alarm. Hatların yeri temsilidir<span class="uz">, kesin yerleri mekanik proje belirler</span>.</p></div></section>
   <section class="bol" id="ice" data-n="10"><div class="kart"><h2>Şimdi içerideyiz</h2><p>Sürükle, etrafına bak.</p><div class="cip" role="group" aria-label="Bakış noktası"><button type="button" data-p="galeri" aria-pressed="true">Yemek alanı</button><button type="button" data-p="salon" aria-pressed="false">Salon</button><button type="button" data-p="ust" aria-pressed="false">Üst kat</button><button type="button" data-p="yatak" aria-pressed="false">Yatak odası</button><button type="button" data-p="havuz" aria-pressed="false">Havuz başı, akşam</button></div><a class="yuru" href="gez.html">Kapıdan gir, evin içinde yürü</a></div></section>
 
   <div id="det">
@@ -398,20 +410,21 @@ footer#son{position:relative;z-index:2;min-height:130vh;display:flex;align-items
     <section class="ic" id="donanim">
       <h2>Her villada standart olacaklar</h2>
       <p class="giris">Isıtmalı havuz, güneş enerjisi, batarya ve yerden ısıtmanın yanına bunları da ekliyoruz.</p>
+      <div class="donfoto"><figure><img src="don_kapak.webp" width="1280" height="720" loading="lazy" decoding="async" alt="Havuzun üstünü yarıya kadar örten kapak, akşam"><figcaption>Havuz kapağı kapanırken.</figcaption></figure><figure><img src="don_mutfak.webp" width="1280" height="720" loading="lazy" decoding="async" alt="Yemek masasının yanında ızgaralı dış mutfak"><figcaption>Dış mutfak, yemek masasının yanında.</figcaption></figure><figure><img src="don_dus.webp" width="1280" height="720" loading="lazy" decoding="async" alt="Havuz kenarında ahşap perdeli dış duş"><figcaption>Dış duş ve bahçenin hazır ağacı.</figcaption></figure><figure><img src="don_hat.webp" width="1280" height="720" loading="lazy" decoding="async" alt="Zemin katın üstten kesitinde hava ve su hatları"><figcaption>Temiz hava ve su hatları, yerleri temsilidir.</figcaption></figure></div>
       <dl class="oner"><div><dt>Otomatik havuz kapağı</dt><dd>Tek düğmeyle kapanır; suyu ılık ve temiz tutar.</dd></div><div><dt>Klor kokmayan havuz</dt><dd>Tuzlu su sistemi, suyun dengesini kendi ayarlar.</dd></div><div><dt>Dış mutfak</dt><dd>Mutfağın önündeki terasta ızgara, evye ve tezgâh.</dd></div><div><dt>Sıcak sulu dış duş</dt><dd>Havuzun hemen yanında, kendi köşesinde.</dd></div><div><dt>Yetişmiş bahçe</dt><dd>Boylu ağaçlar, sık çit ve otomatik sulama teslim günü hazır.</dd></div><div><dt>Sürekli temiz hava</dt><dd>Pencere açmadan filtrelenmiş hava; ısı içeride kalır.</dd></div><div><dt>Arıtılmış, yumuşak su</dt><dd>Evin bütün musluklarında kireci alınmış su.</dd></div><div><dt>Yedek su deposu</dt><dd>Kesintide musluktan su akmaya devam eder.</dd></div><div><dt>Güvenlik</dt><dd>Kamera, alarm ve sizi tanıyan giriş kapısı.</dd></div><div><dt>Deprem güvenlik dosyası</dt><dd>Zemin etüdü, beton ve demir raporları, inşaat fotoğrafları size verilir.</dd></div><div><dt>Malzemenizi siz seçin</dt><dd>Taş, ahşap ve renkte üç hazır palet.</dd></div><div><dt>Ev kitabı</dt><dd>Garantiler, tesisat çizimleri ve kullanım videoları tek yerde.</dd></div></dl>
       <h3 class="sec-bas">İsterseniz ekleyin</h3>
       <p>Beğendiklerinize dokunun; ön talebinizle birlikte bize ulaşsın, size özel fiyat verelim.</p>
-      <div class="ekler" role="group" aria-label="İsteğe bağlı ekler"><button type="button" data-ek="Açılır kapanır pergola" aria-pressed="false"><b>Açılır kapanır pergola</b><span>Terasta, yağmurda kendi kapanan örtü</span></button><button type="button" data-ek="Bahçede ateş başı" aria-pressed="false"><b>Bahçede ateş başı</b><span>Sabit oturma grubu ve ateş çanağı</span></button><button type="button" data-ek="Şef mutfağı" aria-pressed="false"><b>Şef mutfağı</b><span>Buharlı fırın, geniş gömme buzdolabı, şarap dolabı</span></button><button type="button" data-ek="Buharlı duş" aria-pressed="false"><b>Buharlı duş</b><span>Ebeveyn banyosunda</span></button><button type="button" data-ek="Asansör" aria-pressed="false"><b>Asansör</b><span>Yeri her villada hazır</span></button><button type="button" data-ek="Akıllı ev üst paketi" aria-pressed="false"><b>Akıllı ev üst paketi</b><span>Odalarda ses, sahne aydınlatması, dokunmatik panel</span></button><button type="button" data-ek="Merkezi süpürge" aria-pressed="false"><b>Merkezi süpürge</b><span>Duvardan bağlanan hortum, sessiz motor</span></button><button type="button" data-ek="İki yıl bakım" aria-pressed="false"><b>İki yıl bakım</b><span>Havuz, bahçe ve teknik sistemler</span></button></div>
+      <div class="ekler" role="group" aria-label="İsteğe bağlı ekler"><button type="button" data-ek="Açılır kapanır pergola" aria-pressed="false"><img src="ek_pergola.webp" width="960" height="640" loading="lazy" decoding="async" alt="Kanatları açık pergola, altında oturma grubu"><b>Açılır kapanır pergola</b><span>Terasta, yağmurda kendi kapanan örtü</span></button><button type="button" data-ek="Bahçede ateş başı" aria-pressed="false"><img src="ek_ates.webp" width="960" height="640" loading="lazy" decoding="async" alt="Akşam, bahçede yanan ateş çanağı ve taş sedir"><b>Bahçede ateş başı</b><span>Sabit oturma grubu ve ateş çanağı</span></button><button type="button" data-ek="Şef mutfağı" aria-pressed="false"><img src="ek_sef.webp" width="960" height="640" loading="lazy" decoding="async" alt="Boydan buzdolabı, şarap dolabı ve iki fırınlı mutfak"><b>Şef mutfağı</b><span>Buharlı fırın, geniş gömme buzdolabı, şarap dolabı</span></button><button type="button" data-ek="Buharlı duş" aria-pressed="false"><img src="ek_buhar.webp" width="960" height="640" loading="lazy" decoding="async" alt="Cam kapılı, oturma banklı buharlı duş"><b>Buharlı duş</b><span>Ebeveyn banyosunda</span></button><button type="button" data-ek="Asansör" aria-pressed="false"><img src="ek_asansor.webp" width="960" height="640" loading="lazy" decoding="async" alt="Ceviz duvarda kapısı açık ev asansörü"><b>Asansör</b><span>Yeri her villada hazır</span></button><button type="button" data-ek="Akıllı ev üst paketi" aria-pressed="false"><img src="ek_akilli.webp" width="960" height="640" loading="lazy" decoding="async" alt="Duvarda ışık, ses, perde ve ısı düğmeleri olan dokunmatik panel"><b>Akıllı ev üst paketi</b><span>Odalarda ses, sahne aydınlatması, dokunmatik panel</span></button><button type="button" data-ek="Merkezi süpürge" aria-pressed="false"><img src="ek_supurge.webp" width="960" height="640" loading="lazy" decoding="async" alt="Duvardaki prize takılı süpürge hortumu"><b>Merkezi süpürge</b><span>Duvardan bağlanan hortum, sessiz motor</span></button><button type="button" data-ek="İki yıl bakım" aria-pressed="false"><b>İki yıl bakım</b><span>Havuz, bahçe ve teknik sistemler</span></button></div>
       <div class="bodrum">
         <div>
           <h3>Bodrum seçeneği</h3>
           <p>Kendi avlusundan gün ışığı alan 117 m² ek kat. Villa 235 m²’den 352 m² brüte çıkar. Aile odası, banyo, çamaşır ve depo için yer açılır.</p>
           <p class="kucuk">Temel kazısından önce seçilmesi gerekir. Belediye onayına ve zemin etüdüne bağlıdır.</p>
         </div>
-        <div class="ekler" role="group" aria-label="Bodrum seçenekleri"><button type="button" data-ek="Avlulu bodrum" data-bodrum="ana" aria-pressed="false"><b>Avlulu bodrum</b><span>117 m² ek kat</span></button><button type="button" data-ek="Sauna" data-bodrum="alt" aria-pressed="false"><b>Sauna</b><span>İki kişilik</span></button><button type="button" data-ek="Türk hamamı" data-bodrum="alt" aria-pressed="false"><b>Türk hamamı</b><span>Göbek taşı, yerden ısıtma</span></button><button type="button" data-ek="Sinema odası" data-bodrum="alt" aria-pressed="false"><b>Sinema odası</b><span>Ses yalıtımlı</span></button></div>
+        <div class="ekler" role="group" aria-label="Bodrum seçenekleri"><button type="button" data-ek="Avlulu bodrum" data-bodrum="ana" aria-pressed="false"><img src="ek_bodrum.webp" width="960" height="640" loading="lazy" decoding="async" alt="Bitkili avluya boydan camla açılan bodrum aile odası"><b>Avlulu bodrum</b><span>117 m² ek kat</span></button><button type="button" data-ek="Sauna" data-bodrum="alt" aria-pressed="false"><img src="ek_sauna.webp" width="960" height="640" loading="lazy" decoding="async" alt="Ahşap banklı sauna"><b>Sauna</b><span>İki kişilik</span></button><button type="button" data-ek="Türk hamamı" data-bodrum="alt" aria-pressed="false"><img src="ek_hamam.webp" width="960" height="640" loading="lazy" decoding="async" alt="Göbek taşı, kurnalar ve yıldızlı kubbe"><b>Türk hamamı</b><span>Göbek taşı, yerden ısıtma</span></button><button type="button" data-ek="Sinema odası" data-bodrum="alt" aria-pressed="false"><img src="ek_sinema.webp" width="960" height="640" loading="lazy" decoding="async" alt="Yıldız tavanlı sinema odası, iki sıra koltuk"><b>Sinema odası</b><span>Ses yalıtımlı</span></button></div>
       </div>
       <div class="ek-son"><p id="ek-durum" role="status">Henüz bir ek seçmediniz.</p><a class="btn-koyu" href="#iletisim" id="ek-git">Bilgi al</a></div>
-      <p class="dipnot">Bu liste proje aşamasındaki planımızdır; kesin donanım ve fiyatlar satış sözleşmesinde yazılır. Sitedeki görüntüler bu eklerden önce hazırlandı, hepsi henüz görünmüyor.</p>
+      <p class="dipnot">Bu liste proje aşamasındaki planımızdır; kesin donanım ve fiyatlar satış sözleşmesinde yazılır. Görseller bilgisayarda hazırlandı; ürünler, ölçüler ve yerleri uygulama projesinde kesinleşir. Evin içinde yürüyüş, villa ve yerleşim sayfaları bu donanımları henüz göstermiyor.</p>
     </section>
 
     <section class="ic" id="enerji">
@@ -653,5 +666,5 @@ footer#son{position:relative;z-index:2;min-height:130vh;display:flex;align-items
   </div>
 </footer>
 
-<script type="module" src="index.js?s=20261227v10"></script>
+<script type="module" src="index.js?s=20261227v11"></script>
 </body></html>

@@ -1,5 +1,5 @@
 // Seki Service Worker: sürümlü 3B varlıklar CacheFirst, HTML sayfalar NetworkFirst
-const CACHE = 'seki-20261227v10';
+const CACHE = 'seki-20261227v11';
 const IMMUTABLE = /\.(bin|webp|woff2|jpg|png|svg|pdf)$|three\.module\.min\.js/i;
 
 self.addEventListener('install', e => {

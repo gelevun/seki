@@ -3,7 +3,8 @@ import * as T from './three.module.min.js';
 import {
   $, lim, az, telefon, dusukMu, binAl, dokuYukle,
   KAR, KURE, GUR, RUZ, parcaKur, camGeoKur, isikGeoKur
-} from './ortak.js?s=20261227v10';
+} from './ortak.js?s=20261227v11';
+import { ekKur, AGAC } from './ek.js?s=20261227v11';
 
 const cv = $('c');
 let r;
@@ -87,6 +88,11 @@ function bitkiler() {
   const L = {};
   for (const b of YJ.b) { const [k, , x, y, z, sx, sz] = b; (L[k + '1'] ??= []).push([x, z, -y, sx, sz, 1, 0]); }
   for (const v of YJ.villa) for (const b of J.b) if (b[1] === 'E') (L[b[0] + '1'] ??= []).push([v[3] ? v[1] + 12.25 - b[2] : v[1] + b[2], b[4] + v[5], v[2] - b[3], b[5], b[6], 0.5, 0]);
+  // her bahçede teslim günü hazır bir ağaç; öne çıkan villada ayrıntılı hâli
+  for (const v of YJ.villa) {
+    const [k, x, z, h] = AGAC[v[0]];
+    (L[k + (v[0] === SECILI ? '0' : '1')] ??= []).push([v[1] + x, v[5], v[2] + z, h, h, 1, v[0]]);
+  }
   for (const kl in L) {
     const k = kl.slice(0, -1), lod = +kl.at(-1), q = L[kl], n = q.length;
     const I = new Float32Array(n * 4), I2 = new Float32Array(n * 4);
@@ -161,7 +167,7 @@ const alanM = M({
   o: { transparent: true, depthWrite: false }
 });
 
-let isikR, parlak;
+let isikR, parlak, donanim = null;
 const villalar = [];
 
 function kur() {
@@ -246,6 +252,7 @@ function kur() {
   bitkiler();
 }
 
+const EKSET = ['X'];
 const dusuk = dusukMu(r);
 const kucuk = telefon || dusuk, ek = kucuk ? '_m' : '';
 const DOKU = k => ({
@@ -322,11 +329,11 @@ const kar = t => t * t * (3 - 2 * t);
 const enBoy = () => innerWidth / innerHeight;
 const dik = () => enBoy() < 0.8;
 let DUR = [], K = null;
-const ALAN = ['hx', 'hy', 'hz', 'a', 'e', 'u', 'f', 'g', 'k', 'ac', 'kx', 'ky'];
+const ALAN = ['hx', 'hy', 'hz', 'a', 'e', 'u', 'f', 'g', 'k', 'ac', 'kx', 'ky', 'kp', 'st'];
 
 function duraklar(D) {
   DUR = D.map(d => {
-    const q = { kx: 0, ky: 0, ac: 0, k: 99, ...d, ...(dik() ? { kx: 0, ...d.d } : {}) };
+    const q = { kx: 0, ky: 0, ac: 0, kp: 0, st: 0, k: 99, ...d, ...(dik() ? { kx: 0, ...d.d } : {}) };
     delete q.d;
     return q;
   });
@@ -356,6 +363,7 @@ function kamKur(o) {
   const v = villalar.find(v => v.id === SECILI);
   KES.value = o.k > 60 ? 1e4 : v.z0 + o.k;
   AC.value = o.ac;
+  if (donanim) { donanim.EK.kp.value = o.kp; donanim.EK.st.value = o.st; donanim.ciz(); }
   U.gece.value = !isikVar.gun ? 1 : !isikVar.aks ? 0 : lim(o.g, 0, 1);
   const g = U.gece.value;
   isikR.value[0].set(0.97 + 0.03 * g, 0.95 - 0.01 * g, 0.90 - 0.10 * g);
@@ -457,6 +465,7 @@ export async function baslat() {
   await isikYukle('aks', 1);
   hazirMi = true;
   requestAnimationFrame(kare);
+  ekKur({ r, U, M, kati, KES, villalar, havuz: YJ.havuz, secili: SECILI, kucuk, set: EKSET }).then(e => { donanim = e; }).catch(console.error);
   return YJ;
 }
 
@@ -479,5 +488,6 @@ export const M_ = {
   get K() { return K; },
   set K(v) { K = v; },
   ilerleme: () => inen / top_,
-  r, U, isikVar, kam
+  r, U, isikVar, kam,
+  get ek() { return donanim; }
 };

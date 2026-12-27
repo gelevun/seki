@@ -1,5 +1,5 @@
-import { baslat, M_ } from './motor.js?s=20261227v10';
-import { $, lim, az, WA, fotografla, swKayit, urlParam } from './ortak.js?s=20261227v10';
+import { baslat, M_ } from './motor.js?s=20261227v11';
+import { $, lim, az, WA, fotografla, swKayit, urlParam } from './ortak.js?s=20261227v11';
 
 swKayit();
 const kok = document.documentElement;
@@ -43,7 +43,7 @@ const bol = [...document.querySelectorAll('[data-n]')];
 const det = $('det'), bas = document.querySelector('header'), per = $('per');
 const kartlar = [...document.querySelectorAll('.bol>div')];
 const izNoktalar = [...document.querySelectorAll('#izle button')];
-const dar = matchMedia('(max-width:800px)');
+const dar = matchMedia('(max-width:800px),(max-aspect-ratio:4/5)');
 let orta = [], Hs = 0;
 
 function olc() {
@@ -63,16 +63,25 @@ function duraklar() {
     { s: 3, hx: ex + 7.0, hy: z + 3.9, hz: ey + 8.7, a: 0.12, e: 0.035, u: 15.5, f: 40, g: 1, kx: -0.15, d: { hx: ex + 7.2, u: 17, f: 50, ky: 0.12 } },
     { s: 3.3, hx: ex + 7.0, hy: z + 4.1, hz: ey + 8.7, a: 0.02, e: 0.05, u: 15, f: 40, g: 1, kx: -0.15, d: { hx: ex + 7.2, u: 17, f: 50, ky: 0.12 } },
     { s: 4, hx: ex + 4.6, hy: z + 1.5, hz: ey + 12.0, a: -0.80, e: 0.17, u: 15, f: 44, g: 1, kx: -0.15, d: { hx: ex + 5.2, hy: z + 1.2, a: -0.92, e: 0.26, u: 20, f: 54, ky: 0.13 } },
-    { s: 5, hx: ex + 5.0, hy: z + 6.6, hz: ey + 6.0, a: -0.72, e: 0.70, u: 23, f: 36, g: 0, kx: 0.13, d: { hx: ex + 5.6, u: 31, f: 46, ky: 0.13 } },
+    // havuz kapağı: kaydırdıkça kapanır
+    { s: 4.3, hx: ex + 4.4, hy: z + 0.7, hz: ey + 13.4, a: -0.86, e: 0.30, u: 12, f: 44, g: 1, kx: 0.15, kp: 0.02, d: { hx: ex + 4.6, a: -0.95, e: 0.42, u: 16, f: 54, kx: 0, ky: 0.13 } },
+    { s: 4.62, hx: ex + 4.2, hy: z + 0.6, hz: ey + 13.6, a: -0.72, e: 0.36, u: 11.5, f: 44, g: 1, kx: 0.15, kp: 1, d: { hx: ex + 4.6, a: -0.86, e: 0.46, u: 16, f: 54, kx: 0, ky: 0.13 } },
+    { s: 5, kp: 1, hx: ex + 5.0, hy: z + 6.6, hz: ey + 6.0, a: -0.72, e: 0.70, u: 23, f: 36, g: 0, kx: 0.13, d: { hx: ex + 5.6, u: 31, f: 46, ky: 0.13 } },
     { s: 5.3, hx: ex + 5.0, hy: z + 6.6, hz: ey + 6.0, a: -0.95, e: 0.78, u: 22, f: 36, g: 0, kx: 0.13, d: { hx: ex + 5.6, u: 30, f: 46, ky: 0.13 } },
     { s: 6, hx: ex + 4.0, hy: z + 1.5, hz: ey + 12.6, a: -0.76, e: 0.31, u: 18, f: 44, g: 0, kx: -0.15, d: { hx: ex + 5.2, hy: z + 1.2, a: -0.92, e: 0.22, u: 22, f: 54, ky: 0.13 } },
+    { s: 6.33, hx: ex + 11.1, hy: z + 0.95, hz: ey + 10.5, a: -1.30, e: 0.24, u: 5.6, f: 44, g: 0, kx: 0.13, d: { hx: ex + 11.3, hy: z + 0.7, a: -1.22, e: 0.30, u: 7.2, f: 54, kx: 0, ky: 0.13 } },
+    { s: 6.48, hx: ex + 11.3, hy: z + 0.95, hz: ey + 10.6, a: -1.18, e: 0.21, u: 5.2, f: 44, g: 0, kx: 0.13, d: { hx: ex + 11.4, hy: z + 0.7, a: -1.12, e: 0.28, u: 6.8, f: 54, kx: 0, ky: 0.13 } },
+    { s: 6.67, hx: ex + 8.9, hy: z + 1.15, hz: ey + 13.5, a: -1.02, e: 0.13, u: 7.0, f: 42, g: 0, kx: -0.15, d: { hx: ex + 8.9, hy: z + 1.0, a: -1.05, e: 0.2, u: 8.8, f: 52, ky: 0.13 } },
+    { s: 6.8, hx: ex + 8.9, hy: z + 1.2, hz: ey + 13.5, a: -1.18, e: 0.12, u: 6.7, f: 42, g: 0, kx: -0.15, d: { hx: ex + 8.9, hy: z + 1.0, a: -1.2, e: 0.18, u: 8.6, f: 52, ky: 0.13 } },
     { s: 7, hx: ex + 6.2, hy: z + 3.4, hz: ey + 7.0, a: -0.36, e: 0.42, u: 28, f: 36, g: 0, kx: 0.12, d: { u: 37, f: 46, ky: 0.13 } },
     { s: 7.35, hx: ex + 6.2, hy: z + 3.2, hz: ey + 6.6, a: -0.30, e: 0.62, u: 26, f: 36, g: 0, k: 8.9, ac: 0, kx: 0.10, d: { u: 36, f: 46, ky: 0.13 } },
     { s: 7.85, hx: ex + 6.2, hy: z + 3.6, hz: ey + 5.9, a: 0, e: 1.30, u: 26, f: 36, g: 0, k: 5.05, ac: 1, kx: -0.13, d: { u: 40, f: 46, ky: 0.13 } },
     { s: 8.25, hx: ex + 6.2, hy: z + 3.6, hz: ey + 5.9, a: 0, e: 1.30, u: 26, f: 36, g: 0, k: 5.05, ac: 1, kx: -0.13, d: { u: 40, f: 46, ky: 0.13 } },
     { s: 8.8, hx: ex + 6.2, hy: z, hz: ey + 5.9, a: 0, e: 1.30, u: 26, f: 36, g: 0, k: 1.55, ac: 1, kx: -0.13, d: { u: 40, f: 46, ky: 0.13 } },
-    { s: 9.3, hx: ex + 6.2, hy: z, hz: ey + 5.9, a: 0, e: 1.22, u: 25, f: 36, g: 0, k: 1.55, ac: 1, kx: -0.10, d: { u: 40, f: 46, ky: 0.10 } },
-    { s: 9.62, hx: ex + 7.2, hy: z + 1.6, hz: ey + 7, a: 0, e: 0.25, u: 2.2, f: 62, g: 0, k: 4.5, ac: 0.6, d: { f: 78 } },
+    { s: 9.18, hx: ex + 6.2, hy: z, hz: ey + 5.9, a: 0, e: 1.28, u: 25.5, f: 36, g: 0, k: 1.55, ac: 1, kx: -0.12, d: { u: 40, f: 46, ky: 0.12 } },
+    { s: 9.4, hx: ex + 7.2, hy: z, hz: ey + 4.6, a: 0.10, e: 1.12, u: 25, f: 36, g: 0, k: 1.55, ac: 1, st: 1, kx: 0.13, d: { hx: ex + 7.7, u: 43, f: 46, kx: 0, ky: 0.13 } },
+    { s: 9.68, hx: ex + 7.2, hy: z, hz: ey + 4.6, a: 0.16, e: 1.06, u: 24, f: 36, g: 0, k: 1.55, ac: 1, st: 1, kx: 0.13, d: { hx: ex + 7.7, u: 42, f: 46, kx: 0, ky: 0.13 } },
+    { s: 9.84, hx: ex + 7.2, hy: z + 1.6, hz: ey + 7, a: 0, e: 0.25, u: 2.2, f: 62, g: 0, k: 4.5, ac: 0.6, d: { f: 78 } },
     { s: 10, hx: ex + 7.2, hy: z + 1.6, hz: ey + 7, a: 0, e: 0.02, u: 1.6, f: 62, g: 0, k: 99, d: { f: 78 } },
     { s: 10.9, hx: 46, hy: 0, hz: 31, a: -0.05, e: 0.5, u: 92, f: 36, g: 1, d: { hx: 44, hz: 20, a: -0.9, e: 0.86, u: 180, f: 46, ky: 0.05 } },
     { s: 11.4, hx: 46, hy: 0, hz: 31, a: 0.24, e: 0.42, u: 84, f: 36, g: 1, ky: 0.05, d: { hx: 44, hz: 20, a: -0.72, e: 0.80, u: 172, f: 46, ky: 0.12 } }
@@ -91,7 +100,7 @@ function nerede() {
 }
 
 // ---------- 3B etiketler ----------
-const G = { ust: { acik: 0 }, zemin: { acik: 0 }, kapi: { acik: 0 } };
+const G = { ust: { acik: 0 }, zemin: { acik: 0 }, kapi: { acik: 0 }, hat: { acik: 0 } };
 function etiketler() {
   const e = M_.villalar.find(v => v.id === 4);
   const k = (g, t, x, y, h, kc, s = 'm2') => {
@@ -107,6 +116,10 @@ function etiketler() {
   }
   for (const [t, x, y, c] of [['13,8 m²', 300, 250], ['4,3 m²', 470, 190, 1], ['2,5 m²', 690, 235, 1], ['7,5 m²', 620, 365], ['36,2 m²', 300, 925], ['10 m²', 722, 710], ['16,3 m²', 1050, 560], ['3,1 m²', 1130, 210, 1]]) {
     k('zemin', t, 29.068 + x / 100, 34.291 + y / 100, e.z0 + 1.1, c);
+  }
+  // hava ve su hatlarının adları
+  for (const [t, x, y, r] of [['Temiz hava', 6.4, 7.1, 'hv'], ['Kullanılmış hava', 7.4, 2.75, 'ck'], ['Arıtılmış su', 8.6, 4.95, 'su'], ['Yedek su deposu', 12.9, -0.1, 'su'], ['Hava cihazı', 11.2, 0.95, 'hv']]) {
+    k('hat', t, 29.068 + x, 34.291 + y, e.z0 + 1.35, t === 'Hava cihazı', 'sis ' + r);
   }
   for (const [i, x, y] of [[1, 3.4, 46.9], [2, 5.0, 29.4], [3, 7.1, 11.8], [4, 44.5, 47.5], [5, 45.1, 14.5], [6, 69.8, 35.3], [7, 51.5, 5.6], [8, 78.1, 31.3], [9, 104.8, 10.1]]) {
     const v = M_.villalar.find(v => v.id === i);
@@ -196,15 +209,16 @@ function guncelle() {
 
   ac('kapi', n > 1.62 && n < 2.45);
   ac('ust', n > 7.86 && n < 8.42);
-  ac('zemin', n > 8.82 && n < 9.4);
+  ac('zemin', n > 8.82 && n < 9.2);
+  ac('hat', n > 9.36 && n < 9.72);
   if (n > 2.2) M_.gunHazirla();
-  gir(n > 9.66 && n < 10.62);
+  gir(n > 9.87 && n < 10.62);
   if (n > 8 && !panoHazir) onYukle();
 
   // Karartma yazıyla birlikte gelir ve gider, yazının boyu kadar yer kaplar
   per.style.opacity = t < 1 ? 0 : n > 10.85 ? 1 : enCok;
   if (dar.matches) per.style.setProperty('--kb', (n > 10.85 ? Hs * 0.6 : (enKart?.offsetHeight ?? 0) + 34) + 'px');
-  const r = Math.round(n), b = bol[r];
+  const b = bol.reduce((a, q) => Math.abs(q.dataset.n - n) < Math.abs(a.dataset.n - n) ? q : a);
   per.classList.toggle('sg', !!b?.classList.contains('sag'));
   per.classList.toggle('alt', n > 10.8 || !!b?.classList.contains('alcak'));
 
@@ -223,7 +237,7 @@ function guncelle() {
       else if (donR && donR.top < Hs * 0.55 && donR.bottom > Hs * 0.45) aktif = 7;
       else aktif = 6;
     } else if (n >= 10.6) aktif = 9;
-    else if (n >= 9.5) aktif = 5;
+    else if (n >= 9.8) aktif = 5;
     else if (n >= 7.2) aktif = 4;
     else if (n >= 4.6) aktif = 3;
     else if (n >= 2.6) aktif = 2;
