@@ -3,8 +3,8 @@ import * as T from './three.module.min.js';
 import {
   $, lim, az, telefon, dusukMu, binAl, dokuYukle,
   KAR, KURE, GUR, RUZ, parcaKur, camGeoKur, isikGeoKur
-} from './ortak.js?s=20261227v11';
-import { ekKur, AGAC } from './ek.js?s=20261227v11';
+} from './ortak.js?s=20261227v12';
+import { ekKur, AGAC } from './ek.js?s=20261227v12';
 
 const cv = $('c');
 let r;
@@ -34,6 +34,7 @@ const U = {
   uzak2: { value: null },
   gece: { value: 0 },
   sil: { value: 0 },
+  isin: { value: 0 }, // seçili ev kararır, içinden geçen hatlar öne çıkar
   gunes: { value: new T.Vector3(-0.623, 0.545, 0.561) }
 };
 const KURE_K = KAR + KURE;
@@ -43,8 +44,8 @@ function kati(k = {}) {
   return M({
     u: { h: { value: null }, h2: { value: null }, kesit: k.kesit ?? { value: 1e4 }, ac: k.ac ?? { value: 0 }, hk: { value: null } },
     v: `attribute vec4 yn;varying vec2 u_;varying vec3 n_,w_;varying float g_;void main(){vec4 w=modelMatrix*vec4(position,1.);u_=uv;n_=mat3(modelMatrix)*yn.xyz;g_=yn.w;w_=w.xyz;gl_Position=projectionMatrix*viewMatrix*w;}`,
-    f: `uniform sampler2D h,h2,hk,yans,yans2;uniform float gece,kesit,ac;varying vec2 u_;varying vec3 n_,w_;varying float g_;${KURE_K}void main(){${k.kesit ? 'if(w_.y>kesit)discard;if(!gl_FrontFacing){gl_FragColor=vec4(.13,.14,.145,1.);return;}' : ''}vec3 c=iki(h,h2,u_,gece);${k.ic ? 'if(ac>.002)c=mix(c,texture2D(hk,u_).rgb,ac);' : ''}
-if(g_>.01){vec3 v=normalize(w_-cameraPosition),n=normalize(n_);float q=clamp(-dot(v,n),0.,1.);float F=(.035+.75*pow(1.-q,5.))*g_;vec3 y=ikil(yans,yans2,kure(reflect(v,n)),4.5*(1.-g_),gece);c=c*(1.-F*.6)+y*F*.8;}gl_FragColor=vec4(c,1.);}`,
+    f: `uniform sampler2D h,h2,hk,yans,yans2;uniform float gece,kesit,ac,isin;varying vec2 u_;varying vec3 n_,w_;varying float g_;${KURE_K}void main(){${k.kesit ? 'if(w_.y>kesit)discard;if(!gl_FrontFacing){gl_FragColor=vec4(.13,.14,.145,1.);return;}' : ''}vec3 c=iki(h,h2,u_,gece);${k.ic ? 'if(ac>.002)c=mix(c,texture2D(hk,u_).rgb,ac);' : ''}
+if(g_>.01){vec3 v=normalize(w_-cameraPosition),n=normalize(n_);float q=clamp(-dot(v,n),0.,1.);float F=(.035+.75*pow(1.-q,5.))*g_;vec3 y=ikil(yans,yans2,kure(reflect(v,n)),4.5*(1.-g_),gece);c=c*(1.-F*.6)+y*F*.8;}${k.kesit ? 'if(isin>.002)c=mix(c,vec3(.035,.055,.07)+dot(c,vec3(.3,.5,.2))*vec3(.20,.27,.31),isin);' : ''}gl_FragColor=vec4(c,1.);}`,
     o: k.kesit ? { side: T.DoubleSide } : {}
   });
 }
@@ -364,6 +365,7 @@ function kamKur(o) {
   KES.value = o.k > 60 ? 1e4 : v.z0 + o.k;
   AC.value = o.ac;
   if (donanim) { donanim.EK.kp.value = o.kp; donanim.EK.st.value = o.st; donanim.ciz(); }
+  U.isin.value = o.st * .92;
   U.gece.value = !isikVar.gun ? 1 : !isikVar.aks ? 0 : lim(o.g, 0, 1);
   const g = U.gece.value;
   isikR.value[0].set(0.97 + 0.03 * g, 0.95 - 0.01 * g, 0.90 - 0.10 * g);

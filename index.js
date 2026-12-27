@@ -1,5 +1,5 @@
-import { baslat, M_ } from './motor.js?s=20261227v11';
-import { $, lim, az, WA, fotografla, swKayit, urlParam } from './ortak.js?s=20261227v11';
+import { baslat, M_ } from './motor.js?s=20261227v12';
+import { $, lim, az, WA, fotografla, swKayit, urlParam } from './ortak.js?s=20261227v12';
 
 swKayit();
 const kok = document.documentElement;
@@ -60,28 +60,36 @@ function duraklar() {
     { s: 1, hx: ex + 6.6, hy: z + 3.5, hz: ey + 8.7, a: -0.16, e: 0.13, u: 29, f: 36, g: 1, kx: 0.13, d: { u: 35, f: 46, ky: 0.13 } },
     { s: 1.35, hx: ex + 6.6, hy: z + 3.5, hz: ey + 8.7, a: -0.24, e: 0.15, u: 28, f: 36, g: 1, kx: 0.13, d: { u: 34, f: 46, ky: 0.13 } },
     { s: 2, hx: 51, hy: 0, hz: 31, a: -0.04, e: 0.66, u: 122, f: 36, g: 1, kx: -0.03, ky: 0.17, d: { hx: 42.6, hz: 20.6, a: -0.9, e: 0.9, u: 188, f: 46, ky: 0.135 } },
+    { s: 2.6, hx: ex + 6.8, hy: z + 3.6, hz: ey + 9, a: 0.34, e: 0.2, u: 27, f: 38, g: 1, kx: 0.15, d: { hx: ex + 7, u: 33, f: 48, ky: 0.15 } },
     { s: 3, hx: ex + 7.0, hy: z + 3.9, hz: ey + 8.7, a: 0.12, e: 0.035, u: 15.5, f: 40, g: 1, kx: -0.15, d: { hx: ex + 7.2, u: 17, f: 50, ky: 0.12 } },
     { s: 3.3, hx: ex + 7.0, hy: z + 4.1, hz: ey + 8.7, a: 0.02, e: 0.05, u: 15, f: 40, g: 1, kx: -0.15, d: { hx: ex + 7.2, u: 17, f: 50, ky: 0.12 } },
     { s: 4, hx: ex + 4.6, hy: z + 1.5, hz: ey + 12.0, a: -0.80, e: 0.17, u: 15, f: 44, g: 1, kx: -0.15, d: { hx: ex + 5.2, hy: z + 1.2, a: -0.92, e: 0.26, u: 20, f: 54, ky: 0.13 } },
-    // havuz kapağı: kaydırdıkça kapanır
-    { s: 4.3, hx: ex + 4.4, hy: z + 0.7, hz: ey + 13.4, a: -0.86, e: 0.30, u: 12, f: 44, g: 1, kx: 0.15, kp: 0.02, d: { hx: ex + 4.6, a: -0.95, e: 0.42, u: 16, f: 54, kx: 0, ky: 0.13 } },
-    { s: 4.62, hx: ex + 4.2, hy: z + 0.6, hz: ey + 13.6, a: -0.72, e: 0.36, u: 11.5, f: 44, g: 1, kx: 0.15, kp: 1, d: { hx: ex + 4.6, a: -0.86, e: 0.46, u: 16, f: 54, kx: 0, ky: 0.13 } },
+    // havuz kapağı: kaydırdıkça kapanır, ardından hemen yanındaki dış duş
+    { s: 4.15, hx: ex + 4.4, hy: z + 0.7, hz: ey + 13.4, a: -0.86, e: 0.30, u: 12, f: 44, g: 1, kx: 0.15, kp: 0.02, d: { hx: ex + 4.6, a: -0.95, e: 0.42, u: 16, f: 54, kx: 0, ky: 0.13 } },
+    { s: 4.32, hx: ex + 4.2, hy: z + 0.6, hz: ey + 13.6, a: -0.72, e: 0.36, u: 11.5, f: 44, g: 1, kx: 0.15, kp: 1, d: { hx: ex + 4.6, a: -0.86, e: 0.46, u: 16, f: 54, kx: 0, ky: 0.13 } },
+    { s: 4.47, kp: 1, hx: ex + 8.9, hy: z + 1.15, hz: ey + 13.5, a: -1.02, e: 0.13, u: 7.0, f: 42, g: 1, kx: -0.15, d: { hx: ex + 8.9, hy: z + 1.0, a: -1.05, e: 0.2, u: 8.8, f: 52, ky: 0.13 } },
+    { s: 4.57, kp: 1, hx: ex + 8.9, hy: z + 1.2, hz: ey + 13.5, a: -1.18, e: 0.12, u: 6.7, f: 42, g: 1, kx: -0.15, d: { hx: ex + 8.9, hy: z + 1.0, a: -1.2, e: 0.18, u: 8.6, f: 52, ky: 0.13 } },
+    // akıllı ev: ışıkları yanan cephe
+    { s: 4.71, kp: 1, hx: ex + 6.8, hy: z + 3.1, hz: ey + 9.5, a: 0.05, e: 0.17, u: 18, f: 42, g: 1, kx: 0.14, d: { hx: ex + 6.8, hy: z + 3.0, u: 25, f: 50, kx: 0, ky: 0.13 } },
+    { s: 4.82, kp: 1, hx: ex + 6.8, hy: z + 3.2, hz: ey + 9.5, a: -0.08, e: 0.19, u: 17.5, f: 42, g: 1, kx: 0.14, d: { hx: ex + 6.8, hy: z + 3.0, u: 24.5, f: 50, kx: 0, ky: 0.13 } },
     { s: 5, kp: 1, hx: ex + 5.0, hy: z + 6.6, hz: ey + 6.0, a: -0.72, e: 0.70, u: 23, f: 36, g: 0, kx: 0.13, d: { hx: ex + 5.6, u: 31, f: 46, ky: 0.13 } },
-    { s: 5.3, hx: ex + 5.0, hy: z + 6.6, hz: ey + 6.0, a: -0.95, e: 0.78, u: 22, f: 36, g: 0, kx: 0.13, d: { hx: ex + 5.6, u: 30, f: 46, ky: 0.13 } },
+    { s: 5.2, hx: ex + 5.0, hy: z + 6.6, hz: ey + 6.0, a: -0.95, e: 0.78, u: 22, f: 36, g: 0, kx: 0.13, d: { hx: ex + 5.6, u: 30, f: 46, ky: 0.13 } },
+    // hava ve su: ev kararır, içinden geçen hatlar dışarıdan görünür
+    { s: 5.42, kp: 1, st: 1, hx: ex + 8.2, hy: z + 0.4, hz: ey + 4.9, a: 0.62, e: 0.82, u: 25, f: 36, g: 0, kx: 0.13, d: { hx: ex + 9.0, u: 37, f: 46, kx: 0, ky: 0.13 } },
+    { s: 5.62, kp: 1, st: 1, hx: ex + 8.2, hy: z + 0.4, hz: ey + 4.9, a: 0.74, e: 0.88, u: 24.5, f: 36, g: 0, kx: 0.13, d: { hx: ex + 9.0, u: 36.5, f: 46, kx: 0, ky: 0.13 } },
     { s: 6, hx: ex + 4.0, hy: z + 1.5, hz: ey + 12.6, a: -0.76, e: 0.31, u: 18, f: 44, g: 0, kx: -0.15, d: { hx: ex + 5.2, hy: z + 1.2, a: -0.92, e: 0.22, u: 22, f: 54, ky: 0.13 } },
     { s: 6.33, hx: ex + 11.1, hy: z + 0.95, hz: ey + 10.5, a: -1.30, e: 0.24, u: 5.6, f: 44, g: 0, kx: 0.13, d: { hx: ex + 11.3, hy: z + 0.7, a: -1.22, e: 0.30, u: 7.2, f: 54, kx: 0, ky: 0.13 } },
     { s: 6.48, hx: ex + 11.3, hy: z + 0.95, hz: ey + 10.6, a: -1.18, e: 0.21, u: 5.2, f: 44, g: 0, kx: 0.13, d: { hx: ex + 11.4, hy: z + 0.7, a: -1.12, e: 0.28, u: 6.8, f: 54, kx: 0, ky: 0.13 } },
-    { s: 6.67, hx: ex + 8.9, hy: z + 1.15, hz: ey + 13.5, a: -1.02, e: 0.13, u: 7.0, f: 42, g: 0, kx: -0.15, d: { hx: ex + 8.9, hy: z + 1.0, a: -1.05, e: 0.2, u: 8.8, f: 52, ky: 0.13 } },
-    { s: 6.8, hx: ex + 8.9, hy: z + 1.2, hz: ey + 13.5, a: -1.18, e: 0.12, u: 6.7, f: 42, g: 0, kx: -0.15, d: { hx: ex + 8.9, hy: z + 1.0, a: -1.2, e: 0.18, u: 8.6, f: 52, ky: 0.13 } },
+    // bahçe: duvar, çit, ağaç, çim
+    { s: 6.64, hx: ex + 9.2, hy: z + 0.6, hz: ey + 12.6, a: 0.42, e: 0.60, u: 16.5, f: 42, g: 0, kx: -0.2, d: { hx: ex + 9.4, hy: z + 0.4, hz: ey + 11.6, e: 0.78, u: 21, f: 52, kx: 0, ky: 0.13 } },
+    { s: 6.8, hx: ex + 9.2, hy: z + 0.6, hz: ey + 12.6, a: 0.58, e: 0.64, u: 16, f: 42, g: 0, kx: -0.2, d: { hx: ex + 9.4, hy: z + 0.4, hz: ey + 11.6, e: 0.82, u: 20.5, f: 52, kx: 0, ky: 0.13 } },
     { s: 7, hx: ex + 6.2, hy: z + 3.4, hz: ey + 7.0, a: -0.36, e: 0.42, u: 28, f: 36, g: 0, kx: 0.12, d: { u: 37, f: 46, ky: 0.13 } },
     { s: 7.35, hx: ex + 6.2, hy: z + 3.2, hz: ey + 6.6, a: -0.30, e: 0.62, u: 26, f: 36, g: 0, k: 8.9, ac: 0, kx: 0.10, d: { u: 36, f: 46, ky: 0.13 } },
     { s: 7.85, hx: ex + 6.2, hy: z + 3.6, hz: ey + 5.9, a: 0, e: 1.30, u: 26, f: 36, g: 0, k: 5.05, ac: 1, kx: -0.13, d: { u: 40, f: 46, ky: 0.13 } },
     { s: 8.25, hx: ex + 6.2, hy: z + 3.6, hz: ey + 5.9, a: 0, e: 1.30, u: 26, f: 36, g: 0, k: 5.05, ac: 1, kx: -0.13, d: { u: 40, f: 46, ky: 0.13 } },
     { s: 8.8, hx: ex + 6.2, hy: z, hz: ey + 5.9, a: 0, e: 1.30, u: 26, f: 36, g: 0, k: 1.55, ac: 1, kx: -0.13, d: { u: 40, f: 46, ky: 0.13 } },
-    { s: 9.18, hx: ex + 6.2, hy: z, hz: ey + 5.9, a: 0, e: 1.28, u: 25.5, f: 36, g: 0, k: 1.55, ac: 1, kx: -0.12, d: { u: 40, f: 46, ky: 0.12 } },
-    { s: 9.4, hx: ex + 7.2, hy: z, hz: ey + 4.6, a: 0.10, e: 1.12, u: 25, f: 36, g: 0, k: 1.55, ac: 1, st: 1, kx: 0.13, d: { hx: ex + 7.7, u: 43, f: 46, kx: 0, ky: 0.13 } },
-    { s: 9.68, hx: ex + 7.2, hy: z, hz: ey + 4.6, a: 0.16, e: 1.06, u: 24, f: 36, g: 0, k: 1.55, ac: 1, st: 1, kx: 0.13, d: { hx: ex + 7.7, u: 42, f: 46, kx: 0, ky: 0.13 } },
-    { s: 9.84, hx: ex + 7.2, hy: z + 1.6, hz: ey + 7, a: 0, e: 0.25, u: 2.2, f: 62, g: 0, k: 4.5, ac: 0.6, d: { f: 78 } },
+    { s: 9.3, hx: ex + 6.2, hy: z, hz: ey + 5.9, a: 0, e: 1.28, u: 25.5, f: 36, g: 0, k: 1.55, ac: 1, kx: -0.12, d: { u: 40, f: 46, ky: 0.12 } },
+    { s: 9.62, hx: ex + 7.2, hy: z + 1.6, hz: ey + 7, a: 0, e: 0.25, u: 2.2, f: 62, g: 0, k: 4.5, ac: 0.6, d: { f: 78 } },
     { s: 10, hx: ex + 7.2, hy: z + 1.6, hz: ey + 7, a: 0, e: 0.02, u: 1.6, f: 62, g: 0, k: 99, d: { f: 78 } },
     { s: 10.9, hx: 46, hy: 0, hz: 31, a: -0.05, e: 0.5, u: 92, f: 36, g: 1, d: { hx: 44, hz: 20, a: -0.9, e: 0.86, u: 180, f: 46, ky: 0.05 } },
     { s: 11.4, hx: 46, hy: 0, hz: 31, a: 0.24, e: 0.42, u: 84, f: 36, g: 1, ky: 0.05, d: { hx: 44, hz: 20, a: -0.72, e: 0.80, u: 172, f: 46, ky: 0.12 } }
@@ -100,7 +108,7 @@ function nerede() {
 }
 
 // ---------- 3B etiketler ----------
-const G = { ust: { acik: 0 }, zemin: { acik: 0 }, kapi: { acik: 0 }, hat: { acik: 0 } };
+const G = { ust: { acik: 0 }, zemin: { acik: 0 }, kapi: { acik: 0 }, hat: { acik: 0 }, ev: { acik: 0 }, bahce: { acik: 0 } };
 function etiketler() {
   const e = M_.villalar.find(v => v.id === 4);
   const k = (g, t, x, y, h, kc, s = 'm2') => {
@@ -118,8 +126,15 @@ function etiketler() {
     k('zemin', t, 29.068 + x / 100, 34.291 + y / 100, e.z0 + 1.1, c);
   }
   // hava ve su hatlarının adları
-  for (const [t, x, y, r] of [['Temiz hava', 6.4, 7.1, 'hv'], ['Kullanılmış hava', 7.4, 2.75, 'ck'], ['Arıtılmış su', 8.6, 4.95, 'su'], ['Yedek su deposu', 12.9, -0.1, 'su'], ['Hava cihazı', 11.2, 0.95, 'hv']]) {
+  for (const [t, x, y, r] of [['Temiz hava', 6.4, 7.1, 'hv'], ['Kullanılmış hava', 7.4, 2.75, 'ck'], ['Arıtılmış su', 8.6, 4.95, 'su'], ['Yedek su deposu', 13.6, 4.3, 'su'], ['Hava cihazı', 11.2, 0.95, 'hv']]) {
     k('hat', t, 29.068 + x, 34.291 + y, e.z0 + 1.35, t === 'Hava cihazı', 'sis ' + r);
+  }
+  // akıllı ev ve bahçe etiketleri [ad, x, y, yükseklik, sınıf]
+  for (const [t, x, y, hh, r, c] of [['Perde', 3.3, 11.6, 5.1, 'hv'], ['Isı', 10.6, 11.2, 5.1, 'ck'], ['Işık', 3.3, 11.6, 1.9, 'ck yt'], ['Müzik', 7.2, 9.4, 3.1, 'hv', 1], ['Havuz', 6.4, 15.6, 0.2, 'su'], ['Kamera', 13.0, 11.0, 2.9, 'hv', 1]]) {
+    k('ev', t, 29.068 + x, 34.291 + y, e.z0 + hh, !!c, 'sis ' + r);
+  }
+  for (const [t, x, y, hh, r] of [['Boylu ağaç', 11.6, 13.0, 4.3, 'hv'], ['Sık çit', 9.6, 17.2, 2.1, 'hv'], ['Bahçe duvarı', 13.2, 14.9, 1.3, 'ck yt'], ['Otomatik sulama', 10.9, 14.2, 0.1, 'su']]) {
+    k('bahce', t, 29.068 + x, 34.291 + y, e.z0 + hh, 0, 'sis ' + r);
   }
   for (const [i, x, y] of [[1, 3.4, 46.9], [2, 5.0, 29.4], [3, 7.1, 11.8], [4, 44.5, 47.5], [5, 45.1, 14.5], [6, 69.8, 35.3], [7, 51.5, 5.6], [8, 78.1, 31.3], [9, 104.8, 10.1]]) {
     const v = M_.villalar.find(v => v.id === i);
@@ -207,12 +222,14 @@ function guncelle() {
   bas.classList.toggle('gor', t > 0.6);
   bas.classList.toggle('kagit', usta);
 
-  ac('kapi', n > 1.62 && n < 2.45);
+  ac('kapi', n > 1.62 && n < 2.32);
   ac('ust', n > 7.86 && n < 8.42);
   ac('zemin', n > 8.82 && n < 9.2);
-  ac('hat', n > 9.36 && n < 9.72);
+  ac('hat', n > 5.38 && n < 5.7);
+  ac('ev', n > 4.67 && n < 4.87);
+  ac('bahce', n > 6.6 && n < 6.85);
   if (n > 2.2) M_.gunHazirla();
-  gir(n > 9.87 && n < 10.62);
+  gir(n > 9.65 && n < 10.62);
   if (n > 8 && !panoHazir) onYukle();
 
   // Karartma yazıyla birlikte gelir ve gider, yazının boyu kadar yer kaplar
@@ -237,9 +254,9 @@ function guncelle() {
       else if (donR && donR.top < Hs * 0.55 && donR.bottom > Hs * 0.45) aktif = 7;
       else aktif = 6;
     } else if (n >= 10.6) aktif = 9;
-    else if (n >= 9.8) aktif = 5;
+    else if (n >= 9.6) aktif = 5;
     else if (n >= 7.2) aktif = 4;
-    else if (n >= 4.6) aktif = 3;
+    else if (n >= 4.9) aktif = 3;
     else if (n >= 2.6) aktif = 2;
     else if (n >= 1.5) aktif = 1;
     else aktif = 0;

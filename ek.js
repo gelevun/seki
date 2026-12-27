@@ -1,7 +1,7 @@
 // Seki ek donanım katmanı: dış mutfak, dış duş, havuz kapağı, bahçe ağaçları, hava ve su hatları
 // Işıklar Cycles ile önceden hesaplandı (v/ek_*). Koordinatlar villa içi: x doğu, y yukarı, z güney.
 import * as T from './three.module.min.js';
-import { al, binAl, dokuYukle, parcaKur, KAR } from './ortak.js?s=20261227v11';
+import { al, binAl, dokuYukle, parcaKur, KAR } from './ortak.js?s=20261227v12';
 
 // Yetişmiş ağaçlar: villa no → [tür, x, z, boy]
 export const AGAC = { 1: ['disb1', 10.9, 12.0, 4.3], 2: ['disb1', -2.4, 11.6, 4.4], 3: ['mese2', -2.6, 12.4, 4.6], 4: ['disb1', 11.6, 13.0, 4.3], 5: ['mese2', 13.6, 12.6, 4.6], 6: ['disb1', 11.4, 12.4, 4.3], 7: ['mese2', 13.9, 9.4, 4.5], 8: ['disb1', 1.6, 12.6, 4.2], 9: ['mese2', 12.8, 12.6, 4.5] };

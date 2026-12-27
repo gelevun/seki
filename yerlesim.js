@@ -4,7 +4,7 @@ import {
   $, lim, az, telefon, dusukMu, binAl, dokuYukle, WA,
   KURE, GUR, RUZ, parcaKur, camGeoKur, isikGeoKur,
   fotografla, urlParam, urlGuncelle, linkKopyala, swKayit
-} from './ortak.js?s=20261227v11';
+} from './ortak.js?s=20261227v12';
 
 swKayit();
 const cv = $('c'), eski = $('eski');

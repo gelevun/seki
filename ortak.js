@@ -1,5 +1,5 @@
 // Seki ortak 3B, ağ, önbellek ve arayüz yardımcıları
-export const VER = '20261227v11';
+export const VER = '20261227v12';
 export const WA = '905075941877';
 export const TEL = '0507 594 18 77';
 
