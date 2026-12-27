@@ -3,8 +3,8 @@ import * as T from './three.module.min.js';
 import {
   $, lim, az, telefon, dusukMu, binAl, dokuYukle,
   KAR, KURE, GUR, RUZ, parcaKur, camGeoKur, isikGeoKur
-} from './ortak.js?s=20261227v12';
-import { ekKur, AGAC } from './ek.js?s=20261227v12';
+} from './ortak.js?s=20261227v13';
+import { ekKur, AGAC } from './ek.js?s=20261227v13';
 
 const cv = $('c');
 let r;
@@ -76,7 +76,7 @@ const gokM = M({
 const SECILI = 4, KES = { value: 1e4 }, AC = { value: 0 };
 
 // ---------- model ----------
-let Mbin, Ybin, J, YJ;
+let Mbin, Ybin, Gbin, J, YJ;
 const sahneler = new T.Group();
 S.add(sahneler);
 const ar = k => Ybin.ar(k) || Mbin.ar(k);
@@ -172,12 +172,15 @@ let isikR, parlak, donanim = null;
 const villalar = [];
 
 function kur() {
-  mat.A = kati(); mat.B = kati(); mat.C = kati(); mat.D = kati(); mat.E = kati();
+  mat.A = kati(); mat.B = kati(); mat.C = kati(); mat.D = kati(); mat.E = kati(); mat.G = kati();
   const kk = { kesit: KES, ac: AC };
   mat.A_ = kati(kk); mat.E_ = kati(kk); mat.B_ = kati({ ...kk, ic: 1 });
   const gA = parca('A'), gB = parca('B'), gT = parca('tul'), gM = parca('mob'), gE = parca('E');
   const dm = new T.Mesh(parca('D', 140), mat.D);
   dm.frustumCulled = false; sahneler.add(dm);
+  // 1, 2 ve 6 numaranın girişindeki geri çekilmiş duvarlar ve korkuluklar
+  const gd = new T.Mesh(parcaKur(T, Gbin.ar, 'G', 140), mat.G);
+  gd.frustumCulled = false; sahneler.add(gd);
   const tul = k => M({
     u: { h: mat.B.uniforms.h, h2: mat.B.uniforms.h2, kesit: k },
     v: `varying vec2 u_;varying float y_;void main(){u_=uv;vec4 w=modelMatrix*vec4(position,1.);y_=w.y;gl_Position=projectionMatrix*viewMatrix*w;}`,
@@ -262,6 +265,7 @@ const DOKU = k => ({
   C: `C2_${k}.webp`,
   D: `D${kucuk ? 2 : 4}_${k}.webp`,
   E: `E${kucuk ? 1 : 2}_${k}.webp`,
+  G: `ek_G${ek}_${k}.webp`,
   uzak: `uzak${ek}_${k}.webp`,
   yans: `yans_${k}.webp`,
   yer: `yer${ek}_${k}.webp`,
@@ -275,7 +279,7 @@ async function isikYukle(k, say) {
   if (isikVar[k]) return;
   const e = await Promise.all(Object.entries(DOKU(k)).map(async ([a, u]) => [a, await doku(u, { say, sar: a === 'uzak' || a === 'yans', duz: a === 'uzak' })]));
   const d = Object.fromEntries(e), n = k === 'aks' ? 'h2' : 'h';
-  for (const a of 'ABCDE') mat[a].uniforms[n].value = d[a];
+  for (const a of 'ABCDEG') mat[a].uniforms[n].value = d[a];
   mat.E_.uniforms[n].value = d.E; mat.A_.uniforms[n].value = d.A; mat.B_.uniforms[n].value = d.B;
   if (k === 'aks') {
     U.uzak2.value = d.uzak; U.yans2.value = d.yans; yerH2.value = d.yer; alanH2.value = d.alan;
@@ -455,12 +459,13 @@ cv.addEventListener('webglcontextlost', e => {
 export async function baslat() {
   top_ = telefon ? 6.8e6 : 8.8e6;
   boyut();
-  const [m, y] = await Promise.all([
+  const [m, y, g] = await Promise.all([
     binAl('v/model.bin', sayac),
     binAl('v/yer.bin', sayac),
+    binAl('v/ek_G.bin', sayac),
     Promise.all(['oak', 'ash', 'aspen', 'pine'].map(async n => { yaprak[n] = await doku(n + '.webp', { say: 1, sar: 1 }); }))
   ]);
-  Mbin = m; Ybin = y; J = m.j; YJ = y.j;
+  Mbin = m; Ybin = y; Gbin = g; J = m.j; YJ = y.j;
   kur();
   bitkiRenk('gun');
   bitkiRenk('aks');

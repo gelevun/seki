@@ -4,7 +4,7 @@ import {
   $, lim, az, telefon, dusukMu, binAl, dokuYukle, WA,
   KURE, GUR, RUZ, parcaKur, camGeoKur, isikGeoKur,
   fotografla, urlParam, urlGuncelle, linkKopyala, swKayit
-} from './ortak.js?s=20261227v12';
+} from './ortak.js?s=20261227v13';
 
 swKayit();
 const cv = $('c'), eski = $('eski');
@@ -62,7 +62,7 @@ const gokM = M({
 });
 
 // ---------- model ----------
-let Mbin, Ybin, J, YJ, secili = 'gun';
+let Mbin, Ybin, Gbin, J, YJ, secili = 'gun';
 const hazir = {}, sahneler = new T.Group(), mat = {}, bitkiM = [], yaprak = {}, villalar = [];
 S.add(sahneler);
 const ar = k => Ybin.ar(k) || Mbin.ar(k);
@@ -148,10 +148,13 @@ const alanM = M({
 
 let isikR, parlak;
 function kur() {
-  mat.A = kati(null); mat.B = kati(null); mat.C = kati(null); mat.D = kati(null); mat.E = kati(null);
+  mat.A = kati(null); mat.B = kati(null); mat.C = kati(null); mat.D = kati(null); mat.E = kati(null); mat.G = kati(null);
   const gA = parca('A'), gB = parca('B'), gT = parca('tul'), gM = parca('mob'), gE = parca('E');
   const dm = new T.Mesh(parca('D', 140), mat.D);
   dm.frustumCulled = false; sahneler.add(dm);
+  // 1, 2 ve 6 numaranın girişindeki geri çekilmiş duvarlar ve korkuluklar
+  const gd = new T.Mesh(parcaKur(T, Gbin.ar, 'G', 140), mat.G);
+  gd.frustumCulled = false; sahneler.add(gd);
   const tm = M({
     u: { h: mat.B.uniforms.h },
     v: `varying vec2 u_;void main(){u_=uv;gl_Position=projectionMatrix*viewMatrix*modelMatrix*vec4(position,1.);}`,
@@ -226,6 +229,7 @@ const dusuk = dusukMu(r), az_ = telefon || dusuk ? 2 : 4;
 const DOKU = k => ({
   A: `A${az_}_${k}.webp`, B: `B2_${k}.webp`, C: `C2_${k}.webp`, D: `D${az_}_${k}.webp`,
   E: `E${telefon || dusuk ? 1 : 2}_${k}.webp`,
+  G: `ek_G${telefon || dusuk ? '_m' : ''}_${k}.webp`,
   uzak: `uzak_${k}.webp`, yans: `yans_${k}.webp`, yer: `yer_${k}.webp`, alan: `alan2_${k}.webp`
 });
 
@@ -238,7 +242,7 @@ async function isikYukle(k, say) {
 
 function isikUygula(k) {
   const d = hazir[k];
-  for (const a of 'ABCDE') mat[a].uniforms.h.value = d[a];
+  for (const a of 'ABCDEG') mat[a].uniforms.h.value = d[a];
   U.uzak.value = d.uzak; U.yans.value = d.yans; yerH.value = d.yer; alanH.value = d.alan;
   U.gece.value = k === 'aks' ? 1 : 0;
   parlak.visible = k === 'aks';
@@ -335,7 +339,7 @@ $('vk-kapat')?.addEventListener('click', () => git(null));
 $('vk-paylas')?.addEventListener('click', e => linkKopyala(e.currentTarget));
 
 function isaretle() {
-  $('alt').textContent = secV ? `${secV.id} numaralı villa` : 'Dokuz villa, her biri ~410 m² alanda';
+  $('alt').textContent = secV ? `${secV.id} numaralı villa` : 'Dokuz villa, 392–427 m²';
   for (const [v, b] of D_) b.ariaCurrent = v === secV ? 'true' : 'false';
   if (!vkart) return;
   if (!secV) { vkart.hidden = true; kayma(); return; }
@@ -502,13 +506,14 @@ cv.addEventListener('webglcontextlost', e => {
     const basIsik = urlParam('isik') === 'aks' ? 'aks' : 'gun';
     top_ = telefon ? 6.6e6 : 9.0e6;
     boyut();
-    const [m, y] = await Promise.all([
+    const [m, y, g] = await Promise.all([
       binAl('v/model.bin', sayac),
       binAl('v/yer.bin', sayac),
+      binAl('v/ek_G.bin', sayac),
       Promise.all(['oak', 'ash', 'aspen', 'pine'].map(async n => { yaprak[n] = await doku(n + '.webp', { say: 1, sar: 1 }); })),
       isikYukle(basIsik, 1)
     ]);
-    Mbin = m; Ybin = y; J = m.j; YJ = y.j;
+    Mbin = m; Ybin = y; Gbin = g; J = m.j; YJ = y.j;
     kur();
     isikUygula(basIsik);
     dugmeler();
