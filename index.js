@@ -1,5 +1,5 @@
-import { baslat, M_ } from './motor.js?s=20261227v8';
-import { $, lim, az, WA, fotografla, swKayit, urlParam } from './ortak.js?s=20261227v8';
+import { baslat, M_ } from './motor.js?s=20261227v9';
+import { $, lim, az, WA, fotografla, swKayit, urlParam } from './ortak.js?s=20261227v9';
 
 swKayit();
 const kok = document.documentElement;
@@ -215,12 +215,14 @@ function guncelle() {
     izle.classList.toggle('koyu', usta);
     let aktif = 0;
     if (d.top < Hs * 0.45 && d.bottom > Hs * 0.35) {
+      const donR = $('donanim')?.getBoundingClientRect();
       const planR = $('planlar')?.getBoundingClientRect();
       const iletR = $('iletisim')?.getBoundingClientRect();
-      if (iletR && iletR.top < Hs * 0.55) aktif = 8;
-      else if (planR && planR.top < Hs * 0.55) aktif = 7;
+      if (iletR && iletR.top < Hs * 0.55) aktif = 9;
+      else if (planR && planR.top < Hs * 0.55) aktif = 8;
+      else if (donR && donR.top < Hs * 0.55 && donR.bottom > Hs * 0.45) aktif = 7;
       else aktif = 6;
-    } else if (n >= 10.6) aktif = 8;
+    } else if (n >= 10.6) aktif = 9;
     else if (n >= 9.5) aktif = 5;
     else if (n >= 7.2) aktif = 4;
     else if (n >= 4.6) aktif = 3;
@@ -314,6 +316,27 @@ if (uv && villaSel && [...villaSel.options].some(o => o.value === uv)) {
   villaSel.value = uv;
 }
 
+// ---------- isteğe bağlı ekler: seçilenler ön talep formuna eklenir ----------
+const ekDugme = [...document.querySelectorAll('[data-ek]')];
+const secilenEk = () => ekDugme.filter(b => b.getAttribute('aria-pressed') === 'true').map(b => b.dataset.ek);
+function ekGuncelle() {
+  const s = secilenEk(), yazi = s.length ? `Seçtikleriniz: ${s.join(', ')}` : 'Henüz bir ek seçmediniz.';
+  $('ek-durum').textContent = yazi;
+  $('ek-git').textContent = s.length ? 'Seçtiklerim için bilgi al' : 'Bilgi al';
+  $('f-ekler').hidden = !s.length;
+  $('f-ekler').textContent = yazi;
+}
+for (const b of ekDugme) {
+  b.addEventListener('click', () => {
+    const ac = b.getAttribute('aria-pressed') !== 'true';
+    b.setAttribute('aria-pressed', ac);
+    // Sauna, hamam ve sinema bodrum ister: seçilince bodrum da seçilir, bodrum kalkınca onlar da kalkar
+    if (b.dataset.bodrum === 'alt' && ac) document.querySelector('[data-bodrum=ana]').setAttribute('aria-pressed', true);
+    if (b.dataset.bodrum === 'ana' && !ac) document.querySelectorAll('[data-bodrum=alt]').forEach(x => x.setAttribute('aria-pressed', false));
+    ekGuncelle();
+  });
+}
+
 // ---------- erişilebilir ön talep / randevu formu (Google tablosuna kayıt + WhatsApp yedeği) ----------
 const TALEP_URL = 'https://script.google.com/macros/s/AKfycbwVLYdHQgM6g6IEsl5L6y1BchhxrDyL52GKmTkksv6Yk5UjtkMoYi9USbYZnQM4WY9enA/exec'; // kayıt adresi (build.py > SITE['talep'])
 const kacis = s => s.replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
@@ -386,7 +409,7 @@ if (form) {
       eposta: $('f-eposta').value.trim(),
       villa: $('f-villa').value,
       konu: $('f-konu').value,
-      not: $('f-not').value.trim(),
+      not: [secilenEk().length ? `İstediği ekler: ${secilenEk().join(', ')}` : '', $('f-not').value.trim()].filter(Boolean).join('\n'),
       kvkk: $('f-kvkk').checked,
       website: $('f-hp')?.value || '',
       no: talepNo ||= Date.now().toString(36) + Math.random().toString(36).slice(2, 8)
@@ -422,6 +445,8 @@ if (form) {
         durum.className = 'f-durum tamam';
         durum.innerHTML = `<strong>Talebiniz alındı.</strong> En kısa sürede sizi ${kacis(veri.tel)} numaralı telefonunuzdan arayacağız. Dilerseniz <a href="${waUrl}" target="_blank" rel="noopener">WhatsApp’tan doğrudan yazabilirsiniz</a>.`;
         form.reset();
+        ekDugme.forEach(b => b.setAttribute('aria-pressed', false));
+        ekGuncelle();
         talepNo = '';
         gonderBtn.textContent = eskiYazi;
         gonderBtn.disabled = false;

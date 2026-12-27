@@ -4,7 +4,7 @@ import {
   $, lim, az, telefon, dusukMu, binAl, dokuYukle,
   KURE, GUR, RUZ, parcaKur, camGeoKur, isikGeoKur,
   fotografla, urlParam, urlGuncelle, swKayit, dialogFallback
-} from './ortak.js?s=20261227v8';
+} from './ortak.js?s=20261227v9';
 
 swKayit();
 dialogFallback();
@@ -1202,7 +1202,7 @@ async function katlar() {
   G.parke.value = await doku('k6.webp', { say: 1, sar: 1, sarT: 1 });
 }
 
-import { al } from './ortak.js?s=20261227v8';
+import { al } from './ortak.js?s=20261227v9';
 const dokuRaw = u => al(u, sayac);
 
 (async () => {
