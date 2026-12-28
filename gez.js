@@ -4,33 +4,36 @@ import {
   $, lim, az, telefon, dusukMu, binAl, dokuYukle,
   KURE, GUR, RUZ, parcaKur, camGeoKur, isikGeoKur,
   fotografla, urlParam, urlGuncelle, swKayit, dialogFallback
-} from './ortak.js?s=20261228v15';
-import { yamaKur, kapakKur, kapakDugme } from './ek.js?s=20261228v15';
+} from './ortak.js?s=20261228v16';
+import { yamaKur, kapakKur, kapakDugme, kuranglezKur, KURV } from './ek.js?s=20261228v16';
 
 swKayit();
 dialogFallback();
 
 // Kat planı SVG'lerini tek kaynaktan klonla (4× HTML tekrarı yerine tek kaynak)
 {
-  const tz = $('tpl-pz'), tu = $('tpl-pu');
+  const tz = $('tpl-pz'), tu = $('tpl-pu'), tb = $('tpl-pb');
   if (tz && tu) {
     const okSvg = r => `<g class="ok"><path d="M0 0L-62 -150A162 162 0 0 1 62 -150Z" fill="#0d7f86" opacity=".28"/><circle r="${r}" fill="#0d7f86" stroke="#fff" stroke-width="12"/></g>`;
-    const kurSvg = (tpl, id, cls, r, okId) => {
+    const kurSvg = (tpl, id, cls, r, okId, vb = '-14 -14 1253 1290') => {
       const s = tpl.content.firstElementChild.cloneNode(true);
       s.id = id;
       s.setAttribute('class', cls);
-      s.setAttribute('viewBox', '-14 -14 1253 1290');
+      s.setAttribute('viewBox', vb);
       s.insertAdjacentHTML('beforeend', okSvg(r));
       if (okId) s.querySelector('.ok').id = okId;
       return s;
     };
-    const mini = $('mini');
+    const mini = $('mini'), VB = '-190 -14 1625 1150';
     mini.append(kurSvg(tz, 'pz', 'pl mn', 46, 'oz'));
     const pu = kurSvg(tu, 'pu', 'pl mn', 46, 'ou');
     pu.hidden = true;
-    mini.append(pu);
+    const pb = kurSvg(tb, 'pb', 'pl mn', 46, 'ob', VB);
+    pb.hidden = true;
+    mini.append(pu, pb);
     $('plan-z').append(kurSvg(tz, 'bz', 'pl bu', 30));
     $('plan-u').append(kurSvg(tu, 'bu', 'pl bu', 30));
+    $('plan-b').append(kurSvg(tb, 'bb', 'pl bu', 30, null, VB));
   }
 }
 
@@ -66,7 +69,7 @@ function kati(harita, su) {
 w=instanceMatrix*w;
 #endif
 w=modelMatrix*w;u_=uv;n_=mat3(modelMatrix)*yn.xyz;g_=yn.w;w_=w.xyz;gl_Position=projectionMatrix*viewMatrix*w;}`,
-    f: `uniform sampler2D h,yans;uniform float zaman,disK;varying vec2 u_;varying vec3 n_,w_;varying float g_;${KURE}void main(){vec2 u=u_;${su ? `if(w_.y<-.14&&g_<.01){float a=zaman*.9;u+=vec2(sin(w_.x*3.1+a)+sin(w_.z*4.3-a*1.3),cos(w_.z*3.7+a*1.1)+sin(w_.x*5.1+a))*.00028*smoothstep(-.14,-.6,w_.y);}` : ''}
+    f: `uniform sampler2D h,yans;uniform float zaman,disK;varying vec2 u_;varying vec3 n_,w_;varying float g_;${KURE}void main(){${KOVA.replace('!(w_.x<9.262&&n_.x<-.5||w_.x<9.2495&&n_.y>.5)&&','')}vec2 u=u_;${su ? `if(w_.y<-.14&&g_<.01){float a=zaman*.9;u+=vec2(sin(w_.x*3.1+a)+sin(w_.z*4.3-a*1.3),cos(w_.z*3.7+a*1.1)+sin(w_.x*5.1+a))*.00028*smoothstep(-.14,-.6,w_.y);}` : ''}
 vec3 c=texture2D(h,u).rgb;c=c*disK/(1.+c*(disK-1.));if(g_>.01){vec3 v=normalize(w_-cameraPosition),n=normalize(n_);float k=clamp(-dot(v,n),0.,1.);float F=(.035+.75*pow(1.-k,5.))*g_;vec3 y=textureLod(yans,kure(reflect(v,n)),4.5*(1.-g_)).rgb;c=c*(1.-F*.6)+y*F*${su ? '1.' : '.8'};}gl_FragColor=vec4(c,1.);}`
   });
 }
@@ -246,7 +249,7 @@ function ot() {
 
 // Dış mutfak ve duş (ek_V), havuz kapağı; komşu evlerde de aynısı
 const KP = { value: 0.34 };
-let Vbin, donMat = null;
+let Vbin, Bbin, donMat = null;
 function donanimKur() {
   const m = kati(null);
   m.side = T.DoubleSide;
@@ -254,8 +257,9 @@ function donanimKur() {
   const X = [0, -18.25, 18.25], [z] = Vbin.j.zemin;
   const zm = yamaKur(T, M, X.map(x => [z[0] + x, z[1], z[2] + x, ...z.slice(3)]));
   const km = kapakKur(T, M, X.map(x => [4.15 + x, 13.05, 11.15 + x, 16.55, 0]), KP);
-  sahneler.add(zm, km);
-  donMat = { V: m, VZ: zm.material, H: km.material };
+  const kg = kuranglezKur(T, M, X.flatMap(x => KURV.map(q => [q[0] + x, q[1], q[2] + x, ...q.slice(3)])), 20, 18);
+  sahneler.add(zm, km, kg);
+  donMat = { V: m, VZ: zm.material, H: km.material, K: kg.material };
 }
 
 let isikR, parlak;
@@ -317,16 +321,7 @@ w=modelMatrix*w;gl_Position=projectionMatrix*viewMatrix*w;}`,
   for (const [a, b, c, d] of [[-73, -68, 83, -1.62], [-73, 24.42, 83, 88], [-73, -1.62, -21.35, 24.42], [33.55, -1.62, 83, 24.42]]) av.push(a, -0.10, d, c, -0.10, d, c, -0.10, b, a, -0.10, d, c, -0.10, b, a, -0.10, b);
   ag.setAttribute('position', new T.BufferAttribute(new Float32Array(av), 3));
   const am = new T.Mesh(ag, alanM); am.renderOrder = -1; sahneler.add(am);
-  bitkiler(); ot(); donanimKur(); bodrumKapisi();
-}
-
-// Bodruma inen merdivenin kapısı; bodrum katı bu gezintide henüz yok
-function bodrumKapisi() {
-  const m = new T.Mesh(new T.BoxGeometry(.84, 2.12, .05).translate(11.52, 1.06, 3.03), M({
-    v: `varying vec3 p_,n_;void main(){p_=position;n_=normal;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}`,
-    f: `varying vec3 p_,n_;${GUR}void main(){float d=gur(vec2(p_.x*46.,p_.y*1.6))*.6+gur(vec2(p_.x*120.,p_.y*3.))*.4;vec3 c=mix(vec3(.20,.108,.045),vec3(.37,.215,.10),d)*(.72+.22*smoothstep(0.,2.1,p_.y));vec2 k=abs(p_.xy-vec2(11.20,1.02));if(n_.z>.5&&k.x<.012&&k.y<.16)c=vec3(.03);gl_FragColor=vec4(c,1.);}`
-  }));
-  sahneler.add(m);
+  bitkiler(); ot(); donanimKur();
 }
 
 const dusuk = dusukMu(r);
@@ -335,13 +330,13 @@ const DOKU = k => ({
   I0: `I0_${k}.webp`, I1: `I1_${k}.webp`,
   C: `C${telefon || dusuk ? 2 : 4}_${k}.webp`, E: `E2_${k}.webp`,
   uzak: `uzak_${k}.webp`, yans: `yans_${k}.webp`, cim: `cim_${k}.webp`, alan: `alan_${k}.webp`,
-  V: `ek_V${telefon || dusuk ? '_m' : ''}_${k}.webp`, VZ: `ek_V_z_${k}.webp`, H: `ek_H_${k}.webp`
+  V: `ek_V${telefon || dusuk ? '_m' : ''}_${k}.webp`, VZ: `ek_V_z_${k}.webp`, H: `ek_H_${k}.webp`, K: `ek_K_${k}.webp`, IB: `IB${telefon || dusuk ? '_m' : ''}_${k}.webp`
 });
 
 async function isikYukle(k, say) {
   if (hazir[k]) return hazir[k];
   const d = DOKU(k);
-  const e = await Promise.all(Object.entries(d).map(async ([a, u]) => [a, await doku(u, { say, sar: a === 'uzak' || a === 'yans', duz: a === 'uzak' })]));
+  const e = await Promise.all(Object.entries(d).map(async ([a, u]) => [a, await doku(u, { say, sar: a === 'uzak' || a === 'yans', duz: a === 'uzak' || a === 'K' })]));
   return hazir[k] = Object.fromEntries(e);
 }
 
@@ -374,13 +369,17 @@ const TON = () => {
 };
 const IV = `attribute vec4 yn,rk;varying vec2 u_;varying vec3 n_,w_,r_;varying float g_;flat varying int k_;void main(){u_=uv;n_=yn.xyz;g_=yn.w;w_=position;r_=rk.rgb;k_=int(rk.a*255.+.5);gl_Position=projectionMatrix*viewMatrix*vec4(position,1.);}`;
 const KUPS = `uniform samplerCube kup;uniform vec3 kupP,kA,kB;vec3 kupBak(vec3 w,vec3 R,float l){vec3 iR=1./(R+vec3(equal(R,vec3(0.)))*1e-5),m=max((kB-w)*iR,(kA-w)*iR);float d=max(min(m.x,min(m.y,m.z)),0.);return textureLod(kup,w+R*d-kupP,l).rgb;}`;
-const icM = (h, tul) => M({
+// Zemin kattan bodruma inen merdivenin kovası: buradaki eski kiler ve döşeme çizilmez
+const KOVA = `if(w_.z>.206&&w_.x>9.2&&w_.x<12.049&&w_.y>-.5&&(w_.x>11.05&&w_.z<2.996&&w_.y<2.004||w_.x<=11.05&&w_.z<1.2&&w_.y<1.28||!(w_.x<9.262&&n_.x<-.5||w_.x<9.2495&&n_.y>.5)&&w_.x<10.225&&w_.z<3.48&&w_.y<(3.765-w_.z)*.614-.27))discard;`;
+// Bodrum takımının üst kata çıkan merdivenin içine taşan kısmı
+const KOVA_B = `if(w_.x<9.262&&w_.y>-.004&&w_.z>2.9&&w_.z<3.6&&n_.x<.5)discard;if(w_.x<10.245&&w_.z<3.6&&(w_.z>1.2?w_.y>(3.765-w_.z)*.614-.255:w_.y>1.305))discard;`;
+const icM = (h, tul, kova) => M({
   u: { ...G, isik: h }, v: IV,
-  f: `uniform sampler2D isik,parke,ay;uniform highp sampler2DArray kat;uniform mat4 ayM;uniform vec3 ayD;uniform float poz;varying vec2 u_;varying vec3 n_,w_,r_;varying float g_;flat varying int k_;${TON()}${KUPS}
+  f: `uniform sampler2D isik,parke,ay;uniform highp sampler2DArray kat;uniform mat4 ayM;uniform vec3 ayD;uniform float poz,gece;varying vec2 u_;varying vec3 n_,w_,r_;varying float g_;flat varying int k_;${TON()}${KUPS}
 float ha(vec2 p){return fract(52.9829189*fract(dot(p,vec2(.06711056,.00583715))));}
-void main(){vec3 n=normalize(n_),an=abs(n),v=normalize(w_-cameraPosition);vec2 q=an.y>.7?w_.xz:an.x>an.z?vec2(w_.z,-w_.y):vec2(w_.x,-w_.y);int k=k_&15;vec3 t=vec3(1.);
-if(k==6)t=texture(parke,w_.xz/vec2(3.8,2.56)).rgb*2.;else if(k!=7){float o=k<2?1.2:k==2?.32:k==3?.5:k==4?1.7:2.4;if(k==1&&(k_&16)==0)q=q.yx;t=texture(kat,vec3(q/o,float(k))).rgb*2.;}
-vec3 p=pow(texture(isik,u_).rgb,vec3(2.2));vec3 L=p/max(1.-p,vec3(.012))*.5;vec3 c=ton(pow(r_,vec3(2.2))*t*L*poz);
+void main(){${kova === 1 ? KOVA : kova ? KOVA_B : ''}vec3 n=normalize(n_),an=abs(n),v=normalize(w_-cameraPosition);vec2 q=an.y>.7?w_.xz:an.x>an.z?vec2(w_.z,-w_.y):vec2(w_.x,-w_.y);int k=k_&15;vec3 t=vec3(1.);
+if(k==6)t=texture(parke,w_.xz/vec2(3.8,2.56)).rgb*2.;else if(k<7){float o=k<2?1.2:k==2?.32:k==3?.5:k==4?1.7:2.4;if(k==1&&(k_&16)==0)q=q.yx;t=texture(kat,vec3(q/o,float(k))).rgb*2.;}
+vec3 p=pow(texture(isik,u_).rgb,vec3(2.2));vec3 L=p/max(1.-p,vec3(.012))*.5;vec3 c=ton(pow(r_,vec3(2.2))*t*L*poz);if(k==15)c=r_;if(k==14)c=mix(vec3(.80,.89,.98),vec3(.055,.075,.13),gece);
 ${tul ? 'gl_FragColor=vec4(c,.62);}' : `if(g_>.01){float kk=clamp(-dot(v,n),0.,1.);vec3 y;float F;
 if(k==6&&n.y>.9&&ayD.y>.5&&abs(w_.y-ayD.x)<.03){vec4 a=ayM*vec4(w_,1.);vec2 s=a.xy/a.w;vec2 e=exp2(ayD.z)/vec2(textureSize(ay,0));y=(textureLod(ay,s,ayD.z).rgb*2.+textureLod(ay,s+e*vec2(.8,.3),ayD.z).rgb+textureLod(ay,s-e*vec2(.8,.3),ayD.z).rgb+textureLod(ay,s+e*vec2(-.3,.8),ayD.z).rgb+textureLod(ay,s-e*vec2(-.3,.8),ayD.z).rgb)/6.;F=(.05+.60*pow(1.-kk,3.6))*mix(.72,1.12,t.g*.5+.0);}
 else{F=(.035+.72*pow(1.-kk,5.))*g_;y=kupBak(w_,reflect(v,n),5.*(1.-g_));}
@@ -389,15 +388,15 @@ gl_FragColor=vec4(c+(ha(gl_FragCoord.xy)-.5)/255.,1.);}`}`,
   o: tul ? { transparent: true, depthWrite: false, side: T.DoubleSide } : {}
 });
 
-function icParca(ad) {
-  const g = parcaKur(T, ia_, ad, 60);
-  g.setAttribute('rk', new T.BufferAttribute(ia_(ad + '_r').slice(), 4, true));
+function icParca(ad, al_ = ia_) {
+  const g = parcaKur(T, al_, ad, 60);
+  g.setAttribute('rk', new T.BufferAttribute(al_(ad + '_r').slice(), 4, true));
   g.computeBoundingSphere();
   return g;
 }
 
-const IH = { I0: { value: null }, I1: { value: null } }, KATI = [], AYNA = [];
-let aynaMesh;
+const IH = { I0: { value: null }, I1: { value: null }, IB: { value: null } }, KATI = [], AYNA = [];
+let aynaMesh, bodrumM;
 
 // ---------- insan figürleri: gerçek boyda ölçek (ikisi de 1,75 m erkek) ----------
 const INSAN = [[8.22, 0.98, -0.022], [1.24, 9.92, 0.006]];
@@ -427,11 +426,13 @@ async function insanKur() {
 
 function icKur() {
   for (const k of ['I0', 'I1']) {
-    const m = new T.Mesh(icParca(k), icM(IH[k]));
+    const m = new T.Mesh(icParca(k), icM(IH[k], 0, k === 'I0' ? 1 : 0));
     sahneler.add(m); KATI.push(m);
     const t = new T.Mesh(icParca(k + 't'), icM(IH[k], 1));
     t.renderOrder = 2; sahneler.add(t);
   }
+  bodrumM = new T.Mesh(icParca('IB', k => Bbin.ar(k)), icM(IH.IB, 0, 2));
+  sahneler.add(bodrumM); KATI.push(bodrumM);
   const cm = new T.Mesh(camGeoKur(T, ia_), camM);
   cm.renderOrder = 4; sahneler.add(cm); GIZLE.push(cm);
   sahneler.add(new T.Mesh(isikGeoKur(T, ia_), M({
@@ -463,6 +464,7 @@ function icKur() {
 }
 
 // ---------- odalar: [x0,z0,x1,z1,kat,m2,gunduz pozu,aksam pozu,oda adı] ----------
+const BP = 2.1, BA = 1.6;   // bodrum pozu: gündüz, akşam
 const BOL = [
   [0.2, 0.2, 3.9, 4.05, 0, '13,8', 2.37, 1.25, 'Zemin yatak odası'],
   [3.9, 0.2, 5.6, 2.95, 0, '4,3', 2.22, 0.95, 'Zemin banyo'],
@@ -482,12 +484,23 @@ const BOL = [
   [0.2, 8.45, 2.05, 11.35, 1, '5', 2.37, 1.15, 'Giyinme odası'],
   [10.2, 4.45, 12.05, 6.42, 1, '3,4', 2.27, 0.95, 'Yatak odası 3 banyosu'],
   [8.7, 4.45, 12.05, 10.55, 1, '15,4', 2.07, 1.25, 'Yatak odası 3'],
-  [4.05, 2.95, 12.05, 6.45, 1, '13,5', 2.17, 1.15, 'Üst hol']
+  [4.05, 2.95, 12.05, 6.45, 1, '13,5', 2.17, 1.15, 'Üst hol'],
+  // bodrum: ölçüler bodrum.json
+  [0.25, 4.1, 5.6, 10.85, -1, '35,9', BP, BA, 'Aile odası'],
+  [0.25, 0.25, 3.85, 4, -1, '13,5', BP, BA, 'Seçenek odası'],
+  [3.95, 0.25, 5.6, 2.9, -1, '4,3', BP, BA, 'Banyo'],
+  [8.75, 4.45, 12, 8.8, -1, '13,8', BP, BA, 'Çok amaçlı oda'],
+  [5.7, 6, 8.65, 8.45, -1, '7,2', BP, BA, 'Teknik oda'],
+  [5.7, 1.75, 7.75, 2.9, -1, '2,4', BP, BA, 'Kiler'],
+  [10.35, 3.1, 12, 4.35, -1, '2,1', BP, BA, 'Çamaşır odası'],
+  [3.95, 3, 5.6, 4, -1, '11,9', BP, BA, 'Hol'],
+  [5.6, 3, 10.25, 4.35, -1, '11,9', BP, BA, 'Hol'],
+  [5.7, 4.35, 8.65, 5.9, -1, '11,9', BP, BA, 'Hol']
 ];
 const bolge = (x, z, k) => BOL.findIndex(b => b[4] === k && x >= b[0] && x < b[2] && z >= b[1] && z < b[3]);
 const evde = (x, z) => x > 0 && x < 12.25 && z > 1.5 && z < 8.7 || x > 0 && x < 5.8 && z > 0 && z < 11.1 || x > 9 && x < 12.25 && z > 0 && z < 8.7 || x > 8.65 && x < 12.25 && z > 8 && z < 9.05;
 const balkonda = () => P.k === 1 && P.z > 11.4;
-const icte_ = () => P.k === 2 || (P.k === 1 ? !balkonda() : evde(P.x, P.z));
+const icte_ = () => P.k > 1 || P.k < 0 || (P.k === 1 ? !balkonda() : evde(P.x, P.z));
 
 // Derin bağlantı oda başlangıç noktaları (?oda=salon vb.)
 const ODA_NOKTA = {
@@ -502,7 +515,11 @@ const ODA_NOKTA = {
   oda2: { x: 3.44, z: 5.94, k: 1, y: 2.36 },
   oda3: { x: 11.7, z: 7.45, k: 1, y: 0.6 },
   usthol: { x: 8.2, z: 3.8, k: 1, y: 0.2 },
-  havuz: { x: 9.3, z: 19.9, k: 0, y: 2.85 }
+  havuz: { x: 9.3, z: 19.9, k: 0, y: 2.85 },
+  bodrum: { x: 5.9, z: 3.65, k: -1, y: -1.57 },
+  aile: { x: 4.95, z: 9.2, k: -1, y: 2.2 },
+  cokamacli: { x: 9.35, z: 5.3, k: -1, y: -0.95 },
+  secenek: { x: 3.4, z: 3.5, k: -1, y: 2.35 }
 };
 
 // ---------- yansımalar ----------
@@ -525,7 +542,7 @@ function kupKur(i) {
   bosDoldur();
   const k = secili + i;
   if (!kupler[k]) {
-    const b = i >= 0 ? BOL[i] : null, y = b ? (b[4] ? 3.5 : 0) : 0;
+    const b = i >= 0 ? BOL[i] : null, y = b ? kot(b[4]) : 0;
     const c = b ? new T.Vector3((b[0] + b[2]) / 2, y + 1.6, (b[1] + b[3]) / 2) : new T.Vector3(8.5, 2.2, 12);
     if (i === 5) c.set(4.6, 1.6, 6.6);
     if (i === 7) c.set(9, 1.7, 8.45);
@@ -548,7 +565,7 @@ function kupKur(i) {
     KK.update(r, S);
     for (const o of BITKI) o.visible = true;
     [G.ayD.value.y, G.poz.value, G.aktif.value] = e;
-    const y1 = b ? (i === 6 ? 6.7 : y + 3.2) : 30;
+    const y1 = b ? (i === 6 ? 6.7 : y + (b[4] < 0 ? 2.8 : 3.2)) : 30;
     kupler[k] = { t, c, a: new T.Vector3(b ? b[0] : -3, y, b ? b[1] : -2), b: new T.Vector3(b ? b[2] : 15, y1, b ? b[3] : 24) };
   }
   const q = kupler[k];
@@ -595,11 +612,14 @@ const YUK = new T.Vector3(0, 1, 0), fr = new T.Frustum(), pv = new T.Vector3();
 let yansimaAcik = true, siyah = 0;
 
 const kapakAdim = kapakDugme($('kapak'), KP);
+const oda_ = () => bolge(P.x, P.z, P.k > 1 ? 0 : P.k);
+const MAT_ = new Set(['Banyo', 'Kiler', 'Çamaşır odası', 'Teknik oda']);   // bodrumda parkesiz odalar
 function ciz() {
   $('kapak').hidden = P.k !== 0 || P.z < 8.8;
   if (!siyah) { siyah = 1; cv.style.background = '#000'; }
   kam.updateProjectionMatrix(); kam.updateMatrixWorld();
-  const i = bolge(P.x, P.z, P.k === 1 ? 1 : 0), ic = icte_(), bi = ic ? i : -1;
+  const ic = icte_(), i = P.k > 1 ? -1 : oda_(), bi = ic ? i : -1;
+  bodrumM.visible = P.k < 0 || P.k === 3 || P.k === 0 && ic && P.x > 5.8;
   if (bi !== bIx && (bi >= 0 || !ic)) { bIx = bi; kupKur(bi); }
   let ak = -1;
   if (yansimaAcik) {
@@ -613,8 +633,8 @@ function ciz() {
   G.aktif.value = ak; G.ayD.value.y = 0;
   if (yansimaAcik) {
     if (ak >= 0) yansit(AYNA[ak].c, AYNA[ak].n);
-    else if (ic && P.k !== 2 && ![1, 2, 10, 11, 14, 16].includes(i)) {
-      const h = P.k === 1 ? 3.5 : 0;
+    else if (ic && P.k < 2 && ![1, 2, 10, 11, 14, 16].includes(i) && !(P.k < 0 && (i < 0 || MAT_.has(BOL[i][8])))) {
+      const h = kot(P.k);
       G.ayD.value.set(h, yansit(pv.set(kam.position.x, h, kam.position.z), YUK) ? 1 : 0, telefon ? 1.6 : 2);
     }
   }
@@ -622,7 +642,7 @@ function ciz() {
 }
 
 // ---------- yürüme haritası & A* ----------
-let H0, H1;
+let H0, H1, HB;
 const R_ = 0.19;
 function edt(f, w, h) {
   const I = 1e9, d = new Float32Array(w * h);
@@ -644,10 +664,10 @@ function edt(f, w, h) {
   return d;
 }
 
-// dış mutfağın, duş perdesinin ve bodrum kapısının gövdesi (içinden yürünmez)
-const DISKUTU = [[12.03, 10.12, 12.76, 12.88], [13.14, 14.25, 13.29, 15.75], [11.08, 2.96, 11.96, 3.08]];
-function harita(ad) {
-  const [x0, y0, w, h] = IJ.d.g[ad], c = IJ.d.g.c, b = ia_(ad);
+// dış mutfağın ve duş perdesinin gövdesi, bodrum merdiveninin ilk basamağından sonrası (içinden yürünmez)
+const DISKUTU = [[12.03, 10.12, 12.76, 12.88], [13.14, 14.25, 13.29, 15.75], [11, 1.2, 12.1, 2.6]];
+function harita(ad, J_ = IJ, al_ = ia_) {
+  const [x0, y0, w, h] = J_.d.g[ad], c = J_.d.g.c, b = al_(ad);
   const f = new Uint8Array(w * h), t = new Uint8Array(w * h);
   for (let i = 0; i < w * h; i++) { f[i] = b[i >> 3] >> (7 - (i & 7)) & 1; t[i] = 1 - f[i]; }
   for (let i = 0; i < w; i++) f[i] = f[(h - 1) * w + i] = 1;
@@ -664,7 +684,7 @@ function harita(ad) {
     }
   };
   const W = Math.floor(w / 2), Y = Math.floor(h / 2), er = new Uint8Array(W * Y);
-  const b0 = ad === 'g0' ? [9.73, 3.95] : [11.55, 3.45];
+  const b0 = { g0: [9.73, 3.95], g1: [11.55, 3.45], gb: [9.73, 3.9] }[ad];
   const i0 = Math.floor((b0[1] - y0) * 10) * W + Math.floor((b0[0] - x0) * 10);
   const q = [i0]; er[i0] = 1;
   while (q.length) {
@@ -679,7 +699,7 @@ function harita(ad) {
   H.ok = (x, z) => { const u = Math.floor((x - x0) * 10), v = Math.floor((z - y0) * 10); return u >= 0 && v >= 0 && u < W && v < Y && !!er[v * W + u]; };
   return H;
 }
-const HR = k => k === 1 ? H1 : H0;
+const HR = k => k === 1 ? H1 : k < 0 ? HB : H0, kot = k => [-3.15, 0, 3.5][k + 1];
 
 // ---------- merdiven & yürüyen ----------
 const MB = [[9.44, 0.42, 10.03, 3.76], [9.44, 0.42, 11.86, 1.0], [11.24, 0.42, 11.86, 3.25]];
@@ -687,6 +707,14 @@ const mh = (x, z) => x > 11.051 && z > 1.005
   ? lim(2.275 + (z - 1.005) / 0.285 * 0.175, 2.275, 3.5)
   : x < 10.22 && z > 1.2 ? lim((3.765 - z) / 0.285 * 0.175, 0, 1.575) : lim(1.575 + (x - 9.943) / 0.277 * 0.175, 1.575, 2.275);
 const MY = [[9.73, 3.95], [9.73, 3.4], [9.73, 1.1], [9.80, 0.74], [10.05, 0.70], [11.25, 0.70], [11.50, 0.80], [11.55, 1.1], [11.55, 3.0], [11.55, 3.45]];
+// Bodrum merdiveni: üst kata çıkanın aynısı, altında. MER: P.k 2 zemin-üst, 3 bodrum-zemin; Y alttan üste yol
+const MB3 = [[9.44, 0.44, 10.03, 3.62], [9.44, 0.44, 11.86, 1.0], [11.24, 0.44, 11.86, 2.95]];
+const mh3 = (x, z) => -3.15 + (x > 11.051 && z > 1.005
+  ? lim(2.275 + (z - 1.02) / 0.36 * 0.175, 2.275, 3.15)
+  : x < 10.22 && z > 1.2 ? lim((3.62 - z) / 0.285 * 0.175, 0, 1.575) : lim(1.575 + (x - 9.943) / 0.277 * 0.175, 1.575, 2.275));
+const MY3 = [[9.73, 3.85], [9.73, 3.4], [9.73, 1.1], [9.80, 0.74], [10.05, 0.70], [11.25, 0.70], [11.50, 0.80], [11.55, 1.1], [11.55, 2.85], [11.52, 3.3]];
+const MER = { 2: { alt: 0, ust: 1, Y: MY, B: MB, h: mh }, 3: { alt: -1, ust: 0, Y: MY3, B: MB3, h: mh3 } };
+const kat_ = () => P.k > 1 ? (P.hs > (P.k === 2 ? 1.75 : -1.575) ? MER[P.k].ust : MER[P.k].alt) : P.k;
 const BASLA = { x: 6.75, z: -2.9, k: 0, y: 0 };
 const P = { x: BASLA.x, z: BASLA.z, k: 0, h: 0, hs: 0 };
 let ya = 0, yaH = 0, eg = -0.03, egH = -0.03, hizX = 0, hizZ = 0, adimF = 0, yurHiz = 0;
@@ -696,11 +724,14 @@ function it(dx, dz) {
   let oldu = false;
   for (let i = 0; i < n; i++) {
     let x = P.x + dx / n, z = P.z + dz / n;
-    if (P.k === 2) {
+    if (P.k > 1) {
+      const { B: MB, h: mh } = MER[P.k];
       if (!MB.some(b => x >= b[0] && x <= b[2] && z >= b[1] && z <= b[3])) {
         let en = 9, bx = P.x, bz = P.z;
-        if (z > 3.76 && x < 10.3 && P.hs < 1) { P.k = 0; P.x = x; P.z = z; oldu = true; continue; }
-        if (z > 3.25 && x > 11 && P.hs > 3) { P.k = 1; P.x = x; P.z = z; oldu = true; continue; }
+        if (P.k === 3 && z > 3.62 && x < 10.3 && P.hs < -2.6) { P.k = -1; P.x = x; P.z = z; oldu = true; continue; }
+        if (P.k === 3 && z > 2.95 && x > 11 && P.hs > -0.4) { P.k = 0; P.x = x; P.z = Math.max(z, 3.01); oldu = true; continue; }
+        if (P.k === 2 && z > 3.76 && x < 10.3 && P.hs < 1) { P.k = 0; P.x = x; P.z = z; oldu = true; continue; }
+        if (P.k === 2 && z > 3.25 && x > 11 && P.hs > 3) { P.k = 1; P.x = x; P.z = z; oldu = true; continue; }
         for (const b of MB) {
           const u = lim(x, b[0], b[2]), v = lim(z, b[1], b[3]), d = Math.hypot(u - x, v - z);
           if (d < en && Math.abs(mh(u, v) - P.hs) < 0.4) { en = d; bx = u; bz = v; }
@@ -719,11 +750,13 @@ function it(dx, dz) {
     if (s < R_ - 0.05) break;
     P.x = x; P.z = z; oldu = true;
     if (P.k === 0 && x > 9.25 && x < 10.25 && z < 3.70 && z > 3.2) { P.k = 2; P.x = lim(x, 9.44, 10.03); P.hs = mh(P.x, z); }
+    else if (P.k === 0 && x > 11.05 && x < 12.05 && z < 3 && z > 2.5) { P.k = 3; P.x = lim(x, 11.24, 11.86); P.hs = mh3(P.x, Math.min(z, 2.95)); P.z = Math.min(z, 2.95); }
+    else if (P.k < 0 && x > 9.25 && x < 10.25 && z < 3.62) { P.k = 3; P.x = lim(x, 9.44, 10.03); P.hs = mh3(P.x, z); }
     else if (P.k === 1 && x > 11.05 && z < 3.15) { P.k = 2; P.x = lim(x, 11.24, 11.86); P.hs = mh(P.x, z); }
   }
   return oldu;
 }
-const zemin = () => P.k === 2 ? P.hs : P.k === 1 ? (P.z > 11.45 ? 3.485 : 3.5) : P.z < 1.55 && !evde(P.x, P.z) || !evde(P.x, P.z) ? -0.03 : 0;
+const zemin = () => P.k > 1 ? P.hs : P.k < 0 ? -3.15 : P.k === 1 ? (P.z > 11.45 ? 3.485 : 3.5) : P.z < 1.55 && !evde(P.x, P.z) || !evde(P.x, P.z) ? -0.03 : 0;
 
 function yolda(H, a, b) {
   const c = 10, w = Math.floor(H.w / 2), h = Math.floor(H.h / 2);
@@ -799,20 +832,27 @@ function yolda(H, a, b) {
   return y;
 }
 
+const h_ = k => q => [q[0], q[1], k];
+// kattan kata: merdivenleri sırayla ekler
+function zincir(k0, p, k, x, z) {
+  if (k0 === k) { const y = yolda(HR(k), p, [x, z]); return y && y.map(h_(k)); }
+  const s = Math.sign(k - k0), m = (s > 0 ? k0 : k0 - 1) === 0 ? 2 : 3, Y = s > 0 ? MER[m].Y : [...MER[m].Y].reverse();
+  const a = yolda(HR(k0), p, Y[0]), b = zincir(k0 + s, Y.at(-1), k, x, z);
+  return a && b && [...a.map(h_(k0)), ...Y.map(h_(m)), ...b];
+}
 function planla(k, x, z) {
-  const h = k => q => [q[0], q[1], k];
-  if (P.k === 2) {
+  if (P.k > 1) {
+    const { alt, ust, Y, h } = MER[P.k];
     let en = 9, i0 = 0;
-    MY.forEach((m, i) => {
-      const d = Math.hypot(m[0] - P.x, m[1] - P.z) + Math.abs((i > 0 && i < 9 ? mh(...m) : i ? 3.5 : 0) - P.hs);
+    Y.forEach((m, i) => {
+      const d = Math.hypot(m[0] - P.x, m[1] - P.z) + Math.abs((i > 0 && i < 9 ? h(...m) : kot(i ? ust : alt)) - P.hs);
       if (d < en) { en = d; i0 = i; }
     });
-    const m = k ? MY.slice(i0) : MY.slice(0, i0 + 1).reverse(), s = m.at(-1), y = yolda(HR(k), s, [x, z]);
-    return y && [...m.map(h(2)), ...y.map(h(k))];
+    const yk = k >= ust, m = yk ? Y.slice(i0) : Y.slice(0, i0 + 1).reverse(), y = zincir(yk ? ust : alt, m.at(-1), k, x, z);
+    return y && [...m.map(h_(P.k)), ...y];
   }
-  if (P.k === k) { const y = yolda(HR(k), [P.x, P.z], [x, z]); return y && y.slice(1).map(h(k)); }
-  const m = k ? MY : [...MY].reverse(), a = yolda(HR(P.k), [P.x, P.z], m[0]), b = yolda(HR(k), m.at(-1), [x, z]);
-  return a && b && [...a.slice(1).map(h(P.k)), ...m.map(h(2)), ...b.map(h(k))];
+  const y = zincir(P.k, [P.x, P.z], k, x, z);
+  return y && (y.length > 1 ? y.slice(1) : y);
 }
 
 let yol = null, yolI = 0, takil = 0, yolSon = null, elle = 0;
@@ -824,10 +864,13 @@ const yonu = (x, z) => Math.atan2(-(x - P.x), z - P.z);
 // ---------- anlatımlı rehberli gezi ----------
 const TUR = [
   { k: 0, p: [6.75, -1.0], b: [6.9, 1.5, 8], t: 0.8, ad: 'Giriş kapısı — Ev, bahçe ve havuz aynı eksende' },
-  { k: 0, p: [6.75, 3.55], b: [7.1, 1.3, 14], t: 2.6, ad: 'Giriş holü — Asansör, bodrum merdiveni ve galeriye açılış' },
+  { k: 0, p: [6.75, 3.55], b: [7.1, 1.3, 14], t: 2.6, ad: 'Giriş holü — Asansör ve galeriye açılış' },
   { k: 0, p: [5.3, 4.8], b: [1.2, 0.95, 10.2], t: 2.6, c: [3.4, 1.1, 10.9], u: 2, ad: 'Salon (36,2 m²) — Sürgülü camla terasa açılıyor' },
   { k: 0, p: [9.0, 4.65], b: [11.0, 1.0, 8.8], t: 2.6, ad: 'Mutfak (16,3 m²) — Mermer ada ve teras çıkışı' },
   { k: 0, p: [8.70, 6.6], b: [6.6, 3.9, 7.6], t: 2.8, ad: 'Galeri (6,70 m tavan) — İki kat boyunca açık yemek alanı' },
+  { k: -1, p: [6.6, 3.7], b: [2.6, -1.9, 3.5], t: 1.6, ad: 'Bodrum holü (11,9 m²) — Asansör buraya da iniyor' },
+  { k: -1, p: [4.95, 9.3], b: [0.6, -1.75, 6.6], t: 3, ad: 'Aile odası (35,9 m²) — Kuranglezden gelen gün ışığı' },
+  { k: -1, p: [9.5, 5.5], b: [12, -1.8, 6.6], t: 2.4, ad: 'Çok amaçlı oda (13,8 m²) — Çalışma, spor ya da misafir' },
   { k: 1, p: [8.25, 3.75], b: [7.1, 2.2, 9], t: 3, ad: 'Üst hol — Galeriyi iki yandan saran aydınlık geçiş' },
   { k: 1, p: [3.45, 6.0], b: [1.0, 4.35, 3.5], t: 2.2, ad: 'Yatak odası 2 (13,5 m²)' },
   { k: 1, p: [5.15, 6.8], b: [2.6, 4.25, 11.2], t: 2.8, ad: 'Ebeveyn süiti (16,6 m²) — Banyo, giyinme ve balkon' },
@@ -885,7 +928,7 @@ async function isikDegis(k) {
   if (degis || secili === k) return;
   degis = true; $(k).ariaBusy = 'true';
   const y = setTimeout(() => {
-    top_ = telefon ? 7.5e6 : 9.5e6; inen = 0; ilerle();
+    top_ = telefon ? 7.7e6 : 10.1e6; inen = 0; ilerle();
     $('yy').textContent = 'Işık değişiyor';
     $('yuk').classList.remove('yok');
   }, tur ? 1500 : 300);
@@ -893,7 +936,7 @@ async function isikDegis(k) {
     await isikYukle(k, true);
     fotografla(cv, eski, ciz, tur ? 2.6 : 0.9);
     isikUygula(k);
-    IH.I0.value = hazir[k].I0; IH.I1.value = hazir[k].I1;
+    for (const a in IH) IH[a].value = hazir[k][a];
     for (const a in kupler) { kupler[a].t.dispose(); delete kupler[a]; }
     bIx = -2; pozA = null;
   } catch (e) {
@@ -925,8 +968,8 @@ function kamKur(d) {
   kam.fov = gorus(); kam.up.set(0, 1, 0);
   const c = Math.cos(eg);
   kam.lookAt(P.x - Math.sin(ya) * c, P.h + 1.62 + b + Math.sin(eg), P.z + Math.cos(ya) * c);
-  const ic = icte_(), i = bolge(P.x, P.z, P.k === 1 ? 1 : 0), s = secili === 'gun' ? 6 : 7;
-  const hd = P.k === 2 ? (s === 6 ? 2.45 : 1.2) : ic ? (i >= 0 ? BOL[i][s] : s === 6 ? 2.15 : 1.15) : P.z < 1.6 && P.x > 5 && P.x < 9.5 && s === 6 ? 1.7 : disPoz();
+  const ic = icte_(), i = oda_(), s = secili === 'gun' ? 6 : 7;
+  const hd = P.k === 3 ? (s === 6 ? 1.5 : BA) : P.k === 2 ? (s === 6 ? 2.45 : 1.2) : ic ? (i >= 0 ? BOL[i][s] : s === 6 ? 2.15 : 1.15) : P.z < 1.6 && P.x > 5 && P.x < 9.5 && s === 6 ? 1.7 : disPoz();
   pozA = pozA === null || !d ? hd : pozA + (hd - pozA) * (1 - Math.exp(-d * 2.2));
   G.poz.value = 2 ** pozA;
   const kd = secili === 'gun' ? (P.k === 0 && P.z < 1.6 && !evde(P.x, P.z) ? 3.2 : ic ? 1.25 : 1) : 1;
@@ -958,7 +1001,7 @@ function adim(d) {
       const u2 = Math.hypot(q[0] - P.x, q[1] - P.z) || 1;
       let kalan = u2;
       for (let i = yolI; i < yol.length - 1; i++) kalan += Math.hypot(yol[i + 1][0] - yol[i][0], yol[i + 1][1] - yol[i][1]);
-      const k = (tur ? 1.3 : 1.7) * (P.k === 2 ? 0.72 : 1) * Math.min(1, 0.25 + kalan * 1.1);
+      const k = (tur ? 1.3 : 1.7) * (P.k > 1 ? 0.72 : 1) * Math.min(1, 0.25 + kalan * 1.1);
       vx = (q[0] - P.x) / u2 * k; vz = (q[1] - P.z) / u2 * k;
       if (performance.now() - elle > 1600) {
         let l = 1.15, i = yolI, a = [P.x, P.z], b = yol[i];
@@ -973,7 +1016,7 @@ function adim(d) {
           egH = Math.atan2(s.b[1] - kam.position.y, Math.hypot(s.b[0] - P.x, s.b[2] - P.z));
         } else if (Math.hypot(b[0] - P.x, b[1] - P.z) > 0.25) {
           yaH = ya + acI(ya, yonu(...b));
-          egH = P.k === 2 ? (yol.at(-1)[2] === 1 ? 0.10 : -0.20) : -0.05;
+          egH = P.k > 1 ? (yol.at(-1)[2] >= MER[P.k].ust ? 0.10 : -0.20) : -0.05;
         }
       }
     }
@@ -1047,10 +1090,15 @@ const rc = new T.Raycaster();
 function dokunGit(cx, cy) {
   rc.setFromCamera(new T.Vector2(cx / innerWidth * 2 - 1, 1 - cy / innerHeight * 2), kam);
   const v = rc.intersectObjects(KATI, false)[0], o = rc.ray.origin, d = rc.ray.direction;
-  const bu = P.k === 2 ? (P.hs > 1.75 ? 1 : 0) : P.k;
+  const bu = kat_();
   let x, z, k = bu;
-  const t0 = d.y < -0.02 ? -o.y / d.y : 1e9;
-  if (v && v.distance < Math.min(t0 + 0.05, 40)) {
+  const t0 = bu >= 0 && d.y < -0.02 ? -o.y / d.y : 1e9;
+  const q0 = v?.point, inis = bu === 0 && v && q0.x > 11.05 && q0.x < 12.05 && q0.z > 0.2 && q0.z < 3.02 && q0.y < 2.05;
+  if (inis) { k = -1; x = 9.7; z = 3.95; }
+  else if (bu < 0) {
+    if (!v) return;
+    if (q0.x > 9.2 && q0.z < 3.45 && (q0.x < 10.24 || q0.z < 2.9)) { k = 0; x = 11.5; z = 3.6; } else { x = q0.x; z = q0.z; }
+  } else if (v && v.distance < Math.min(t0 + 0.05, 40)) {
     const q = v.point; x = q.x; z = q.z; k = q.y > 3.3 ? 1 : 0;
     if (v.face.normal.y < 0.5 && bu === 1 && q.y > 3.3) k = 1;
     if (bu === 0 && x > 9.22 && (x < 10.24 && z < 3.5 || z < 1.25 || q.y > 2.05 && z < 3) && evde(x, z)) { k = 1; x = 10.9; z = 3.75; }
@@ -1058,7 +1106,7 @@ function dokunGit(cx, cy) {
     else if (k !== bu && bu === 0) k = 0;
   } else if (t0 < 60) { x = o.x + d.x * t0; z = o.z + d.z * t0; k = 0; }
   else return;
-  if (k === bu && P.k !== 2) {
+  if (k === bu && P.k < 2) {
     const H = HR(k), dx = P.x - x, dz = P.z - z, L = Math.hypot(dx, dz) || 1;
     let i = 0;
     while (i < L && !H.ok(x, z)) { x += dx / L * 0.06; z += dz / L * 0.06; i += 0.06; }
@@ -1068,7 +1116,7 @@ function dokunGit(cx, cy) {
   if (!y || !y.length) { ipucu('Oraya yol yok'); return; }
   turDur(); elle = 0; yuru(y);
   const s = y.at(-1);
-  isaret.position.set(s[0], (k ? 3.5 : evde(s[0], s[1]) ? 0 : -0.03) + 0.02, s[1]);
+  isaret.position.set(s[0], (k ? kot(k) : evde(s[0], s[1]) ? 0 : -0.03) + 0.02, s[1]);
   isaret.visible = true; ipucu(0);
 }
 
@@ -1138,23 +1186,23 @@ function ipucu(m) {
   ipT = setTimeout(() => e.classList.add('yok'), 7000);
 }
 
-const pf = [$('pz'), $('pu')], ok = [$('oz'), $('ou')], bf = [$('bz'), $('bu')];
+const pf = [$('pz'), $('pu'), $('pb')], ok = [$('oz'), $('ou'), $('ob')], bf = [$('bz'), $('bu'), $('bb')];   // sıra: zemin, üst, bodrum
 let sonB = -9, sonK = -1;
 
 function arayuz() {
-  const k = P.k === 2 ? (P.hs > 1.75 ? 1 : 0) : P.k;
-  if (k !== sonK) { sonK = k; pf[0].toggleAttribute('hidden', !!k); pf[1].toggleAttribute('hidden', !k); }
+  const k = kat_() < 0 ? 2 : kat_();
+  if (k !== sonK) { sonK = k; pf.forEach((e, i) => e.toggleAttribute('hidden', i !== k)); }
   const t = `translate(${(P.x * 100).toFixed(0)} ${(P.z * 100).toFixed(0)}) rotate(${(ya * 180 / Math.PI + 180).toFixed(1)})`;
   ok[k].setAttribute('transform', t);
   if (planDlg?.open) {
-    for (let i = 0; i < 2; i++) {
+    for (let i = 0; i < 3; i++) {
       const o = bf[i].querySelector('.ok');
       o.toggleAttribute('hidden', i !== k);
       if (i === k) o.setAttribute('transform', t);
     }
   }
-  const ic = icte_(), b = P.k === 2 ? -2 : ic ? bolge(P.x, P.z, P.k) : -1;
-  const kod = balkonda() ? -3 : b;
+  const ic = icte_(), b = P.k > 1 ? -P.k : ic ? bolge(P.x, P.z, P.k) : -1;
+  const kod = balkonda() ? -4 : b;
   if (kod !== sonB) {
     sonB = kod;
     const e = $('m2');
@@ -1164,22 +1212,22 @@ function arayuz() {
     } else if (balkonda()) {
       e.innerHTML = `<small>Ebeveyn balkonu</small><span>6,4 m²</span>`;
       e.classList.remove('yok');
-    } else if (P.k === 2) {
-      e.innerHTML = `<small>Merdiven</small><span>Kat geçişi</span>`;
+    } else if (P.k > 1) {
+      e.innerHTML = `<small>${P.k === 3 ? 'Bodrum merdiveni' : 'Merdiven'}</small><span>Kat geçişi</span>`;
       e.classList.remove('yok');
     } else e.classList.add('yok');
   }
 }
 
-$('mini')?.addEventListener('click', () => { if (planDlg && !planDlg.open) { planDlg.showModal(); arayuz(); } });
+$('mini')?.addEventListener('click', () => { if (planDlg && !planDlg.open) { planDlg.showModal(); const k = kat_() < 0 ? 2 : kat_(); bf.forEach((s, i) => { s.parentNode.style.order = i === k ? -1 : 0; }); planDlg.scrollTop = 0; arayuz(); } });
 $('kapat')?.addEventListener('click', () => planDlg?.close());
 bf.forEach((s, i) => s?.addEventListener('click', e => {
   const m = s.getScreenCTM().inverse(), q = new DOMPoint(e.clientX, e.clientY).matrixTransform(m);
-  const y = planla(i, q.x / 100, q.y / 100);
+  const y = planla(i === 2 ? -1 : i, q.x / 100, q.y / 100);
   if (!y || !y.length) return;
   turDur(); planDlg?.close(); elle = 0; yuru(y);
   const l = y.at(-1);
-  isaret.position.set(l[0], (i ? 3.5 : 0) + 0.02, l[1]);
+  isaret.position.set(l[0], kot(i === 2 ? -1 : i) + 0.02, l[1]);
   isaret.visible = true;
 }));
 
@@ -1188,7 +1236,7 @@ function enYakin() {
   if (P.z < 0) return 0;
   let en = 1e9, i0 = 0;
   TUR.forEach((s, i) => {
-    const d = Math.hypot(s.p[0] - P.x, s.p[1] - P.z) + (s.k !== (P.k === 2 ? s.k : P.k) ? 20 : 0);
+    const d = Math.hypot(s.p[0] - P.x, s.p[1] - P.z) + (s.k !== (P.k > 1 ? s.k : P.k) ? 20 : 0);
     if (d < en) { en = d; i0 = i; }
   });
   return i0;
@@ -1233,39 +1281,40 @@ async function katlar() {
   G.parke.value = await doku('k6.webp', { say: 1, sar: 1, sarT: 1 });
 }
 
-import { al } from './ortak.js?s=20261228v15';
+import { al } from './ortak.js?s=20261228v16';
 const dokuRaw = u => al(u, sayac);
 
 (async () => {
   try {
     const basIsik = urlParam('isik') === 'aks' ? 'aks' : 'gun';
-    top_ = telefon ? 9.0e6 : 10.8e6;
+    top_ = telefon ? 9.6e6 : 11.9e6;
     boyut();
-    const [m, i, vb] = await Promise.all([
+    const [m, i, vb, bb] = await Promise.all([
       binAl('v/model.bin', sayac),
       binAl('v/ic.bin', sayac),
       binAl('v/ek_V.bin', sayac),
+      binAl('v/icb.bin', sayac),
       katlar(),
       Promise.all(['oak', 'ash', 'aspen', 'pine'].map(async n => { yaprak[n] = await doku(n + '.webp', { say: 1, sar: 1 }); })),
       isikYukle(basIsik, 1)
     ]);
-    Mbin = m; Ibin = i; Vbin = vb; J = m.j; IJ = i.j;
+    Mbin = m; Ibin = i; Vbin = vb; Bbin = bb; J = m.j; IJ = i.j;
     const n = IJ.d.lutn[0], l = ia_('lut'), e = new Uint8Array(n * n * n * 4);
     for (let k = 0; k < n * n * n; k++) { e[k * 4] = l[k * 3]; e[k * 4 + 1] = l[k * 3 + 1]; e[k * 4 + 2] = l[k * 3 + 2]; e[k * 4 + 3] = 255; }
     const et = new T.Data3DTexture(e, n, n, n);
     et.minFilter = et.magFilter = T.LinearFilter; et.unpackAlignment = 1; et.needsUpdate = true;
     G.egri.value = et;
-    H0 = harita('g0'); H1 = harita('g1');
+    H0 = harita('g0'); H1 = harita('g1'); HB = harita('gb', Bbin.j, Bbin.ar);
     kur(); icKur();
     await insanKur().catch(e => console.warn('figür yüklenemedi', e));
     isikUygula(basIsik);
-    IH.I0.value = hazir[basIsik].I0; IH.I1.value = hazir[basIsik].I1;
+    for (const a in IH) IH[a].value = hazir[basIsik][a];
 
     // ?oda=... derin bağlantısı varsa doğrudan o odada başlat
     const odaKey = urlParam('oda');
     const nokta = odaKey && ODA_NOKTA[odaKey];
     if (nokta) {
-      P.x = nokta.x; P.z = nokta.z; P.k = nokta.k; P.h = nokta.k === 1 ? 3.5 : 0; P.hs = 0;
+      P.x = nokta.x; P.z = nokta.z; P.k = nokta.k; P.h = kot(nokta.k); P.hs = 0;
       ya = yaH = nokta.y; eg = egH = -0.04;
     }
 

@@ -4,8 +4,8 @@ import {
   $, lim, az, telefon, dusukMu, binAl, dokuYukle,
   KURE, GUR, RUZ, parcaKur, camGeoKur, isikGeoKur,
   fotografla, urlParam, urlGuncelle, linkKopyala, swKayit
-} from './ortak.js?s=20261228v15';
-import { yamaKur, kapakKur, kapakDugme } from './ek.js?s=20261228v15';
+} from './ortak.js?s=20261228v16';
+import { yamaKur, kapakKur, kapakDugme, kuranglezKur, KURV } from './ek.js?s=20261228v16';
 
 swKayit();
 const cv = $('c'), eski = $('eski');
@@ -228,8 +228,9 @@ function donanimKur() {
   const X = [0, -18.25, 18.25], [z] = Vbin.j.zemin;
   const zm = yamaKur(T, M, X.map(x => [z[0] + x, z[1], z[2] + x, ...z.slice(3)]));
   const km = kapakKur(T, M, X.map(x => [4.15 + x, 13.05, 11.15 + x, 16.55, 0]), KP);
-  sahneler.add(zm, km);
-  donMat = { V: m, VZ: zm.material, H: km.material };
+  const kg = kuranglezKur(T, M, X.flatMap(x => KURV.map(q => [q[0] + x, q[1], q[2] + x, ...q.slice(3)])), 20, 18);
+  sahneler.add(zm, km, kg);
+  donMat = { V: m, VZ: zm.material, H: km.material, K: kg.material };
 }
 
 let isikR, parlak;
@@ -303,13 +304,13 @@ const DOKU = k => ({
   yans: `yans_${k}.webp`,
   cim: `cim_${k}.webp`,
   alan: `alan_${k}.webp`,
-  V: `ek_V${telefon || dusuk ? '_m' : ''}_${k}.webp`, VZ: `ek_V_z_${k}.webp`, H: `ek_H_${k}.webp`
+  V: `ek_V${telefon || dusuk ? '_m' : ''}_${k}.webp`, VZ: `ek_V_z_${k}.webp`, H: `ek_H_${k}.webp`, K: `ek_K_${k}.webp`
 });
 
 async function isikYukle(k, say) {
   if (hazir[k]) return hazir[k];
   const d = DOKU(k);
-  const e = await Promise.all(Object.entries(d).map(async ([a, u]) => [a, await doku(u, { say, sar: a === 'uzak' || a === 'yans', duz: a === 'uzak' })]));
+  const e = await Promise.all(Object.entries(d).map(async ([a, u]) => [a, await doku(u, { say, sar: a === 'uzak' || a === 'yans', duz: a === 'uzak' || a === 'K' })]));
   return hazir[k] = Object.fromEntries(e);
 }
 
@@ -434,7 +435,7 @@ dugme(null, 'poster_villa.webp');
 {
   const a = document.createElement('a'), i = document.createElement('i');
   a.href = 'gez.html';
-  i.style.backgroundImage = 'url(poster_gez.webp?s=20261228v15)';
+  i.style.backgroundImage = 'url(poster_gez.webp?s=20261228v16)';
   a.append(i, 'İçinde yürü');
   yer.append(a);
 }

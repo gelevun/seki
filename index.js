@@ -1,5 +1,5 @@
-import { baslat, M_ } from './motor.js?s=20261228v15';
-import { $, lim, az, WA, fotografla, swKayit, urlParam } from './ortak.js?s=20261228v15';
+import { baslat, M_ } from './motor.js?s=20261228v16';
+import { $, lim, az, WA, fotografla, swKayit, urlParam } from './ortak.js?s=20261228v16';
 
 swKayit();
 const kok = document.documentElement;
@@ -130,7 +130,7 @@ function etiketler() {
   for (const [t, x, y, c] of [['13,8 m²', 300, 250], ['4,3 m²', 470, 190, 1], ['2,5 m²', 690, 235, 1], ['9,6 m²', 620, 365], ['36,2 m²', 300, 925], ['10 m²', 722, 710], ['16,3 m²', 1050, 560], ['Bodruma iniş', 1130, 210, 1]]) {
     k('zemin', t, 29.068 + x / 100, 34.291 + y / 100, e.z0 + 1.1, c);
   }
-  for (const [t, x, y, c] of [['Aile odası', 300, 760], ['Seçenek odası', 200, 200], ['Banyo', 475, 210, 1], ['Kiler', 640, 225, 1], ['Asansör', 868, 235, 1], ['Hol', 700, 365, 1], ['Çamaşır', 1118, 372, 1], ['Teknik oda', 712, 725, 1], ['Çok amaçlı oda', 1035, 690]]) {
+  for (const [t, x, y, c] of [['Aile odası', 300, 760], ['Kuranglez', -50, 990, 1], ['Seçenek odası', 200, 200], ['Banyo', 475, 210, 1], ['Kiler', 640, 225, 1], ['Asansör', 868, 235, 1], ['Hol', 700, 365, 1], ['Çamaşır', 1118, 372, 1], ['Teknik oda', 712, 725, 1], ['Çok amaçlı oda', 1035, 690]]) {
     k('bodrum', t, 29.068 + x / 100, 34.291 + y / 100, e.z0 - 1.7, c, 'm2 bd');
   }
   // hava ve su hatlarının adları

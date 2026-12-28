@@ -4,8 +4,8 @@ import {
   $, lim, az, telefon, dusukMu, binAl, dokuYukle, WA,
   KURE, GUR, RUZ, parcaKur, camGeoKur, isikGeoKur,
   fotografla, urlParam, urlGuncelle, linkKopyala, swKayit
-} from './ortak.js?s=20261228v15';
-import { AGAC, yamaKur, kapakKur, kapakDugme } from './ek.js?s=20261228v15';
+} from './ortak.js?s=20261228v16';
+import { AGAC, yamaKur, kapakKur, kapakDugme, kuranglezKur, KUR } from './ek.js?s=20261228v16';
 
 swKayit();
 const cv = $('c'), eski = $('eski');
@@ -82,8 +82,9 @@ function donanimKur() {
   const zx = yamaKur(T, M, [[7, 8.6, 14, 16.1, 0.022, 0, 0, 1, 1]]), zy = yamaKur(T, M, Bbin.j.zemin);
   v4.o.add(zx);
   const km = kapakKur(T, M, YJ.havuz, KP);
-  sahneler.add(y, zy, km);
-  donMat = { X: mx, Y: my, XZ: zx.material, YZ: zy.material, H: km.material };
+  const kg = kuranglezKur(T, M, KUR, 20);
+  sahneler.add(y, zy, km, kg);
+  donMat = { X: mx, Y: my, XZ: zx.material, YZ: zy.material, H: km.material, K: kg.material };
 }
 
 function bitkiler() {
@@ -254,14 +255,14 @@ const DOKU = k => ({
   E: `E${telefon || dusuk ? 1 : 2}_${k}.webp`,
   G: `ek_G${telefon || dusuk ? '_m' : ''}_${k}.webp`,
   X: `ek_X_m_${k}.webp`, Y: `ek_Y${telefon || dusuk ? '_m' : ''}_${k}.webp`,
-  XZ: `ek_X_z_${k}.webp`, YZ: `ek_Y_z_${k}.webp`, H: `ek_H_${k}.webp`,
+  XZ: `ek_X_z_${k}.webp`, YZ: `ek_Y_z_${k}.webp`, H: `ek_H_${k}.webp`, K: `ek_K_${k}.webp`,
   uzak: `uzak_${k}.webp`, yans: `yans_${k}.webp`, yer: `yer_${k}.webp`, alan: `alan2_${k}.webp`
 });
 
 async function isikYukle(k, say) {
   if (hazir[k]) return hazir[k];
   const d = DOKU(k);
-  const e = await Promise.all(Object.entries(d).map(async ([a, u]) => [a, await doku(u, { say, sar: a === 'uzak' || a === 'yans', duz: a === 'uzak' })]));
+  const e = await Promise.all(Object.entries(d).map(async ([a, u]) => [a, await doku(u, { say, sar: a === 'uzak' || a === 'yans', duz: a === 'uzak' || a === 'K' })]));
   return hazir[k] = Object.fromEntries(e);
 }
 

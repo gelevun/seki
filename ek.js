@@ -1,7 +1,7 @@
 // Seki ek donanım katmanı: dış mutfak, dış duş, havuz kapağı, bahçe ağaçları, hava ve su hatları
 // Işıklar Cycles ile önceden hesaplandı (v/ek_*). Koordinatlar villa içi: x doğu, y yukarı, z güney.
 import * as T from './three.module.min.js';
-import { al, binAl, dokuYukle, parcaKur, KAR } from './ortak.js?s=20261228v15';
+import { al, binAl, dokuYukle, lim, parcaKur, KAR, GUR } from './ortak.js?s=20261228v16';
 
 // Yetişmiş ağaçlar: villa no → [tür, x, z, boy]
 export const AGAC = { 1: ['disb1', 10.9, 12.0, 4.3], 2: ['disb1', -2.4, 11.6, 4.4], 3: ['mese2', -2.6, 8, 4.6], 4: ['disb1', 11.6, 13.0, 4.3], 5: ['mese2', 13.6, 12.6, 4.6], 6: ['disb1', 11.4, 12.4, 4.3], 7: ['mese2', 15.1, 6.9, 4.5], 8: ['disb1', 1.65, 15.8, 4.2], 9: ['mese2', 12.8, 12.6, 4.5] };
@@ -27,6 +27,45 @@ export function yamaKur(T, M, L) {
     o: { transparent: true, depthWrite: false, blending: T.CustomBlending, blendSrc: T.DstColorFactor, blendDst: T.SrcColorFactor }
   }));
   m.renderOrder = 1; m.frustumCulled = false;
+  return m;
+}
+
+// Kuranglez: bodrum penceresinin önünde üstü ızgaralı ışık boşluğu, evin iki yan cephesinde (öneri).
+// [x0, z0, x1, z1, kot, evden dışarı yön]. KUR dokuz villa (dünya koordinatı), KURV tek villa modeli. Kaynak: bodrum.json
+export const KUR = [[7.15, 49.82, 8.35, 53.52, -1.4, -1], [20.6, 49.5, 21.8, 51.7, -1.4, 1], [9.1, 32.22, 10.3, 35.92, -0.15, -1], [22.55, 31.9, 23.75, 34.1, -0.15, 1], [11.03, 14.17, 12.23, 17.87, 1.2, -1], [24.48, 13.85, 25.68, 16.05, 1.2, 1], [28.27, 39.91, 29.07, 43.61, -0.5, -1], [41.32, 39.59, 42.52, 41.79, -0.5, 1], [30.23, 14.17, 31.03, 17.87, 1.3, -1], [43.28, 13.85, 44.08, 16.05, 1.3, 1], [47.03, 31.12, 47.83, 34.82, 0.15, -1], [60.08, 30.8, 61.28, 33.0, 0.15, 1], [48.08, 13.17, 49.28, 16.87, 1.35, -1], [61.53, 12.85, 62.73, 15.05, 1.35, 1], [79.9, 12.67, 81.1, 16.37, 1.4, 1], [66.85, 12.35, 67.65, 14.55, 1.4, -1], [84.7, 12.67, 85.9, 16.37, 1.45, -1], [98.15, 12.35, 99.35, 14.55, 1.45, 1]];
+export const KURV = [[-1.2, 5.62, 0, 9.32, 0, -1], [12.25, 5.3, 13.45, 7.5, 0, 1]];
+// ek_K dokusu: her kuranglez bir sütun, üstte boyunca ışık. n: dokudaki sütun sayısı, s: ilk sütun
+export function kuranglezKur(T, M, L, n, s = 0) {
+  const P = [], Q = [], B = [], U = [], I = [], yuz = (p, q, b, u) => {
+    const k = P.length / 3; for (let i = 0; i < 4; i++) { P.push(...p[i]); Q.push(...q[i]); B.push(...b); U.push(...u[i]); }
+    I.push(k, k + 1, k + 2, k, k + 2, k + 3);
+  };
+  L.forEach(([x0, z0, x1, z1, y, d], i) => {
+    const e = .07, w = x1 - x0, l = z1 - z0, t = y + .014, a = y - .1, c = s ? i % 2 + s : i;
+    const X = [x0 - (d < 0 ? e : 0), x1 + (d < 0 ? 0 : e)], Z = [z0 - e, z1 + e];
+    const K = [[X[0], Z[0]], [X[0], Z[1]], [X[1], Z[1]], [X[1], Z[0]]];
+    const q = ([x, z]) => [z - z0, d < 0 ? x1 - x : x - x0], u = ([x, z]) => [(c + .5 + lim((x - x0) / w - .5, -.4, .4)) / n, lim((z - z0) / l, .02, .98)];
+    yuz(K.map(k => [k[0], t, k[1]]), K.map(q), [l, w, d, 0], K.map(u));
+    for (let j = 0; j < 4; j++) { const A = K[j], C = K[(j + 1) % 4]; yuz([[A[0], t, A[1]], [A[0], a, A[1]], [C[0], a, C[1]], [C[0], t, C[1]]], [q(A), q(A), q(C), q(C)], [l, w, d, 1], [u(A), u(A), u(C), u(C)]); }
+  });
+  const g = new T.BufferGeometry(), f = (a, v, m) => g.setAttribute(a, new T.BufferAttribute(new Float32Array(v), m));
+  f('position', P, 3); f('q', Q, 2); f('b', B, 4); f('uv', U, 2); g.setIndex(I);
+  const m = new T.Mesh(g, M({
+    u: { h: { value: null }, h2: { value: null } },
+    v: `attribute vec2 q;attribute vec4 b;varying vec2 q_,u_;varying vec3 w_;flat varying vec4 b_;void main(){q_=q;b_=b;u_=uv;vec4 w=modelMatrix*vec4(position,1.);w_=w.xyz;gl_Position=projectionMatrix*viewMatrix*w;}`,
+    f: `uniform sampler2D h,h2;uniform float gece;varying vec2 q_,u_;varying vec3 w_;flat varying vec4 b_;${KAR}${GUR}
+void main(){vec3 l=iki(h,h2,u_,gece);if(b_.w>.5){gl_FragColor=vec4(l*.62,1.);return;}
+vec2 k=min(q_,b_.xy-q_);float ic=min(k.x,k.y),w=fwidth(ic);vec3 cer=l*vec3(1.02,1.02,1.03);
+vec3 v=normalize(w_-cameraPosition);float da=v.z,dc=v.x*b_.z,dy=min(v.y,-.02);
+float ta=(da>0.?b_.x-q_.x:-q_.x)/(abs(da)<1e-4?1e-4:da),tc=(dc>0.?b_.y-q_.y:-q_.y)/(abs(dc)<1e-4?1e-4:dc),ty=-2./dy,t=min(min(max(ta,0.),max(tc,0.)),ty);
+float d=-dy*t;vec2 p=q_+vec2(da,dc)*t;vec3 c=l*vec3(.86,.81,.74)*mix(.62,.10,smoothstep(0.,2.,d));
+if(p.y<.03&&t<ty){float g=step(.6,d)*step(d,1.85)*step(.05,mod(p.x,b_.x/(b_.x>3.?3.:2.)));c=mix(c,mix(l*vec3(.16,.19,.21),vec3(1.,.74,.44)*.92,gece),g);}
+float yp=smoothstep(1.05,1.6,d+.5*gur(p*vec2(9.,7.)+d*6.))*step(b_.y-.42,p.y);c=mix(c,l*vec3(.30,.46,.18)*(.35+.6*gur(p*23.+d*17.)),yp*.85);
+float s=.075,x=q_.x/s,fw=fwidth(x),g=min(.14+.024*abs(da/dy)/s,1.),r=fract(x),cb=mix(smoothstep(g+fw,g,r)+smoothstep(1.-fw,1.,r),g,clamp(fw*1.5-.35,0.,1.));
+float y=q_.y/.3,fy=fwidth(y);cb=max(cb,mix(smoothstep(.04+fy,.04,fract(y)),.04,clamp(fy*2.,0.,1.)));
+c=mix(c,l*vec3(.52,.53,.55),clamp(cb,0.,1.));c=mix(cer,c,smoothstep(-w,w,ic));gl_FragColor=vec4(c,1.);}`
+  }));
+  m.frustumCulled = false;
   return m;
 }
 
@@ -69,7 +108,7 @@ const H = {
 };
 
 // Bodrum: evin oturduğu alanda zemin açılır, altındaki kat görünür. bo 0 kapalı, 1 açık (kuzeyden güneye açılır)
-const IZ = [[0, 0, 5.8, 1.5], [9, 0, 12.25, 1.5], [0, 1.5, 12.25, 8.7], [8.65, 8.7, 12.25, 9.05], [0, 8.7, 5.8, 11.1]];
+const IZ = [[0, 0, 5.8, 1.5], [9, 0, 12.25, 1.5], [0, 1.5, 12.25, 8.7], [8.65, 8.7, 12.25, 9.05], [0, 8.7, 5.8, 11.1], [-.86, 5.47, 0, 9.47], [12.25, 5.15, 13.6, 7.65]];
 async function bodrumKur(T, r, M, kati, bo, kucuk) {
   const [b, h] = await Promise.all([binAl('v/ek_Bd.bin'), dokuYukle(T, r, `ek_Bd${kucuk ? '_m' : ''}.webp`)]);
   const P = [], I = [];
@@ -128,6 +167,11 @@ export async function ekKur({ r, U, M, kati, KES, villalar, havuz, secili, kucuk
   const km = kapakKur(T, M, havuz, EK.kp);
   km.material.uniforms.h.value = k1; km.material.uniforms.h2.value = k2;
   bas.o.parent.add(km);
+
+  const [n1, n2] = await Promise.all(['gun', 'aks'].map(k => dokuYukle(T, r, `ek_K_${k}.webp`, { duz: 1 })));
+  const nm = kuranglezKur(T, M, KUR, 20);
+  nm.material.uniforms.h.value = n1; nm.material.uniforms.h2.value = n2;
+  bas.o.parent.add(nm);
 
   // ---------- hava ve su hatları (yalnız seçili villa) ----------
   const hat = new T.Group(), Y = 1.35;
