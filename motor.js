@@ -3,13 +3,13 @@ import * as T from './three.module.min.js';
 import {
   $, lim, az, telefon, dusukMu, binAl, dokuYukle,
   KAR, KURE, GUR, RUZ, parcaKur, camGeoKur, isikGeoKur
-} from './ortak.js?s=20261227v13';
-import { ekKur, AGAC } from './ek.js?s=20261227v13';
+} from './ortak.js?s=20261228v15';
+import { ekKur, AGAC } from './ek.js?s=20261228v15';
 
 const cv = $('c');
 let r;
 try {
-  r = new T.WebGLRenderer({ canvas: cv, antialias: true, powerPreference: 'high-performance' });
+  r = new T.WebGLRenderer({ canvas: cv, antialias: true, stencil: true, powerPreference: 'high-performance' });
 } catch (e) {
   document.documentElement.classList.add('uc-yok');
   throw e;
@@ -40,11 +40,13 @@ const U = {
 const KURE_K = KAR + KURE;
 const M = o => new T.ShaderMaterial({ uniforms: { ...U, ...o.u }, vertexShader: o.v, fragmentShader: o.f, ...o.o });
 
+// Kesit bodruma inerken terastaki eşyalar 1,55 m'ye kadar yerinde kalır: öne çıkan villanın (4) izi, dünya koordinatı
+const DISKOT = '1.05', EVICI = `bool evIci(vec2 p){p-=vec2(29.068,34.291);return p.x>-.06&&p.x<12.31&&p.y<(p.x<5.86?11.16:p.x<8.6?8.76:9.11);}`;
 function kati(k = {}) {
   return M({
     u: { h: { value: null }, h2: { value: null }, kesit: k.kesit ?? { value: 1e4 }, ac: k.ac ?? { value: 0 }, hk: { value: null } },
     v: `attribute vec4 yn;varying vec2 u_;varying vec3 n_,w_;varying float g_;void main(){vec4 w=modelMatrix*vec4(position,1.);u_=uv;n_=mat3(modelMatrix)*yn.xyz;g_=yn.w;w_=w.xyz;gl_Position=projectionMatrix*viewMatrix*w;}`,
-    f: `uniform sampler2D h,h2,hk,yans,yans2;uniform float gece,kesit,ac,isin;varying vec2 u_;varying vec3 n_,w_;varying float g_;${KURE_K}void main(){${k.kesit ? 'if(w_.y>kesit)discard;if(!gl_FrontFacing){gl_FragColor=vec4(.13,.14,.145,1.);return;}' : ''}vec3 c=iki(h,h2,u_,gece);${k.ic ? 'if(ac>.002)c=mix(c,texture2D(hk,u_).rgb,ac);' : ''}
+    f: `uniform sampler2D h,h2,hk,yans,yans2;uniform float gece,kesit,ac,isin;varying vec2 u_;varying vec3 n_,w_;varying float g_;${KURE_K}${k.kesit ? EVICI : ''}void main(){${k.kesit ? `if(w_.y>kesit&&(w_.y>${DISKOT}||evIci(w_.xz)))discard;if(!gl_FrontFacing){gl_FragColor=vec4(.13,.14,.145,1.);return;}` : ''}vec3 c=iki(h,h2,u_,gece);${k.ic ? 'if(ac>.002)c=mix(c,texture2D(hk,u_).rgb,ac);' : ''}
 if(g_>.01){vec3 v=normalize(w_-cameraPosition),n=normalize(n_);float q=clamp(-dot(v,n),0.,1.);float F=(.035+.75*pow(1.-q,5.))*g_;vec3 y=ikil(yans,yans2,kure(reflect(v,n)),4.5*(1.-g_),gece);c=c*(1.-F*.6)+y*F*.8;}${k.kesit ? 'if(isin>.002)c=mix(c,vec3(.035,.055,.07)+dot(c,vec3(.3,.5,.2))*vec3(.20,.27,.31),isin);' : ''}gl_FragColor=vec4(c,1.);}`,
     o: k.kesit ? { side: T.DoubleSide } : {}
   });
@@ -334,11 +336,11 @@ const kar = t => t * t * (3 - 2 * t);
 const enBoy = () => innerWidth / innerHeight;
 const dik = () => enBoy() < 0.8;
 let DUR = [], K = null;
-const ALAN = ['hx', 'hy', 'hz', 'a', 'e', 'u', 'f', 'g', 'k', 'ac', 'kx', 'ky', 'kp', 'st'];
+const ALAN = ['hx', 'hy', 'hz', 'a', 'e', 'u', 'f', 'g', 'k', 'ac', 'kx', 'ky', 'kp', 'st', 'bo'];
 
 function duraklar(D) {
   DUR = D.map(d => {
-    const q = { kx: 0, ky: 0, ac: 0, kp: 0, st: 0, k: 99, ...d, ...(dik() ? { kx: 0, ...d.d } : {}) };
+    const q = { kx: 0, ky: 0, ac: 0, kp: .34, st: 0, bo: 0, k: 99, ...d, ...(dik() ? { kx: 0, ...d.d } : {}) };
     delete q.d;
     return q;
   });
@@ -368,7 +370,7 @@ function kamKur(o) {
   const v = villalar.find(v => v.id === SECILI);
   KES.value = o.k > 60 ? 1e4 : v.z0 + o.k;
   AC.value = o.ac;
-  if (donanim) { donanim.EK.kp.value = o.kp; donanim.EK.st.value = o.st; donanim.ciz(); }
+  if (donanim) { donanim.EK.kp.value = o.kp; donanim.EK.st.value = o.st; donanim.EK.bo.value = o.bo; donanim.ciz(); }
   U.isin.value = o.st * .92;
   U.gece.value = !isikVar.gun ? 1 : !isikVar.aks ? 0 : lim(o.g, 0, 1);
   const g = U.gece.value;
@@ -472,7 +474,7 @@ export async function baslat() {
   await isikYukle('aks', 1);
   hazirMi = true;
   requestAnimationFrame(kare);
-  ekKur({ r, U, M, kati, KES, villalar, havuz: YJ.havuz, secili: SECILI, kucuk, set: EKSET }).then(e => { donanim = e; }).catch(console.error);
+  ekKur({ r, U, M, kati, KES, villalar, havuz: YJ.havuz, secili: SECILI, kucuk, set: EKSET, bodrum: true }).then(e => { donanim = e; }).catch(console.error);
   return YJ;
 }
 

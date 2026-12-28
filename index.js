@@ -1,5 +1,5 @@
-import { baslat, M_ } from './motor.js?s=20261227v13';
-import { $, lim, az, WA, fotografla, swKayit, urlParam } from './ortak.js?s=20261227v13';
+import { baslat, M_ } from './motor.js?s=20261228v15';
+import { $, lim, az, WA, fotografla, swKayit, urlParam } from './ortak.js?s=20261228v15';
 
 swKayit();
 const kok = document.documentElement;
@@ -65,7 +65,7 @@ function duraklar() {
     { s: 3.3, hx: ex + 7.0, hy: z + 4.1, hz: ey + 8.7, a: 0.02, e: 0.05, u: 15, f: 40, g: 1, kx: -0.15, d: { hx: ex + 7.2, u: 17, f: 50, ky: 0.12 } },
     { s: 4, hx: ex + 4.6, hy: z + 1.5, hz: ey + 12.0, a: -0.80, e: 0.17, u: 15, f: 44, g: 1, kx: -0.15, d: { hx: ex + 5.2, hy: z + 1.2, a: -0.92, e: 0.26, u: 20, f: 54, ky: 0.13 } },
     // havuz kapağı: kaydırdıkça kapanır, ardından hemen yanındaki dış duş
-    { s: 4.15, hx: ex + 4.4, hy: z + 0.7, hz: ey + 13.4, a: -0.86, e: 0.30, u: 12, f: 44, g: 1, kx: 0.15, kp: 0.02, d: { hx: ex + 4.6, a: -0.95, e: 0.42, u: 16, f: 54, kx: 0, ky: 0.13 } },
+    { s: 4.15, hx: ex + 4.4, hy: z + 0.7, hz: ey + 13.4, a: -0.86, e: 0.30, u: 12, f: 44, g: 1, kx: 0.15, kp: 0.3, d: { hx: ex + 4.6, a: -0.95, e: 0.42, u: 16, f: 54, kx: 0, ky: 0.13 } },
     { s: 4.32, hx: ex + 4.2, hy: z + 0.6, hz: ey + 13.6, a: -0.72, e: 0.36, u: 11.5, f: 44, g: 1, kx: 0.15, kp: 1, d: { hx: ex + 4.6, a: -0.86, e: 0.46, u: 16, f: 54, kx: 0, ky: 0.13 } },
     { s: 4.47, kp: 1, hx: ex + 8.9, hy: z + 1.15, hz: ey + 13.5, a: -1.02, e: 0.13, u: 7.0, f: 42, g: 1, kx: -0.15, d: { hx: ex + 8.9, hy: z + 1.0, a: -1.05, e: 0.2, u: 8.8, f: 52, ky: 0.13 } },
     { s: 4.57, kp: 1, hx: ex + 8.9, hy: z + 1.2, hz: ey + 13.5, a: -1.18, e: 0.12, u: 6.7, f: 42, g: 1, kx: -0.15, d: { hx: ex + 8.9, hy: z + 1.0, a: -1.2, e: 0.18, u: 8.6, f: 52, ky: 0.13 } },
@@ -88,8 +88,13 @@ function duraklar() {
     { s: 7.85, hx: ex + 6.2, hy: z + 3.6, hz: ey + 5.9, a: 0, e: 1.30, u: 26, f: 36, g: 0, k: 5.05, ac: 1, kx: -0.13, d: { u: 40, f: 46, ky: 0.13 } },
     { s: 8.25, hx: ex + 6.2, hy: z + 3.6, hz: ey + 5.9, a: 0, e: 1.30, u: 26, f: 36, g: 0, k: 5.05, ac: 1, kx: -0.13, d: { u: 40, f: 46, ky: 0.13 } },
     { s: 8.8, hx: ex + 6.2, hy: z, hz: ey + 5.9, a: 0, e: 1.30, u: 26, f: 36, g: 0, k: 1.55, ac: 1, kx: -0.13, d: { u: 40, f: 46, ky: 0.13 } },
-    { s: 9.3, hx: ex + 6.2, hy: z, hz: ey + 5.9, a: 0, e: 1.28, u: 25.5, f: 36, g: 0, k: 1.55, ac: 1, kx: -0.12, d: { u: 40, f: 46, ky: 0.12 } },
-    { s: 9.62, hx: ex + 7.2, hy: z + 1.6, hz: ey + 7, a: 0, e: 0.25, u: 2.2, f: 62, g: 0, k: 4.5, ac: 0.6, d: { f: 78 } },
+    { s: 9.1, hx: ex + 6.2, hy: z, hz: ey + 5.9, a: 0, e: 1.28, u: 25.5, f: 36, g: 0, k: 1.55, ac: 1, kx: -0.12, d: { u: 40, f: 46, ky: 0.12 } },
+    // bodrum: ev zemine kadar iner, altındaki kat açılır
+    { s: 9.22, hx: ex + 6.2, hy: z - 0.8, hz: ey + 5.9, a: 0, e: 1.24, u: 25.5, f: 36, g: 0, k: 0.02, ac: 1, kx: -0.12, d: { u: 40, f: 46, ky: 0.12 } },
+    { s: 9.32, bo: 1, hx: ex + 6.2, hy: z - 1.6, hz: ey + 5.9, a: 0.03, e: 1.2, u: 24.5, f: 36, g: 0, k: 0.02, ac: 1, kx: -0.12, d: { u: 39, f: 46, ky: 0.12 } },
+    { s: 9.52, bo: 1, hx: ex + 6.2, hy: z - 1.6, hz: ey + 5.9, a: 0.06, e: 1.16, u: 24, f: 36, g: 0, k: 0.02, ac: 1, kx: -0.12, d: { u: 38.5, f: 46, ky: 0.12 } },
+    { s: 9.62, hx: ex + 6.2, hy: z, hz: ey + 5.9, a: 0, e: 1.1, u: 22, f: 38, g: 0, k: 0.3, ac: 1, d: { f: 50 } },
+    { s: 9.76, hx: ex + 7.2, hy: z + 1.6, hz: ey + 7, a: 0, e: 0.25, u: 2.2, f: 62, g: 0, k: 4.5, ac: 0.6, d: { f: 78 } },
     { s: 10, hx: ex + 7.2, hy: z + 1.6, hz: ey + 7, a: 0, e: 0.02, u: 1.6, f: 62, g: 0, k: 99, d: { f: 78 } },
     { s: 10.9, hx: 46, hy: 0, hz: 31, a: -0.05, e: 0.5, u: 92, f: 36, g: 1, d: { hx: 44, hz: 20, a: -0.9, e: 0.86, u: 180, f: 46, ky: 0.05 } },
     { s: 11.4, hx: 46, hy: 0, hz: 31, a: 0.24, e: 0.42, u: 84, f: 36, g: 1, ky: 0.05, d: { hx: 44, hz: 20, a: -0.72, e: 0.80, u: 172, f: 46, ky: 0.12 } }
@@ -108,7 +113,7 @@ function nerede() {
 }
 
 // ---------- 3B etiketler ----------
-const G = { ust: { acik: 0 }, zemin: { acik: 0 }, kapi: { acik: 0 }, hat: { acik: 0 }, ev: { acik: 0 }, bahce: { acik: 0 } };
+const G = { ust: { acik: 0 }, zemin: { acik: 0 }, kapi: { acik: 0 }, hat: { acik: 0 }, ev: { acik: 0 }, bahce: { acik: 0 }, bodrum: { acik: 0 } };
 function etiketler() {
   const e = M_.villalar.find(v => v.id === 4);
   const k = (g, t, x, y, h, kc, s = 'm2') => {
@@ -122,8 +127,11 @@ function etiketler() {
   for (const [t, x, y, c] of [['14,4 m²', 395, 170], ['6,2 m²', 720, 110, 1], ['13,5 m²', 700, 372], ['13,5 m²', 250, 585], ['3,4 m²', 100, 745, 1], ['5 m²', 140, 985, 1], ['16,6 m²', 330, 740], ['12 m²', 715, 650], ['15,4 m²', 1030, 1005], ['3,4 m²', 1115, 545, 1], ['6,4 m²', 290, 1205]]) {
     k('ust', t, 29.068 + x / 100, 34.291 + y / 100, e.z0 + 4.6, c);
   }
-  for (const [t, x, y, c] of [['13,8 m²', 300, 250], ['4,3 m²', 470, 190, 1], ['2,5 m²', 690, 235, 1], ['7,5 m²', 620, 365], ['36,2 m²', 300, 925], ['10 m²', 722, 710], ['16,3 m²', 1050, 560], ['3,1 m²', 1130, 210, 1]]) {
+  for (const [t, x, y, c] of [['13,8 m²', 300, 250], ['4,3 m²', 470, 190, 1], ['2,5 m²', 690, 235, 1], ['9,6 m²', 620, 365], ['36,2 m²', 300, 925], ['10 m²', 722, 710], ['16,3 m²', 1050, 560], ['Bodruma iniş', 1130, 210, 1]]) {
     k('zemin', t, 29.068 + x / 100, 34.291 + y / 100, e.z0 + 1.1, c);
+  }
+  for (const [t, x, y, c] of [['Aile odası', 300, 760], ['Seçenek odası', 200, 200], ['Banyo', 475, 210, 1], ['Kiler', 640, 225, 1], ['Asansör', 868, 235, 1], ['Hol', 700, 365, 1], ['Çamaşır', 1118, 372, 1], ['Teknik oda', 712, 725, 1], ['Çok amaçlı oda', 1035, 690]]) {
+    k('bodrum', t, 29.068 + x / 100, 34.291 + y / 100, e.z0 - 1.7, c, 'm2 bd');
   }
   // hava ve su hatlarının adları
   for (const [t, x, y, r] of [['Temiz hava', 6.4, 7.1, 'hv'], ['Kullanılmış hava', 7.4, 2.75, 'ck'], ['Arıtılmış su', 8.6, 4.95, 'su'], ['Yedek su deposu', 13.6, 4.3, 'su'], ['Hava cihazı', 11.2, 0.95, 'hv']]) {
@@ -224,7 +232,8 @@ function guncelle() {
 
   ac('kapi', n > 1.62 && n < 2.32);
   ac('ust', n > 7.86 && n < 8.42);
-  ac('zemin', n > 8.82 && n < 9.2);
+  ac('zemin', n > 8.82 && n < 9.13);
+  ac('bodrum', n > 9.31 && n < 9.55);
   ac('hat', n > 5.38 && n < 5.7);
   ac('ev', n > 4.67 && n < 4.87);
   ac('bahce', n > 6.6 && n < 6.85);
@@ -319,7 +328,7 @@ for (const hit of document.querySelectorAll('.oda-sec')) {
       kutu.hidden = false;
       kutu.querySelector('strong').textContent = `${ad_} · ${m2}`;
       const a = kutu.querySelector('a');
-      if (gez) { a.href = `gez.html?oda=${gez}`; a.hidden = false; } else a.hidden = true;
+      if (a) { a.hidden = !gez; if (gez) a.href = `gez.html?oda=${gez}`; }
     }
     const detBox = $(`tab-${kat}`);
     if (detBox) {
@@ -361,9 +370,8 @@ for (const b of ekDugme) {
   b.addEventListener('click', () => {
     const ac = b.getAttribute('aria-pressed') !== 'true';
     b.setAttribute('aria-pressed', ac);
-    // Sauna, hamam ve sinema bodrum ister: seçilince bodrum da seçilir, bodrum kalkınca onlar da kalkar
-    if (b.dataset.bodrum === 'alt' && ac) document.querySelector('[data-bodrum=ana]').setAttribute('aria-pressed', true);
-    if (b.dataset.bodrum === 'ana' && !ac) document.querySelectorAll('[data-bodrum=alt]').forEach(x => x.setAttribute('aria-pressed', false));
+    // Bodrumda tek seçenek odası var: biri seçilince öteki kalkar
+    if (b.dataset.bodrum && ac) document.querySelectorAll('[data-bodrum]').forEach(x => x !== b && x.setAttribute('aria-pressed', false));
     ekGuncelle();
   });
 }

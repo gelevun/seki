@@ -4,7 +4,8 @@ import {
   $, lim, az, telefon, dusukMu, binAl, dokuYukle,
   KURE, GUR, RUZ, parcaKur, camGeoKur, isikGeoKur,
   fotografla, urlParam, urlGuncelle, swKayit, dialogFallback
-} from './ortak.js?s=20261227v13';
+} from './ortak.js?s=20261228v15';
+import { yamaKur, kapakKur, kapakDugme } from './ek.js?s=20261228v15';
 
 swKayit();
 dialogFallback();
@@ -147,6 +148,7 @@ function bitkiler() {
   const L = {};
   for (const b of J.b) {
     const [k, c, x, y, z, sx, sz, ro] = b, uz = k.startsWith('uz');
+    if (uz && x > 12 && Math.abs(y + 15) < .5) continue; // dış duşun tabanı
     const ek = (lod, dx, par) => (L[k + lod] ??= []).push([x + dx, z, -y, sx, sz, par, ro]);
     if (c === 'C') { if (Math.hypot(x - 5, y + 10) < 75) ek(1, 0, 1); }
     else {
@@ -242,6 +244,20 @@ function ot() {
   m.frustumCulled = false; BITKI.push(m); sahneler.add(m);
 }
 
+// Dış mutfak ve duş (ek_V), havuz kapağı; komşu evlerde de aynısı
+const KP = { value: 0.34 };
+let Vbin, donMat = null;
+function donanimKur() {
+  const m = kati(null);
+  m.side = T.DoubleSide;
+  coklu(parcaKur(T, Vbin.ar, 'V'), m);
+  const X = [0, -18.25, 18.25], [z] = Vbin.j.zemin;
+  const zm = yamaKur(T, M, X.map(x => [z[0] + x, z[1], z[2] + x, ...z.slice(3)]));
+  const km = kapakKur(T, M, X.map(x => [4.15 + x, 13.05, 11.15 + x, 16.55, 0]), KP);
+  sahneler.add(zm, km);
+  donMat = { V: m, VZ: zm.material, H: km.material };
+}
+
 let isikR, parlak;
 const GIZLE = [];
 function kur() {
@@ -301,7 +317,16 @@ w=modelMatrix*w;gl_Position=projectionMatrix*viewMatrix*w;}`,
   for (const [a, b, c, d] of [[-73, -68, 83, -1.62], [-73, 24.42, 83, 88], [-73, -1.62, -21.35, 24.42], [33.55, -1.62, 83, 24.42]]) av.push(a, -0.10, d, c, -0.10, d, c, -0.10, b, a, -0.10, d, c, -0.10, b, a, -0.10, b);
   ag.setAttribute('position', new T.BufferAttribute(new Float32Array(av), 3));
   const am = new T.Mesh(ag, alanM); am.renderOrder = -1; sahneler.add(am);
-  bitkiler(); ot();
+  bitkiler(); ot(); donanimKur(); bodrumKapisi();
+}
+
+// Bodruma inen merdivenin kapısı; bodrum katı bu gezintide henüz yok
+function bodrumKapisi() {
+  const m = new T.Mesh(new T.BoxGeometry(.84, 2.12, .05).translate(11.52, 1.06, 3.03), M({
+    v: `varying vec3 p_,n_;void main(){p_=position;n_=normal;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}`,
+    f: `varying vec3 p_,n_;${GUR}void main(){float d=gur(vec2(p_.x*46.,p_.y*1.6))*.6+gur(vec2(p_.x*120.,p_.y*3.))*.4;vec3 c=mix(vec3(.20,.108,.045),vec3(.37,.215,.10),d)*(.72+.22*smoothstep(0.,2.1,p_.y));vec2 k=abs(p_.xy-vec2(11.20,1.02));if(n_.z>.5&&k.x<.012&&k.y<.16)c=vec3(.03);gl_FragColor=vec4(c,1.);}`
+  }));
+  sahneler.add(m);
 }
 
 const dusuk = dusukMu(r);
@@ -309,7 +334,8 @@ const DOKU = k => ({
   A: `A${telefon || dusuk ? 2 : 4}_${k}.webp`, B: `B2_${k}.webp`,
   I0: `I0_${k}.webp`, I1: `I1_${k}.webp`,
   C: `C${telefon || dusuk ? 2 : 4}_${k}.webp`, E: `E2_${k}.webp`,
-  uzak: `uzak_${k}.webp`, yans: `yans_${k}.webp`, cim: `cim_${k}.webp`, alan: `alan_${k}.webp`
+  uzak: `uzak_${k}.webp`, yans: `yans_${k}.webp`, cim: `cim_${k}.webp`, alan: `alan_${k}.webp`,
+  V: `ek_V${telefon || dusuk ? '_m' : ''}_${k}.webp`, VZ: `ek_V_z_${k}.webp`, H: `ek_H_${k}.webp`
 });
 
 async function isikYukle(k, say) {
@@ -322,6 +348,7 @@ async function isikYukle(k, say) {
 function isikUygula(k) {
   const d = hazir[k];
   for (const a of 'ABCE') mat[a].uniforms.h.value = d[a];
+  for (const a in donMat) { const u = donMat[a].uniforms; u.h.value = d[a]; if (u.h2) u.h2.value = d[a]; }
   U.uzak.value = d.uzak; U.yans.value = d.yans; cimH.value = d.cim; alanH.value = d.alan;
   U.gece.value = k === 'aks' ? 1 : 0;
   parlak.visible = k === 'aks';
@@ -439,9 +466,9 @@ function icKur() {
 const BOL = [
   [0.2, 0.2, 3.9, 4.05, 0, '13,8', 2.37, 1.25, 'Zemin yatak odası'],
   [3.9, 0.2, 5.6, 2.95, 0, '4,3', 2.22, 0.95, 'Zemin banyo'],
-  [10.25, 1.2, 12.05, 3.05, 0, '3,1', 2.5, 1.1, 'Kiler'],
+  [10.25, 1.2, 12.05, 3.05, 0, '', 2.5, 1.1, 'Bodrum merdiveni'],
   [5.6, 1.6, 7.8, 2.95, 0, '2,5', 2.37, 1.10, 'Rüzgarlık'],
-  [3.9, 2.95, 10.3, 4.35, 0, '7,5', 2.37, 1.15, 'Giriş holü'],
+  [3.9, 2.95, 10.3, 4.35, 0, '9,6', 2.37, 1.15, 'Giriş holü'],
   [0.2, 4.05, 5.72, 10.95, 0, '36,2', 1.97, 1.20, 'Salon'],
   [5.72, 4.35, 8.72, 8.62, 0, '10', 2.12, 1.10, 'Yemek ve galeri'],
   [8.72, 4.35, 12.05, 8.9, 0, '16,3', 2.17, 1.10, 'Mutfak'],
@@ -567,7 +594,9 @@ function yansit(p, n) {
 const YUK = new T.Vector3(0, 1, 0), fr = new T.Frustum(), pv = new T.Vector3();
 let yansimaAcik = true, siyah = 0;
 
+const kapakAdim = kapakDugme($('kapak'), KP);
 function ciz() {
+  $('kapak').hidden = P.k !== 0 || P.z < 8.8;
   if (!siyah) { siyah = 1; cv.style.background = '#000'; }
   kam.updateProjectionMatrix(); kam.updateMatrixWorld();
   const i = bolge(P.x, P.z, P.k === 1 ? 1 : 0), ic = icte_(), bi = ic ? i : -1;
@@ -615,6 +644,8 @@ function edt(f, w, h) {
   return d;
 }
 
+// dış mutfağın, duş perdesinin ve bodrum kapısının gövdesi (içinden yürünmez)
+const DISKUTU = [[12.03, 10.12, 12.76, 12.88], [13.14, 14.25, 13.29, 15.75], [11.08, 2.96, 11.96, 3.08]];
 function harita(ad) {
   const [x0, y0, w, h] = IJ.d.g[ad], c = IJ.d.g.c, b = ia_(ad);
   const f = new Uint8Array(w * h), t = new Uint8Array(w * h);
@@ -624,7 +655,7 @@ function harita(ad) {
   for (let i = 0; i < w * h; i++) s[i] = (f[i] ? -(Math.sqrt(e[i]) - 0.5) : Math.sqrt(a[i]) - 0.5) / c;
   const H = {
     x0, y0, w, h, c, s,
-    al(x, z) { return ad === 'g0' ? Math.min(this.al0(x, z), ...INSAN.map(q => Math.hypot(x - q[0], z - q[1]) - 0.24)) : this.al0(x, z); },
+    al(x, z) { return ad === 'g0' ? Math.min(this.al0(x, z), ...INSAN.map(q => Math.hypot(x - q[0], z - q[1]) - 0.24), ...DISKUTU.map(q => Math.hypot(Math.max(q[0] - x, x - q[2], 0), Math.max(q[1] - z, z - q[3], 0)))) : this.al0(x, z); },
     al0(x, z) {
       const u = Math.min(w - 1.001, Math.max(0, (x - x0) * c - 0.5));
       const v = Math.min(h - 1.001, Math.max(0, (z - y0) * c - 0.5));
@@ -793,7 +824,7 @@ const yonu = (x, z) => Math.atan2(-(x - P.x), z - P.z);
 // ---------- anlatımlı rehberli gezi ----------
 const TUR = [
   { k: 0, p: [6.75, -1.0], b: [6.9, 1.5, 8], t: 0.8, ad: 'Giriş kapısı — Ev, bahçe ve havuz aynı eksende' },
-  { k: 0, p: [6.75, 3.55], b: [7.1, 1.3, 14], t: 2.6, ad: 'Giriş holü — Asansör yeri ve galeriye açılış' },
+  { k: 0, p: [6.75, 3.55], b: [7.1, 1.3, 14], t: 2.6, ad: 'Giriş holü — Asansör, bodrum merdiveni ve galeriye açılış' },
   { k: 0, p: [5.3, 4.8], b: [1.2, 0.95, 10.2], t: 2.6, c: [3.4, 1.1, 10.9], u: 2, ad: 'Salon (36,2 m²) — Sürgülü camla terasa açılıyor' },
   { k: 0, p: [9.0, 4.65], b: [11.0, 1.0, 8.8], t: 2.6, ad: 'Mutfak (16,3 m²) — Mermer ada ve teras çıkışı' },
   { k: 0, p: [8.70, 6.6], b: [6.6, 3.9, 7.6], t: 2.8, ad: 'Galeri (6,70 m tavan) — İki kat boyunca açık yemek alanı' },
@@ -805,7 +836,7 @@ const TUR = [
   { k: 1, p: [11.7, 7.45], b: [9.6, 4.3, 10.5], t: 2.6, ad: 'Yatak odası 3 (15,4 m²) — Kendi banyosuyla' },
   { k: 0, p: [10.95, 8.0], ad: 'Zemin kata dönüş — Terasa çıkış' },
   { k: 0, p: [8.95, 9.75], b: [6, 0.4, 14.5], t: 1.4, ad: 'Teras (Seki) — Salondan havuza uzanan oturma alanı' },
-  { k: 0, p: [12.35, 15.2], ad: 'Bahçe yürüyüşü' },
+  { k: 0, p: [11.75, 15.4], ad: 'Bahçe yürüyüşü' },
   { k: 0, p: [9.3, 19.9], b: [7.4, 3.0, 9], t: 3, aks: 1, u: 5, ad: 'Havuz başı — Akşam ışığında villa' }
 ];
 let tur = null;
@@ -986,7 +1017,7 @@ function kare(t) {
   requestAnimationFrame(kare);
   if (!hazirMi || document.hidden) { son = t; return; }
   const ham = t - son, d = Math.min(0.05, ham / 1000);
-  son = t;
+  son = t; kapakAdim(d);
   if (innerWidth * 1e4 + innerHeight !== w0) boyut();
   adim(d);
   sur.push(ham);
@@ -1128,7 +1159,7 @@ function arayuz() {
     sonB = kod;
     const e = $('m2');
     if (b >= 0) {
-      e.innerHTML = `<small>${BOL[b][8]}</small><span>${BOL[b][5]} m²</span>${b > 3 && b < 9 ? '<small>70 m² açık alanda</small>' : ''}`;
+      e.innerHTML = `<small>${BOL[b][8]}</small><span>${BOL[b][5] ? BOL[b][5] + " m²" : "Bodruma iner"}</span>${b > 3 && b < 9 ? '<small>70 m² açık alanda</small>' : ''}`;
       e.classList.remove('yok');
     } else if (balkonda()) {
       e.innerHTML = `<small>Ebeveyn balkonu</small><span>6,4 m²</span>`;
@@ -1202,7 +1233,7 @@ async function katlar() {
   G.parke.value = await doku('k6.webp', { say: 1, sar: 1, sarT: 1 });
 }
 
-import { al } from './ortak.js?s=20261227v13';
+import { al } from './ortak.js?s=20261228v15';
 const dokuRaw = u => al(u, sayac);
 
 (async () => {
@@ -1210,14 +1241,15 @@ const dokuRaw = u => al(u, sayac);
     const basIsik = urlParam('isik') === 'aks' ? 'aks' : 'gun';
     top_ = telefon ? 9.0e6 : 10.8e6;
     boyut();
-    const [m, i] = await Promise.all([
+    const [m, i, vb] = await Promise.all([
       binAl('v/model.bin', sayac),
       binAl('v/ic.bin', sayac),
+      binAl('v/ek_V.bin', sayac),
       katlar(),
       Promise.all(['oak', 'ash', 'aspen', 'pine'].map(async n => { yaprak[n] = await doku(n + '.webp', { say: 1, sar: 1 }); })),
       isikYukle(basIsik, 1)
     ]);
-    Mbin = m; Ibin = i; J = m.j; IJ = i.j;
+    Mbin = m; Ibin = i; Vbin = vb; J = m.j; IJ = i.j;
     const n = IJ.d.lutn[0], l = ia_('lut'), e = new Uint8Array(n * n * n * 4);
     for (let k = 0; k < n * n * n; k++) { e[k * 4] = l[k * 3]; e[k * 4 + 1] = l[k * 3 + 1]; e[k * 4 + 2] = l[k * 3 + 2]; e[k * 4 + 3] = 255; }
     const et = new T.Data3DTexture(e, n, n, n);

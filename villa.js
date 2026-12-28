@@ -4,7 +4,8 @@ import {
   $, lim, az, telefon, dusukMu, binAl, dokuYukle,
   KURE, GUR, RUZ, parcaKur, camGeoKur, isikGeoKur,
   fotografla, urlParam, urlGuncelle, linkKopyala, swKayit
-} from './ortak.js?s=20261227v13';
+} from './ortak.js?s=20261228v15';
+import { yamaKur, kapakKur, kapakDugme } from './ek.js?s=20261228v15';
 
 swKayit();
 const cv = $('c'), eski = $('eski');
@@ -121,6 +122,7 @@ function bitkiler() {
   const L = {};
   for (const b of J.b) {
     const [k, c, x, y, z, sx, sz, ro] = b, uz = k.startsWith('uz');
+    if (uz && x > 12 && Math.abs(y + 15) < .5) continue; // dış duşun tabanı
     const ek = (lod, dx, par) => (L[k + lod] ??= []).push([x + dx, z, -y, sx, sz, par, ro]);
     if (c === 'C') { if (Math.hypot(x - 5, y + 10) < 75) ek(1, 0, 1); }
     else {
@@ -216,6 +218,20 @@ function ot() {
   m.frustumCulled = false; sahneler.add(m);
 }
 
+// Dış mutfak ve duş (ek_V), havuz kapağı; komşu evlerde de aynısı
+const KP = { value: 0.34 };
+let Vbin, donMat = null;
+function donanimKur() {
+  const m = kati(null);
+  m.side = T.DoubleSide;
+  coklu(parcaKur(T, Vbin.ar, 'V'), m);
+  const X = [0, -18.25, 18.25], [z] = Vbin.j.zemin;
+  const zm = yamaKur(T, M, X.map(x => [z[0] + x, z[1], z[2] + x, ...z.slice(3)]));
+  const km = kapakKur(T, M, X.map(x => [4.15 + x, 13.05, 11.15 + x, 16.55, 0]), KP);
+  sahneler.add(zm, km);
+  donMat = { V: m, VZ: zm.material, H: km.material };
+}
+
 let isikR, parlak;
 function kur() {
   const gA = parca('A'), gB = parca('B'), gC = parca('C'), gT = parca('tul'), gE = parca('E');
@@ -274,7 +290,7 @@ w=modelMatrix*w;gl_Position=projectionMatrix*viewMatrix*w;}`,
   for (const [a, b, c, d] of [[-73, -68, 83, -1.62], [-73, 24.42, 83, 88], [-73, -1.62, -21.35, 24.42], [33.55, -1.62, 83, 24.42]]) av.push(a, -0.10, d, c, -0.10, d, c, -0.10, b, a, -0.10, d, c, -0.10, b, a, -0.10, b);
   ag.setAttribute('position', new T.BufferAttribute(new Float32Array(av), 3));
   const am = new T.Mesh(ag, alanM); am.renderOrder = -1; sahneler.add(am);
-  bitkiler(); ot();
+  bitkiler(); ot(); donanimKur();
 }
 
 const dusuk = dusukMu(r);
@@ -286,7 +302,8 @@ const DOKU = k => ({
   uzak: `uzak_${k}.webp`,
   yans: `yans_${k}.webp`,
   cim: `cim_${k}.webp`,
-  alan: `alan_${k}.webp`
+  alan: `alan_${k}.webp`,
+  V: `ek_V${telefon || dusuk ? '_m' : ''}_${k}.webp`, VZ: `ek_V_z_${k}.webp`, H: `ek_H_${k}.webp`
 });
 
 async function isikYukle(k, say) {
@@ -299,6 +316,7 @@ async function isikYukle(k, say) {
 function isikUygula(k) {
   const d = hazir[k];
   for (const a of 'ABCE') mat[a].uniforms.h.value = d[a];
+  for (const a in donMat) { const u = donMat[a].uniforms; u.h.value = d[a]; if (u.h2) u.h2.value = d[a]; }
   U.uzak.value = d.uzak; U.yans.value = d.yans; cimH.value = d.cim; alanH.value = d.alan;
   U.gece.value = k === 'aks' ? 1 : 0;
   parlak.visible = k === 'aks';
@@ -416,7 +434,7 @@ dugme(null, 'poster_villa.webp');
 {
   const a = document.createElement('a'), i = document.createElement('i');
   a.href = 'gez.html';
-  i.style.backgroundImage = 'url(poster_gez.webp?s=20261227v13)';
+  i.style.backgroundImage = 'url(poster_gez.webp?s=20261228v15)';
   a.append(i, 'İçinde yürü');
   yer.append(a);
 }
@@ -571,7 +589,9 @@ function boyut() {
   w0 = innerWidth * 1e4 + innerHeight;
 }
 
+const kapakAdim = kapakDugme($('kapak'), KP);
 function ciz() {
+  $('kapak').hidden = kip === 'pano';
   if (!siyah) { siyah = 1; cv.style.background = '#000'; }
   if (kip === 'pano') {
     kam.clearViewOffset(); kam.fov = bak.f; kam.position.set(0, 0, 0);
@@ -626,7 +646,7 @@ function kare(t) {
   requestAnimationFrame(kare);
   if (!hazirMi || document.hidden) { son = t; return; }
   const ham = t - son, d = Math.min(0.05, ham / 1000);
-  son = t;
+  son = t; kapakAdim(d);
   if (innerWidth * 1e4 + innerHeight !== w0) boyut();
   adim(d);
   sur.push(ham);
@@ -682,12 +702,13 @@ cv.addEventListener('webglcontextlost', e => {
     const basIsik = urlParam('isik') === 'aks' ? 'aks' : 'gun';
     top_ = telefon ? 5.5e6 : 7.1e6;
     boyut();
-    const [m] = await Promise.all([
+    const [m, vb] = await Promise.all([
       binAl('v/model.bin', sayac),
+      binAl('v/ek_V.bin', sayac),
       Promise.all(['oak', 'ash', 'aspen', 'pine'].map(async n => { yaprak[n] = await doku(n + '.webp', { say: 1, sar: 1 }); })),
       isikYukle(basIsik, 1)
     ]);
-    Mbin = m; J = m.j;
+    Mbin = m; Vbin = vb; J = m.j;
     kur();
     isikUygula(basIsik);
     await new Promise(res => setTimeout(res));

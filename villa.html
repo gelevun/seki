@@ -61,6 +61,7 @@ header>*{pointer-events:auto}
 .arac{height:40px;padding:0 13px;border-radius:20px;background:#0f161bc4;font-size:14px;font-weight:540;display:inline-flex;align-items:center;gap:6px;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
 .arac:hover{background:#1b252de6}
 .arac.vurgu{background:#fff;color:#141b20}
+@media(max-width:600px){.gen2{display:none}#kuzey{top:calc(112px + env(safe-area-inset-top))!important}}
 @media(max-width:860px){.snav{display:none}}
 
 #sahne{position:fixed;inset:0;background:#8fa9c2 url(poster_villa.webp) center/cover}
@@ -104,7 +105,8 @@ footer p{margin:7px 16px 0;font-size:13px;color:#ffffffc7}.tel{display:none}@med
     <button id="dis-don" class="arac vurgu" type="button" hidden>← Dış görünüme dön</button>
     <button id="sifirla" class="arac" type="button" title="Kamerayı sıfırla">Sıfırla</button>
     <button id="paylas-btn" class="arac" type="button">Paylaş</button>
-    <button id="tam-ekran" class="arac" type="button" aria-label="Tam ekran">⛶</button>
+    <button id="tam-ekran" class="arac gen2" type="button" aria-label="Tam ekran">⛶</button>
+    <button id="kapak" class="arac" type="button">Havuzu kapat</button>
     <div class="sec" id="isik" role="group" aria-label="Işık"><button type="button" id="gun" aria-pressed="true">Gündüz</button><button type="button" id="aks" aria-pressed="false">Akşam</button></div>
   </div>
 </header>
@@ -117,5 +119,5 @@ footer p{margin:7px 16px 0;font-size:13px;color:#ffffffc7}.tel{display:none}@med
 <div id="ipucu" class="yok" role="status">Çevirmek için sürükle</div>
 <footer><nav id="yer" aria-label="Bakış noktaları"></nav><p>Bilgisayarda hesaplanmış görüntüdür.<span class="gen"> Malzeme, renk ve bitkiler temsilîdir.</span><span class="tel"> Ayrıntılar temsilîdir.</span></p></footer>
 <div id="yuk" role="status"><span id="yy">Yükleniyor</span><b><i id="yb"></i></b></div>
-<script type="module" src="villa.js?s=20261227v13"></script>
+<script type="module" src="villa.js?s=20261228v15"></script>
 </body></html>
