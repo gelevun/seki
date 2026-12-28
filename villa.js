@@ -3,17 +3,17 @@ import * as T from './three.module.min.js';
 import {
   $, lim, az, telefon, dusukMu, binAl, dokuYukle,
   KURE, GUR, RUZ, parcaKur, camGeoKur, isikGeoKur,
-  fotografla, urlParam, urlGuncelle, linkKopyala, swKayit
-} from './ortak.js?s=20261228v16';
-import { yamaKur, kapakKur, kapakDugme, kuranglezKur, KURV } from './ek.js?s=20261228v16';
+  fotografla, urlParam, urlGuncelle, linkKopyala, swKayit, YOL, YOLV, YOLU, yolDoku
+} from './ortak.js?s=20261228v17';
+import { yamaKur, kapakKur, kapakDugme, kuranglezKur, KURV } from './ek.js?s=20261228v17';
 
 swKayit();
 const cv = $('c'), eski = $('eski');
 const PANO = [
-  { id: 'galeri', ad: 'Yemek alanı ve galeri', kisa: 'Galeri', p: [7.2, 1.6, 5.4], yon: 0, egim: -0.03 },
-  { id: 'salon', ad: 'Salon', kisa: 'Salon', p: [4.35, 1.55, 6.4], yon: 0.72, egim: -0.02 },
+  { id: 'galeri', ad: 'Yemek alanı ve galeri', kisa: 'Galeri', p: [7.2, 1.6, 5.0], yon: 0, egim: -0.03 },
+  { id: 'salon', ad: 'Salon', kisa: 'Salon', p: [3.75, 1.55, 6.0], yon: 0.72, egim: -0.02 },
   { id: 'ust', ad: 'Üst kat', kisa: 'Üst kat', p: [7.2, 5.1, 3.95], yon: 0, egim: -0.16 },
-  { id: 'yatak', ad: 'Yatak odası', kisa: 'Ebeveyn', p: [2.75, 5.05, 9.2], yon: -0.72, egim: -0.12 },
+  { id: 'yatak', ad: 'Yatak odası', kisa: 'Ebeveyn', p: [2.95, 5.05, 8.5], yon: -0.72, egim: -0.12 },
   { id: 'havuz', ad: 'Havuz başı, akşam', kisa: 'Havuz başı', p: [9.3, 1.6, 20.2], yon: 2.75, egim: 0.03, aks: 1 }
 ];
 
@@ -85,9 +85,9 @@ const gokM = M({
 
 const alanH = { value: null }, cimH = { value: null };
 const alanM = M({
-  u: { h: alanH },
+  u: { h: alanH, ...YOLU },
   v: `varying vec2 u_,p_;void main(){p_=position.xz-vec2(5.,10.);u_=(position.xz-vec2(-85.,-70.))/vec2(180.,160.);gl_Position=projectionMatrix*viewMatrix*vec4(position,1.);}`,
-  f: `uniform sampler2D h;varying vec2 u_,p_;void main(){gl_FragColor=vec4(texture2D(h,u_).rgb,1.-smoothstep(52.,74.,length(p_)));}`,
+  f: `uniform sampler2D h;uniform float gece;varying vec2 u_,p_;${GUR}${YOL}${YOLV}void main(){gl_FragColor=vec4(yolV(texture2D(h,u_).rgb,p_+vec2(5.,10.),gece),1.-smoothstep(52.,74.,length(p_)));}`,
   o: { transparent: true, depthWrite: false }
 });
 const CIMUV = `vec2 cuv(vec2 p){return vec2((p.x+3.1)/18.45,(p.y+1.7)/26.);}`;
@@ -326,6 +326,7 @@ function isikUygula(k) {
   bitkiRenk(k);
   for (const o in hazir) if (o !== k) { Object.values(hazir[o]).forEach(t => t.dispose()); delete hazir[o]; }
   secili = k;
+  if (!YOLU.yolv.value) yolDoku(T, r).catch(() => {});
   $('gun').ariaPressed = $('aks').ariaPressed = 'false';
   $(k).ariaPressed = 'true';
   urlGuncelle({ isik: k === 'gun' ? null : k });
@@ -435,7 +436,7 @@ dugme(null, 'poster_villa.webp');
 {
   const a = document.createElement('a'), i = document.createElement('i');
   a.href = 'gez.html';
-  i.style.backgroundImage = 'url(poster_gez.webp?s=20261228v16)';
+  i.style.backgroundImage = 'url(poster_gez.webp?s=20261228v17)';
   a.append(i, 'İçinde yürü');
   yer.append(a);
 }
@@ -701,7 +702,7 @@ cv.addEventListener('webglcontextlost', e => {
 (async () => {
   try {
     const basIsik = urlParam('isik') === 'aks' ? 'aks' : 'gun';
-    top_ = telefon ? 5.5e6 : 7.1e6;
+    top_ = telefon ? 5.1e6 : 7.1e6;
     boyut();
     const [m, vb] = await Promise.all([
       binAl('v/model.bin', sayac),

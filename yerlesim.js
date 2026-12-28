@@ -3,9 +3,9 @@ import * as T from './three.module.min.js';
 import {
   $, lim, az, telefon, dusukMu, binAl, dokuYukle, WA,
   KURE, GUR, RUZ, parcaKur, camGeoKur, isikGeoKur,
-  fotografla, urlParam, urlGuncelle, linkKopyala, swKayit
-} from './ortak.js?s=20261228v16';
-import { AGAC, yamaKur, kapakKur, kapakDugme, kuranglezKur, KUR } from './ek.js?s=20261228v16';
+  fotografla, urlParam, urlGuncelle, linkKopyala, swKayit, YOL, YOLS, YOLU, yolDoku
+} from './ortak.js?s=20261228v17';
+import { AGAC, yamaKur, kapakKur, kapakDugme, kuranglezKur, KUR } from './ek.js?s=20261228v17';
 
 swKayit();
 const cv = $('c'), eski = $('eski');
@@ -158,14 +158,14 @@ function bitkiRenk(k) {
 
 const yerH = { value: null }, alanH = { value: null };
 const yerM = M({
-  u: { h: yerH },
+  u: { h: yerH, ...YOLU },
   v: `varying vec2 u_;void main(){u_=vec2((position.x+12.)/132.,(position.z+6.)/86.);gl_Position=projectionMatrix*viewMatrix*vec4(position,1.);}`,
-  f: `uniform sampler2D h;varying vec2 u_;void main(){gl_FragColor=vec4(texture2D(h,u_).rgb,1.);}`
+  f: `uniform sampler2D h;uniform float gece;varying vec2 u_;${GUR}${YOL}${YOLS}void main(){gl_FragColor=vec4(yolS(texture2D(h,u_).rgb,u_*vec2(132.,86.)-vec2(12.,6.),gece),1.);}`
 });
 const alanM = M({
-  u: { h: alanH },
+  u: { h: alanH, ...YOLU },
   v: `varying vec2 u_,p_;void main(){p_=position.xz-vec2(54.,33.);u_=(position.xz+75.)/vec2(265.,225.);gl_Position=projectionMatrix*viewMatrix*vec4(position,1.);}`,
-  f: `uniform sampler2D h;varying vec2 u_,p_;${GUR}void main(){float d=length(p_);vec3 o=textureLod(h,vec2(.13,.12),5.).rgb*(.90+.13*gur(p_*.021)+.09*gur(p_*.13));gl_FragColor=vec4(mix(texture2D(h,u_).rgb,o,smoothstep(76.,102.,d)),1.-smoothstep(190.,330.,d));}`,
+  f: `uniform sampler2D h;uniform float gece;varying vec2 u_,p_;${GUR}${YOL}${YOLS}void main(){float d=length(p_);vec3 o=textureLod(h,vec2(.13,.12),5.).rgb*(.90+.13*gur(p_*.021)+.09*gur(p_*.13));gl_FragColor=vec4(mix(yolS(texture2D(h,u_).rgb,p_+vec2(54.,33.),gece),o,smoothstep(94.,108.,d)),1.-smoothstep(190.,330.,d));}`,
   o: { transparent: true, depthWrite: false }
 });
 
@@ -278,6 +278,7 @@ function isikUygula(k) {
   bitkiRenk(k);
   for (const o in hazir) if (o !== k) { Object.values(hazir[o]).forEach(t => t.dispose()); delete hazir[o]; }
   secili = k;
+  if (!YOLU.yolv.value) yolDoku(T, r).catch(() => {});
   $('gun').ariaPressed = $('aks').ariaPressed = 'false';
   $(k).ariaPressed = 'true';
   urlGuncelle({ isik: k === 'gun' ? null : k });
@@ -532,7 +533,7 @@ cv.addEventListener('webglcontextlost', e => {
 (async () => {
   try {
     const basIsik = urlParam('isik') === 'aks' ? 'aks' : 'gun';
-    top_ = telefon ? 6.6e6 : 9.0e6;
+    top_ = telefon ? 6.5e6 : 8.2e6;
     boyut();
     const [m, y, g, x, b] = await Promise.all([
       binAl('v/model.bin', sayac),

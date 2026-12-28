@@ -3,9 +3,9 @@ import * as T from './three.module.min.js';
 import {
   $, lim, az, telefon, dusukMu, binAl, dokuYukle,
   KURE, GUR, RUZ, parcaKur, camGeoKur, isikGeoKur,
-  fotografla, urlParam, urlGuncelle, swKayit, dialogFallback
-} from './ortak.js?s=20261228v16';
-import { yamaKur, kapakKur, kapakDugme, kuranglezKur, KURV } from './ek.js?s=20261228v16';
+  fotografla, urlParam, urlGuncelle, swKayit, dialogFallback, YOL, YOLV, YOLU, yolDoku
+} from './ortak.js?s=20261228v17';
+import { yamaKur, kapakKur, kapakDugme, kuranglezKur, KURV } from './ek.js?s=20261228v17';
 
 swKayit();
 dialogFallback();
@@ -106,9 +106,9 @@ const gokM = M({
 
 const alanH = { value: null }, cimH = { value: null };
 const alanM = M({
-  u: { h: alanH },
+  u: { h: alanH, ...YOLU },
   v: `varying vec2 u_,p_;void main(){p_=position.xz-vec2(5.,10.);u_=(position.xz-vec2(-85.,-70.))/vec2(180.,160.);gl_Position=projectionMatrix*viewMatrix*vec4(position,1.);}`,
-  f: `uniform sampler2D h;varying vec2 u_,p_;void main(){gl_FragColor=vec4(texture2D(h,u_).rgb,1.-smoothstep(52.,74.,length(p_)));}`,
+  f: `uniform sampler2D h;uniform float gece;varying vec2 u_,p_;${GUR}${YOL}${YOLV}void main(){gl_FragColor=vec4(yolV(texture2D(h,u_).rgb,p_+vec2(5.,10.),gece),1.-smoothstep(52.,74.,length(p_)));}`,
   o: { transparent: true, depthWrite: false }
 });
 const CIMUV = `vec2 cuv(vec2 p){return vec2((p.x+3.1)/18.45,(p.y+1.7)/26.);}`;
@@ -305,7 +305,8 @@ w=modelMatrix*w;gl_Position=projectionMatrix*viewMatrix*w;}`,
   pg.setAttribute('position', new T.BufferAttribute(new Float32Array([-1, -1, 0, 1, -1, 0, 1, 1, 0, -1, 1, 0]), 3));
   pg.setIndex([0, 1, 2, 0, 2, 3]);
   const h = [];
-  for (const dx of [0, -18.25, 18.25]) for (let i = 0; i < LP.length; i += 4) h.push(LP[i] + dx, LP[i + 1], LP[i + 2], LP[i + 3]);
+  for (const dx of [0, -18.25, 18.25]) for (let i = dx ? 0 : 12; i < LP.length; i += 4) h.push(LP[i] + dx, LP[i + 1], LP[i + 2], LP[i + 3]);
+  for (const [x, y, z, b] of [[7.22, 1.93, 6.38, 0.62], [7.22, 2.13, 7.08, 0.8], [7.22, 1.84, 7.8, 0.55], [0.3, 1.75, 7.45, 0.5], [1.05, 1.6, 4.92, 0.7]]) h.push(x, y, z, b);
   pg.setAttribute('a1', new T.InstancedBufferAttribute(new Float32Array(h), 4));
   pg.instanceCount = h.length / 4;
   parlak = new T.Mesh(pg, M({
@@ -327,7 +328,7 @@ w=modelMatrix*w;gl_Position=projectionMatrix*viewMatrix*w;}`,
 const dusuk = dusukMu(r);
 const DOKU = k => ({
   A: `A${telefon || dusuk ? 2 : 4}_${k}.webp`, B: `B2_${k}.webp`,
-  I0: `I0_${k}.webp`, I1: `I1_${k}.webp`,
+  I0: `I0${telefon || dusuk ? '_m' : ''}_${k}.webp`, I1: `I1${telefon || dusuk ? '_m' : ''}_${k}.webp`,
   C: `C${telefon || dusuk ? 2 : 4}_${k}.webp`, E: `E2_${k}.webp`,
   uzak: `uzak_${k}.webp`, yans: `yans_${k}.webp`, cim: `cim_${k}.webp`, alan: `alan_${k}.webp`,
   V: `ek_V${telefon || dusuk ? '_m' : ''}_${k}.webp`, VZ: `ek_V_z_${k}.webp`, H: `ek_H_${k}.webp`, K: `ek_K_${k}.webp`, IB: `IB${telefon || dusuk ? '_m' : ''}_${k}.webp`
@@ -352,6 +353,7 @@ function isikUygula(k) {
   bitkiRenk(k);
   for (const o in hazir) if (o !== k) { Object.values(hazir[o]).forEach(t => t.dispose()); delete hazir[o]; }
   secili = k;
+  if (!YOLU.yolv.value) yolDoku(T, r).catch(() => {});
   $('gun').ariaPressed = $('aks').ariaPressed = 'false';
   $(k).ariaPressed = 'true';
   urlGuncelle({ isik: k === 'gun' ? null : k });
@@ -378,7 +380,7 @@ const icM = (h, tul, kova) => M({
   f: `uniform sampler2D isik,parke,ay;uniform highp sampler2DArray kat;uniform mat4 ayM;uniform vec3 ayD;uniform float poz,gece;varying vec2 u_;varying vec3 n_,w_,r_;varying float g_;flat varying int k_;${TON()}${KUPS}
 float ha(vec2 p){return fract(52.9829189*fract(dot(p,vec2(.06711056,.00583715))));}
 void main(){${kova === 1 ? KOVA : kova ? KOVA_B : ''}vec3 n=normalize(n_),an=abs(n),v=normalize(w_-cameraPosition);vec2 q=an.y>.7?w_.xz:an.x>an.z?vec2(w_.z,-w_.y):vec2(w_.x,-w_.y);int k=k_&15;vec3 t=vec3(1.);
-if(k==6)t=texture(parke,w_.xz/vec2(3.8,2.56)).rgb*2.;else if(k<7){float o=k<2?1.2:k==2?.32:k==3?.5:k==4?1.7:2.4;if(k==1&&(k_&16)==0)q=q.yx;t=texture(kat,vec3(q/o,float(k))).rgb*2.;}
+if(k==6)t=texture(parke,w_.xz/vec2(3.8,2.66)).rgb*2.;else if(k!=7&&k<13){const float O[13]=float[13](1.2,1.2,.32,.5,1.7,3.6,1.,1.,.35,1.2,1.6,.3,1.);if((k==1||k==9)&&(k_&16)==0)q=q.yx;t=texture(kat,vec3(q/O[k],float(k<7?k:k-2))).rgb*2.;}
 vec3 p=pow(texture(isik,u_).rgb,vec3(2.2));vec3 L=p/max(1.-p,vec3(.012))*.5;vec3 c=ton(pow(r_,vec3(2.2))*t*L*poz);if(k==15)c=r_;if(k==14)c=mix(vec3(.80,.89,.98),vec3(.055,.075,.13),gece);
 ${tul ? 'gl_FragColor=vec4(c,.62);}' : `if(g_>.01){float kk=clamp(-dot(v,n),0.,1.);vec3 y;float F;
 if(k==6&&n.y>.9&&ayD.y>.5&&abs(w_.y-ayD.x)<.03){vec4 a=ayM*vec4(w_,1.);vec2 s=a.xy/a.w;vec2 e=exp2(ayD.z)/vec2(textureSize(ay,0));y=(textureLod(ay,s,ayD.z).rgb*2.+textureLod(ay,s+e*vec2(.8,.3),ayD.z).rgb+textureLod(ay,s-e*vec2(.8,.3),ayD.z).rgb+textureLod(ay,s+e*vec2(-.3,.8),ayD.z).rgb+textureLod(ay,s-e*vec2(-.3,.8),ayD.z).rgb)/6.;F=(.05+.60*pow(1.-kk,3.6))*mix(.72,1.12,t.g*.5+.0);}
@@ -399,11 +401,13 @@ const IH = { I0: { value: null }, I1: { value: null }, IB: { value: null } }, KA
 let aynaMesh, bodrumM;
 
 // ---------- insan figürleri: gerçek boyda ölçek (ikisi de 1,75 m erkek) ----------
-const INSAN = [[8.22, 0.98, -0.022], [1.24, 9.92, 0.006]];
+const INSAN = [[8.22, 0.98, -0.022], [2.95, 4.92, 0.006]];
+const INSAN_KAY = [1.71, -5.0];   // salondaki figür: kitaplığın önü
 async function insanKur() {
   const { ar } = await binAl('v/insan.bin');
   const p = ar('p'), n = p.length / 4, k = new Float32Array(n * 3);
   for (let i = 0; i < n; i++) for (let j = 0; j < 3; j++) k[i * 3 + j] = p[i * 4 + j] / 65535 * 60 - 30;
+  for (let i = 0; i < n; i++) if (k[i * 3] < 5 && k[i * 3 + 2] > 5) { k[i * 3] += INSAN_KAY[0]; k[i * 3 + 2] += INSAN_KAY[1]; }
   const g = new T.BufferGeometry();
   g.setAttribute('position', new T.BufferAttribute(k, 3));
   for (const [a, b] of [['renk', 'c'], ['lg', 'g'], ['la', 'a']]) g.setAttribute(a, new T.BufferAttribute(ar(b).slice(), 4, true));
@@ -440,13 +444,14 @@ function icKur() {
     v: `attribute float t;varying float t_;void main(){t_=t;gl_Position=projectionMatrix*viewMatrix*vec4(position,1.);}`,
     f: `uniform vec3 r[2];varying float t_;void main(){gl_FragColor=vec4(t_<.5?r[0]:r[1],1.);}`
   })));
-  const ap = ia_('ayna_p'), an = ia_('ayna_n'), m = an.length / 3;
+  const kat_ = k => Float32Array.from([...ia_(k), ...(Bbin.ar(k) ?? [])]);
+  const ap = kat_('ayna_p'), an = kat_('ayna_n'), m = an.length / 3;
   const ag = new T.BufferGeometry(), id = new Float32Array(m * 4), nr = new Float32Array(m * 12), ax = [];
   for (let i = 0; i < m; i++) {
     const N = new T.Vector3(an[i * 3], an[i * 3 + 1], an[i * 3 + 2]);
     const Q = [0, 1, 2, 3].map(j => new T.Vector3(ap[i * 12 + j * 3], ap[i * 12 + j * 3 + 1], ap[i * 12 + j * 3 + 2]));
     const c = Q.reduce((a, q) => a.add(q), new T.Vector3()).multiplyScalar(0.25);
-    AYNA.push({ n: N, c, Q, b: bolge(c.x + N.x * 0.3, c.z + N.z * 0.3, c.y > 3.4 ? 1 : 0) });
+    AYNA.push({ n: N, c, Q, b: bolge(c.x + N.x * 0.3, c.z + N.z * 0.3, c.y > 3.4 ? 1 : c.y < 0 ? -1 : 0) });
     for (let j = 0; j < 4; j++) { id[i * 4 + j] = i; nr.set([N.x, N.y, N.z], i * 12 + j * 3); }
     ax.push(i * 4, i * 4 + 1, i * 4 + 2, i * 4, i * 4 + 2, i * 4 + 3);
   }
@@ -487,15 +492,15 @@ const BOL = [
   [4.05, 2.95, 12.05, 6.45, 1, '13,5', 2.17, 1.15, 'Üst hol'],
   // bodrum: ölçüler bodrum.json
   [0.25, 4.1, 5.6, 10.85, -1, '35,9', BP, BA, 'Aile odası'],
-  [0.25, 0.25, 3.85, 4, -1, '13,5', BP, BA, 'Seçenek odası'],
+  [0.25, 0.25, 3.85, 4, -1, '13,5', 3.0, 2.4, 'Seçenek odası (örnek: sinema)'],
   [3.95, 0.25, 5.6, 2.9, -1, '4,3', BP, BA, 'Banyo'],
   [8.75, 4.45, 12, 8.8, -1, '13,8', BP, BA, 'Çok amaçlı oda'],
-  [5.7, 6, 8.65, 8.45, -1, '7,2', BP, BA, 'Teknik oda'],
+  [5.7, 6, 8.65, 8.45, -1, '7,2', 3.6, 2.8, 'Teknik oda'],
   [5.7, 1.75, 7.75, 2.9, -1, '2,4', BP, BA, 'Kiler'],
   [10.35, 3.1, 12, 4.35, -1, '2,1', BP, BA, 'Çamaşır odası'],
-  [3.95, 3, 5.6, 4, -1, '11,9', BP, BA, 'Hol'],
-  [5.6, 3, 10.25, 4.35, -1, '11,9', BP, BA, 'Hol'],
-  [5.7, 4.35, 8.65, 5.9, -1, '11,9', BP, BA, 'Hol']
+  [3.95, 3, 5.6, 4, -1, '11,9', 2.5, 1.9, 'Hol'],
+  [5.6, 3, 10.25, 4.35, -1, '11,9', 2.5, 1.9, 'Hol'],
+  [5.7, 4.35, 8.65, 5.9, -1, '11,9', 2.5, 1.9, 'Hol']
 ];
 const bolge = (x, z, k) => BOL.findIndex(b => b[4] === k && x >= b[0] && x < b[2] && z >= b[1] && z < b[3]);
 const evde = (x, z) => x > 0 && x < 12.25 && z > 1.5 && z < 8.7 || x > 0 && x < 5.8 && z > 0 && z < 11.1 || x > 9 && x < 12.25 && z > 0 && z < 8.7 || x > 8.65 && x < 12.25 && z > 8 && z < 9.05;
@@ -866,7 +871,7 @@ const TUR = [
   { k: 0, p: [6.75, -1.0], b: [6.9, 1.5, 8], t: 0.8, ad: 'Giriş kapısı — Ev, bahçe ve havuz aynı eksende' },
   { k: 0, p: [6.75, 3.55], b: [7.1, 1.3, 14], t: 2.6, ad: 'Giriş holü — Asansör ve galeriye açılış' },
   { k: 0, p: [5.3, 4.8], b: [1.2, 0.95, 10.2], t: 2.6, c: [3.4, 1.1, 10.9], u: 2, ad: 'Salon (36,2 m²) — Sürgülü camla terasa açılıyor' },
-  { k: 0, p: [9.0, 4.65], b: [11.0, 1.0, 8.8], t: 2.6, ad: 'Mutfak (16,3 m²) — Mermer ada ve teras çıkışı' },
+  { k: 0, p: [9.0, 4.65], b: [11.0, 1.0, 8.8], t: 2.6, ad: 'Mutfak (16,3 m²) — Taş ada ve teras çıkışı' },
   { k: 0, p: [8.70, 6.6], b: [6.6, 3.9, 7.6], t: 2.8, ad: 'Galeri (6,70 m tavan) — İki kat boyunca açık yemek alanı' },
   { k: -1, p: [6.6, 3.7], b: [2.6, -1.9, 3.5], t: 1.6, ad: 'Bodrum holü (11,9 m²) — Asansör buraya da iniyor' },
   { k: -1, p: [4.95, 9.3], b: [0.6, -1.75, 6.6], t: 3, ad: 'Aile odası (35,9 m²) — Kuranglezden gelen gün ışığı' },
@@ -1264,15 +1269,15 @@ cv.addEventListener('webglcontextlost', e => {
 });
 
 async function katlar() {
-  const R = await Promise.all([0, 1, 2, 3, 4, 5].map(async i => createImageBitmap(
+  const R = await Promise.all([0, 1, 2, 3, 4, 5, 8, 9, 10, 11, 12].map(async i => createImageBitmap(
     new Blob([await dokuRaw(`v/k${i}.webp`)], { type: 'image/webp' }),
     { premultiplyAlpha: 'none', colorSpaceConversion: 'none' }
   )));
-  const n = dusuk ? 512 : 1024, d = new Uint8Array(n * n * 4 * 6), c = document.createElement('canvas');
+  const n = dusuk ? 512 : telefon ? 768 : 1024, d = new Uint8Array(n * n * 4 * R.length), c = document.createElement('canvas');
   c.width = c.height = n;
   const x = c.getContext('2d', { willReadFrequently: true });
   R.forEach((b, i) => { x.drawImage(b, 0, 0, n, n); d.set(x.getImageData(0, 0, n, n).data, i * n * n * 4); b.close?.(); });
-  const t = new T.DataArrayTexture(d, n, n, 6);
+  const t = new T.DataArrayTexture(d, n, n, R.length);
   t.format = T.RGBAFormat; t.wrapS = t.wrapT = T.RepeatWrapping;
   t.minFilter = T.LinearMipmapLinearFilter; t.magFilter = T.LinearFilter;
   t.generateMipmaps = true; t.anisotropy = Math.min(telefon ? 2 : 8, r.capabilities.getMaxAnisotropy());
@@ -1281,13 +1286,13 @@ async function katlar() {
   G.parke.value = await doku('k6.webp', { say: 1, sar: 1, sarT: 1 });
 }
 
-import { al } from './ortak.js?s=20261228v16';
+import { al } from './ortak.js?s=20261228v17';
 const dokuRaw = u => al(u, sayac);
 
 (async () => {
   try {
     const basIsik = urlParam('isik') === 'aks' ? 'aks' : 'gun';
-    top_ = telefon ? 9.6e6 : 11.9e6;
+    top_ = telefon ? 10e6 : 11.9e6;
     boyut();
     const [m, i, vb, bb] = await Promise.all([
       binAl('v/model.bin', sayac),

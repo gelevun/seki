@@ -1,5 +1,5 @@
 // Seki ortak 3B, ağ, önbellek ve arayüz yardımcıları
-export const VER = '20261228v16';
+export const VER = '20261228v17';
 export const WA = '905075941877';
 export const TEL = '0507 594 18 77';
 
@@ -24,7 +24,14 @@ export const TIP = {
   float32: Float32Array
 };
 
+// 3B dosyaların sıkıştırılmış eşi (.bin.gz) varsa o iner: indirme yarıdan az. Eski tarayıcı düz .bin alır
 export async function al(u, onBytes) {
+  if (u.endsWith('.bin') && typeof DecompressionStream !== 'undefined') {
+    try {
+      const b = await al(u + '.gz', onBytes);
+      return await new Response(new Blob([b]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer();
+    } catch (e) { console.warn(e); }
+  }
   const sep = u.includes('?') ? '&' : '?';
   const q = await fetch(`${u}${sep}s=${VER}`);
   if (!q.ok) throw Error(`${u} ${q.status}`);
@@ -200,4 +207,45 @@ export function dialogFallback() {
     d.addEventListener('pointerdown', e => { dis = disinda(e, d); });
     d.addEventListener('pointerup', e => { if (dis && disinda(e, d)) d.close(); });
   }
+}
+
+// Yol: asfalt, bordür ve kaldırım. Işık dokudaki renkten gelir, burada yüzey ayrıntısı eklenir.
+// d: asfalt kenarına uzaklık (m, asfaltta eksi), n: kenardan dışarı yön, p: yer konumu (m)
+export const YOLU = { asf: { value: null }, prk: { value: null }, yolv: { value: 0 } };
+export const YOL = `uniform sampler2D asf,prk;uniform float yolv;
+float cz(float x,float g,float w){return smoothstep(-w,w,g-abs(x));}
+vec3 yolYuzey(vec3 b,vec2 p,float d,vec2 n,float gece){
+vec2 t=vec2(-n.y,n.x);float a=dot(p,t),w=max((fwidth(p.x)+fwidth(p.y))*.45,.002),gz=1.-gece;
+vec3 A=texture2D(asf,p*.625).rgb*2.,K=texture2D(prk,vec2(a,d-.15)*.625).rgb*2.;
+if(yolv<.5||d>1.72)return b;
+float m1=gur(p*.31+11.),m2=gur(p*1.7),m3=gur(p*.085+3.);
+float s=.80+.07*m3+.05*m1+.03*m2;
+s+=.035*(cz(d+1.55,.32,.35)+cz(d+3.05,.32,.35));
+vec2 q=vec2(fract(a/31.+.37)*31.-15.5,d+2.55);float r=length(q);
+if(n.x+n.y>0.){float ka=smoothstep(w,-w,r-.33);s=mix(s,.50+.10*step(.5,fract(q.x*9.))*step(.5,fract(q.y*9.))*clamp(.02/w,0.,1.),ka);s*=1.-.35*cz(r-.345,.02,w);s*=1.-.12*cz(r-.47,.10,.04);}
+vec2 z=vec2(fract(a/26.+.61)*26.-13.,d+.24);float iq=max(abs(z.x)-.36,abs(z.y)-.17);
+s=mix(s,.40+.22*step(.45,fract(z.x*14.)),smoothstep(w,-w,iq));s*=1.-.3*cz(iq,.02,w);
+vec3 as_=b*A*vec3(.955,.985,1.035)*s;
+as_=mix(as_,as_*vec3(1.10,1.05,.95),smoothstep(-.75,-.05,d)*(.35+.65*m2));
+as_*=1.-.16*smoothstep(-.16,-.01,d);
+float gu=dot(n,vec2(-.743,.669));
+as_*=1.-.42*gz*smoothstep(.0,.12,gu)*smoothstep(-.19*gu-w-.012,-.19*gu+w,d);
+float oy=fract(a);oy=min(oy,1.-oy);
+vec3 bo=b*vec3(.93,.935,.94)*(.94+.08*hs2(vec2(mod(floor(a),211.),5.))+.05*(m2-.5))*mix(vec3(1.),A,.6);
+bo*=1.-.30*(1.-smoothstep(.004,.006+w,oy))*clamp(.008/w,.0,1.);
+bo*=mix(1.,mix(.66,1.02,clamp(-gu*1.4,0.,1.)*gz),smoothstep(.045+w,.03,d));
+bo*=1.-.28*cz(d-.15,.006,w)*clamp(.01/w,.1,1.);
+vec3 kd=b*K*vec3(.835,.825,.81)*(.93+.10*m1+.07*m2)*(1.-.10*smoothstep(1.25,1.65,d));
+vec3 o=mix(as_,bo,smoothstep(-w,w,d));o=mix(o,kd,smoothstep(-w,w,d-.15));
+return mix(o,b,smoothstep(1.66,1.72,d));}`;
+// arsa sayfaları: ada çokgeninin kenarına uzaklık (0..1,65 kaldırım, sonra 7,4 m asfalt, sonra kaldırım)
+export const YOLS = `const vec2 ADA[9]=vec2[9](vec2(20.20,-120.00),vec2(4.48,31.00),vec2(1.60,63.20),vec2(4.90,66.43),vec2(104.40,19.28),vec2(106.35,12.00),vec2(103.00,3.90),vec2(75.40,-56.00),vec2(24.00,-108.00));
+vec3 yolS(vec3 b,vec2 p,float gece){float m=1e9,s=1.;vec2 y=vec2(1.,0.);vec2 B=ADA[8];
+for(int i=0;i<9;i++){vec2 A=ADA[i],v=B-A,q=p-A;vec2 e=q-v*clamp(dot(q,v)/dot(v,v),0.,1.);float k=dot(e,e);if(k<m){m=k;y=e;}if((A.y>p.y)!=(B.y>p.y)&&p.x<v.x*q.y/v.y+A.x)s=-s;B=A;}
+float d=s*sqrt(m)-5.35;return yolYuzey(b,p,abs(d)-3.7,normalize(y+vec2(1e-5,0.))*s*sign(d),gece);}`;
+// tek villa sahnesi: önde ve arkada iki düz yol
+export const YOLV = `vec3 yolV(vec3 b,vec2 p,float gece){float k=step(p.y,12.),c=mix(28.89,-4.46,k),g=mix(2.90,2.74,k),s=sign(p.y-c),d=abs(p.y-c)-g;if(k>.5&&s>0.&&d>0.)d=3.;return yolYuzey(b,p,d,vec2(0.,s),gece);}`;
+export async function yolDoku(T, r) {
+  const [a, b] = await Promise.all([dokuYukle(T, r, 'asf.webp', { sar: true, sarT: true }), dokuYukle(T, r, 'prk.webp', { sar: true, sarT: true })]);
+  YOLU.asf.value = a; YOLU.prk.value = b; YOLU.yolv.value = 1;
 }

@@ -2,9 +2,9 @@
 import * as T from './three.module.min.js';
 import {
   $, lim, az, telefon, dusukMu, binAl, dokuYukle,
-  KAR, KURE, GUR, RUZ, parcaKur, camGeoKur, isikGeoKur
-} from './ortak.js?s=20261228v16';
-import { ekKur, AGAC } from './ek.js?s=20261228v16';
+  KAR, KURE, GUR, RUZ, parcaKur, camGeoKur, isikGeoKur, YOL, YOLS, YOLU, yolDoku
+} from './ortak.js?s=20261228v17';
+import { ekKur, AGAC } from './ek.js?s=20261228v17';
 
 const cv = $('c');
 let r;
@@ -159,14 +159,14 @@ function bitkiRenk(k) {
 
 const yerH = { value: null }, alanH = { value: null }, yerH2 = { value: null }, alanH2 = { value: null };
 const yerM = M({
-  u: { h: yerH, h2: yerH2 },
+  u: { h: yerH, h2: yerH2, ...YOLU },
   v: `varying vec2 u_;void main(){u_=vec2((position.x+12.)/132.,(position.z+6.)/86.);gl_Position=projectionMatrix*viewMatrix*vec4(position,1.);}`,
-  f: `uniform sampler2D h,h2;uniform float gece;varying vec2 u_;${KAR}void main(){gl_FragColor=vec4(iki(h,h2,u_,gece),1.);}`
+  f: `uniform sampler2D h,h2;uniform float gece;varying vec2 u_;${KAR}${GUR}${YOL}${YOLS}void main(){gl_FragColor=vec4(yolS(iki(h,h2,u_,gece),u_*vec2(132.,86.)-vec2(12.,6.),gece),1.);}`
 });
 const alanM = M({
-  u: { h: alanH, h2: alanH2 },
+  u: { h: alanH, h2: alanH2, ...YOLU },
   v: `varying vec2 u_,p_;void main(){p_=position.xz-vec2(54.,33.);u_=(position.xz+75.)/vec2(265.,225.);gl_Position=projectionMatrix*viewMatrix*vec4(position,1.);}`,
-  f: `uniform sampler2D h,h2;uniform float gece;varying vec2 u_,p_;${KAR}${GUR}void main(){float d=length(p_);vec3 o=ikil(h,h2,vec2(.13,.12),5.,gece)*(.90+.13*gur(p_*.021)+.09*gur(p_*.13));gl_FragColor=vec4(mix(iki(h,h2,u_,gece),o,smoothstep(76.,102.,d)),1.-smoothstep(190.,330.,d));}`,
+  f: `uniform sampler2D h,h2;uniform float gece;varying vec2 u_,p_;${KAR}${GUR}${YOL}${YOLS}void main(){float d=length(p_);vec3 o=ikil(h,h2,vec2(.13,.12),5.,gece)*(.90+.13*gur(p_*.021)+.09*gur(p_*.13));gl_FragColor=vec4(mix(yolS(iki(h,h2,u_,gece),p_+vec2(54.,33.),gece),o,smoothstep(94.,108.,d)),1.-smoothstep(190.,330.,d));}`,
   o: { transparent: true, depthWrite: false }
 });
 
@@ -290,6 +290,7 @@ async function isikYukle(k, say) {
     mat.B_.uniforms.hk.value = mat.B_.uniforms.hk.value ?? d.B;
   }
   isikVar[k] = true;
+  if (!YOLU.yolv.value) yolDoku(T, r).catch(() => {});
   if (k === 'gun') doku('Bk_gun.webp').then(t => { mat.B_.uniforms.hk.value = t; }).catch(() => {});
 }
 
@@ -301,10 +302,10 @@ function gunHazirla() {
 
 // ---------- 360 ----------
 const PANO = {
-  galeri: { p: [7.2, 1.6, 5.4], yon: 0, egim: -0.03 },
-  salon: { p: [4.35, 1.55, 6.4], yon: 0.72, egim: -0.02 },
+  galeri: { p: [7.2, 1.6, 5.0], yon: 0, egim: -0.03 },
+  salon: { p: [3.75, 1.55, 6.0], yon: 0.72, egim: -0.02 },
   ust: { p: [7.2, 5.1, 3.95], yon: 0, egim: -0.16 },
-  yatak: { p: [2.75, 5.05, 9.2], yon: -0.72, egim: -0.12 },
+  yatak: { p: [2.95, 5.05, 8.5], yon: -0.72, egim: -0.12 },
   havuz: { p: [9.3, 1.6, 20.2], yon: 2.75, egim: 0.03 }
 };
 const PS = new T.Scene();
@@ -459,7 +460,7 @@ cv.addEventListener('webglcontextlost', e => {
 });
 
 export async function baslat() {
-  top_ = telefon ? 6.8e6 : 8.8e6;
+  top_ = telefon ? 5.2e6 : 6.6e6;
   boyut();
   const [m, y, g] = await Promise.all([
     binAl('v/model.bin', sayac),
