@@ -2,8 +2,8 @@
 <html lang="tr">
 <head>
 <meta charset="utf-8">
-<title>Seki | Villayı çevir, içine bak</title>
-<meta name="description" content="Seki villasını gündüz ve akşam ışığında 3B incele, odaların 360° görünümüne gir.">
+<title>Seki | Villayı çevirin, içine bakın</title>
+<meta name="description" content="Seki villasını gündüz ve akşam ışığında 3B inceleyin, odaların 360° görünümüne girin.">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#1a2126">
 <meta name="referrer" content="strict-origin-when-cross-origin">
@@ -18,16 +18,16 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Seki">
 <meta property="og:locale" content="tr_TR">
-<meta property="og:title" content="Seki | Villayı çevir, içine bak">
-<meta property="og:description" content="Seki villasını gündüz ve akşam ışığında 3B incele, odaların 360° görünümüne gir.">
+<meta property="og:title" content="Seki | Villayı çevirin, içine bakın">
+<meta property="og:description" content="Seki villasını gündüz ve akşam ışığında 3B inceleyin, odaların 360° görünümüne girin.">
 <meta property="og:url" content="https://seki.live/villa.html">
 <meta property="og:image" content="https://seki.live/paylas.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Seki villası 3B dış görünümü">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Seki | Villayı çevir, içine bak">
-<meta name="twitter:description" content="Seki villasını gündüz ve akşam ışığında 3B incele, odaların 360° görünümüne gir.">
+<meta name="twitter:title" content="Seki | Villayı çevirin, içine bakın">
+<meta name="twitter:description" content="Seki villasını gündüz ve akşam ışığında 3B inceleyin, odaların 360° görünümüne girin.">
 <meta name="twitter:image" content="https://seki.live/paylas.jpg">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Seki","item":"https://seki.live/"},{"@type":"ListItem","position":2,"name":"Villa 3B","item":"https://seki.live/villa.html"}]}</script>
 
@@ -62,7 +62,8 @@ header>*{pointer-events:auto}
 .arac:hover{background:#1b252de6}
 .arac.vurgu{background:#fff;color:#141b20}
 @media(max-width:600px){.gen2{display:none}#kuzey{top:calc(112px + env(safe-area-inset-top))!important}}
-@media(max-width:860px){.snav{display:none}}
+@media(max-width:860px){.snav{padding:0;background:none}.snav a{height:40px;border-radius:20px;padding:0 14px}.snav a:not(.cta){display:none}.snav{flex:none}}
+@media(max-width:600px){header{display:grid;grid-template-columns:auto 1fr;grid-template-rows:auto 1fr;gap:8px 10px;align-items:start}.snav{grid-area:2/1;justify-self:start}.hsag{grid-area:1/2/3/3}}
 
 #sahne{position:fixed;inset:0;background:#8fa9c2 url(poster_villa.webp) center/cover}
 @media(max-aspect-ratio:3/4){#sahne{background-image:url(poster_villa_m.webp)}}
@@ -86,6 +87,7 @@ footer p{margin:7px 16px 0;font-size:13px;color:#ffffffc7}.tel{display:none}@med
 #nk button.sola{flex-direction:row-reverse;margin-left:22px}
 #nk button.salt span{display:none}
 @media(max-width:600px){header{align-items:flex-start}#yer a,#yer button{flex-basis:94px;font-size:13px}#yer i{height:58px}#ipucu{bottom:calc(166px + var(--sb))}}
+@media(max-width:600px){#ipucu{width:max-content;max-width:calc(100vw - 32px);white-space:normal;text-align:center}}
 @media(max-height:480px){#yer i{height:46px}#yer a,#yer button{flex-basis:84px;font-size:13px}#ipucu{bottom:112px}footer p{display:none}}
 #yuk{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);width:min(250px,70vw);text-align:center;font-weight:560;text-shadow:0 1px 12px #000b;transition:opacity .5s;pointer-events:none}
 #yuk b{display:block;height:4px;border-radius:2px;background:#ffffff4d;margin-top:10px;overflow:hidden}
@@ -111,13 +113,13 @@ footer p{margin:7px 16px 0;font-size:13px;color:#ffffffc7}.tel{display:none}@med
   </div>
 </header>
 <main id="sahne">
-  <canvas id="c" tabindex="0" aria-label="Villanın 3B görünümü. Sürükleyerek çevir, iki parmakla ya da tekerlekle yaklaştır."></canvas>
+  <canvas id="c" tabindex="0" aria-label="Villanın 3B görünümü. Sürükleyerek çevirin, iki parmakla ya da tekerlekle yaklaştırın."></canvas>
   <canvas id="eski"></canvas>
   <div id="nk"></div>
 </main>
 <div id="golge"></div>
-<div id="ipucu" class="yok" role="status">Çevirmek için sürükle</div>
+<div id="ipucu" class="yok" role="status">Çevirmek için sürükleyin</div>
 <footer><nav id="yer" aria-label="Bakış noktaları"></nav><p>Bilgisayarda hesaplanmış görüntüdür.<span class="gen"> Malzeme, renk ve bitkiler temsilîdir.</span><span class="tel"> Ayrıntılar temsilîdir.</span></p></footer>
 <div id="yuk" role="status"><span id="yy">Yükleniyor</span><b><i id="yb"></i></b></div>
-<script type="module" src="villa.js?s=20261228v17"></script>
+<script type="module" src="villa.js?s=20261229v18"></script>
 </body></html>

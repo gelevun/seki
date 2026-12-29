@@ -4,8 +4,8 @@ import {
   $, lim, az, telefon, dusukMu, binAl, dokuYukle,
   KURE, GUR, RUZ, parcaKur, camGeoKur, isikGeoKur,
   fotografla, urlParam, urlGuncelle, linkKopyala, swKayit, YOL, YOLV, YOLU, yolDoku
-} from './ortak.js?s=20261228v17';
-import { yamaKur, kapakKur, kapakDugme, kuranglezKur, KURV } from './ek.js?s=20261228v17';
+} from './ortak.js?s=20261229v18';
+import { yamaKur, kapakKur, kapakDugme, kuranglezKur, KURV } from './ek.js?s=20261229v18';
 
 swKayit();
 const cv = $('c'), eski = $('eski');
@@ -404,7 +404,7 @@ async function git(q, hizli = false) {
   }, 350);
   let t;
   try { t = await panoYukle(q); }
-  catch { clearTimeout(y); $('yuk').classList.add('yok'); ipucu('Bu görüntü yüklenemedi, tekrar dokun'); return; }
+  catch { clearTimeout(y); $('yuk').classList.add('yok'); ipucu('Bu görüntü yüklenemedi, tekrar dokunun'); return; }
   clearTimeout(y); $('yuk').classList.add('yok');
   if (s !== sira) return;
   urlGuncelle({ bakis: q.id });
@@ -414,7 +414,7 @@ async function git(q, hizli = false) {
     bakH = { y: q.yon, p: q.egim, f: panoF() };
     bak = { y: q.yon, p: q.egim, f: panoF() * (az ? 1 : 0.86) };
     isaretle();
-    ipucu('Etrafına bakmak için sürükle');
+    ipucu('Etrafınıza bakmak için sürükleyin');
   };
   if (kip === 'pano' || az || hizli) return var_();
   ucus = { t: 0, p0: kam.position.clone(), q0: kam.quaternion.clone(), f0: kam.fov, p1: new T.Vector3(...q.p), son: var_, q };
@@ -436,7 +436,7 @@ dugme(null, 'poster_villa.webp');
 {
   const a = document.createElement('a'), i = document.createElement('i');
   a.href = 'gez.html';
-  i.style.backgroundImage = 'url(poster_gez.webp?s=20261228v17)';
+  i.style.backgroundImage = 'url(poster_gez.webp?s=20261229v18)';
   a.append(i, 'İçinde yürü');
   yer.append(a);
 }
@@ -509,7 +509,7 @@ for (const k of ['gun', 'aks']) {
       isikUygula(k);
     } catch (e) {
       console.error(e);
-      ipucu('Yüklenemedi, tekrar dene');
+      ipucu('Yüklenemedi, tekrar deneyin');
     } finally {
       clearTimeout(y);
       $(k).ariaBusy = 'false';
@@ -693,7 +693,7 @@ function adim(d) {
 
 cv.addEventListener('webglcontextlost', e => {
   e.preventDefault(); hazirMi = false;
-  $('yy').textContent = 'Görüntü durdu, sayfayı yenile';
+  $('yy').textContent = 'Görüntü durdu, sayfayı yenileyin';
   $('yb').parentNode.style.display = 'none';
   $('yuk').classList.remove('yok');
   try { if (!dusuk) { sessionStorage.setItem('villa-dusuk', '1'); location.reload(); } } catch {}
@@ -721,11 +721,11 @@ cv.addEventListener('webglcontextlost', e => {
     const bakisId = urlParam('bakis');
     const hedefPano = bakisId && PANO.find(q => q.id === bakisId);
     if (hedefPano) git(hedefPano, true);
-    else ipucu(telefon ? 'Çevirmek için sürükle, iki parmakla yaklaştır' : 'Çevirmek için sürükle, tekerlekle yaklaştır');
+    else ipucu(telefon ? 'Çevirmek için sürükleyin, iki parmakla yaklaştırın' : 'Çevirmek için sürükleyin, tekerlekle yaklaştırın');
     requestAnimationFrame(kare);
   } catch (e) {
     console.error(e);
-    $('yy').textContent = 'Yüklenemedi. Bağlantını kontrol edip sayfayı yenile.';
+    $('yy').textContent = 'Yüklenemedi. Bağlantınızı kontrol edip sayfayı yenileyin.';
     $('yb').parentNode.style.display = 'none';
   }
 })();

@@ -4,8 +4,8 @@ import {
   $, lim, az, telefon, dusukMu, binAl, dokuYukle, WA,
   KURE, GUR, RUZ, parcaKur, camGeoKur, isikGeoKur,
   fotografla, urlParam, urlGuncelle, linkKopyala, swKayit, YOL, YOLS, YOLU, yolDoku
-} from './ortak.js?s=20261228v17';
-import { AGAC, yamaKur, kapakKur, kapakDugme, kuranglezKur, KUR } from './ek.js?s=20261228v17';
+} from './ortak.js?s=20261229v18';
+import { AGAC, yamaKur, kapakKur, kapakDugme, kuranglezKur, KUR } from './ek.js?s=20261229v18';
 
 swKayit();
 const cv = $('c'), eski = $('eski');
@@ -411,7 +411,7 @@ for (const k of ['gun', 'aks']) {
       isikUygula(k);
     } catch (e) {
       console.error(e);
-      ipucu('Yüklenemedi, tekrar dene');
+      ipucu('Yüklenemedi, tekrar deneyin');
     } finally {
       clearTimeout(y);
       $(k).ariaBusy = 'false';
@@ -524,7 +524,7 @@ function adim(d) {
 
 cv.addEventListener('webglcontextlost', e => {
   e.preventDefault(); hazirMi = false;
-  $('yy').textContent = 'Görüntü durdu, sayfayı yenile';
+  $('yy').textContent = 'Görüntü durdu, sayfayı yenileyin';
   $('yb').parentNode.style.display = 'none';
   $('yuk').classList.remove('yok');
   try { if (!dusuk) { sessionStorage.setItem('villa-dusuk', '1'); location.reload(); } } catch {}
@@ -556,11 +556,11 @@ cv.addEventListener('webglcontextlost', e => {
     hazirMi = true;
     $('sahne').style.background = '#8fa9c2';
     $('yuk').classList.add('yok');
-    if (!secilen) ipucu(telefon ? 'Çevirmek için sürükle, villa numarasına dokun' : 'Çevirmek için sürükle, yaklaşmak için villa numarasına bas');
+    if (!secilen) ipucu(telefon ? 'Çevirmek için sürükleyin, villa numarasına dokunun' : 'Çevirmek için sürükleyin, yaklaşmak için villa numarasına basın');
     requestAnimationFrame(kare);
   } catch (e) {
     console.error(e);
-    $('yy').textContent = 'Yüklenemedi. Bağlantını kontrol edip sayfayı yenile.';
+    $('yy').textContent = 'Yüklenemedi. Bağlantınızı kontrol edip sayfayı yenileyin.';
     $('yb').parentNode.style.display = 'none';
   }
 })();

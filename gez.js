@@ -4,8 +4,8 @@ import {
   $, lim, az, telefon, dusukMu, binAl, dokuYukle,
   KURE, GUR, RUZ, parcaKur, camGeoKur, isikGeoKur,
   fotografla, urlParam, urlGuncelle, swKayit, dialogFallback, YOL, YOLV, YOLU, yolDoku
-} from './ortak.js?s=20261228v17';
-import { yamaKur, kapakKur, kapakDugme, kuranglezKur, KURV } from './ek.js?s=20261228v17';
+} from './ortak.js?s=20261229v18';
+import { yamaKur, kapakKur, kapakDugme, kuranglezKur, KURV } from './ek.js?s=20261229v18';
 
 swKayit();
 dialogFallback();
@@ -898,12 +898,15 @@ function turGoster() {
   turBilgi.textContent = `${tur.i + 1} / ${TUR.length} · ${s.ad}`;
   turBilgi.classList.remove('yok');
 }
-function turBas(i = 0) { tur = { i, t: 0, e: 'yol' }; elle = 0; $('bas').classList.add('yok'); turAd(); turIler(); }
+// Tur bitince iletişim kartı; yeni tur ya da kapatma düğmesi gizler
+function turSon(ac) { const e = $('tur-son'); if (!e) return; e.hidden = !ac; if (ac) $('tur-son-b').focus({ preventScroll: true }); }
+$('tur-son-k')?.addEventListener('click', () => { turSon(false); $('c').focus({ preventScroll: true }); });
+function turBas(i = 0) { turSon(false); tur = { i, t: 0, e: 'yol' }; elle = 0; $('bas').classList.add('yok'); turAd(); turIler(); }
 function turAd() { const b = $('tur'); b.textContent = tur ? 'Turu durdur' : 'Beni gezdir'; b.ariaPressed = tur ? 'true' : 'false'; turGoster(); }
 function turDur() { if (!tur) return; tur = null; dur(); turAd(); }
 function turIler() {
   const s = TUR[tur.i];
-  if (!s) { tur = null; dur(); turAd(); return; }
+  if (!s) { tur = null; dur(); turAd(); turSon(true); return; }
   turGoster();
   const y = planla(s.k, ...s.p);
   tur.e = 'yol'; tur.t = 0;
@@ -946,7 +949,7 @@ async function isikDegis(k) {
     bIx = -2; pozA = null;
   } catch (e) {
     console.error(e);
-    ipucu('Yüklenemedi, tekrar dene');
+    ipucu('Yüklenemedi, tekrar deneyin');
   } finally {
     clearTimeout(y);
     $(k).ariaBusy = 'false';
@@ -1253,8 +1256,8 @@ function basla(t) {
   document.body.classList.add('yuruyor');
   if (t) turBas(0);
   else ipucu(telefon || matchMedia('(pointer:coarse)').matches
-    ? 'Zemine dokun, oraya yürü. Sol altta parmağını kaydırarak da yürürsün.'
-    : 'W A S D ile yürü, fareyle sürükleyip bak. Zemine tıklarsan oraya yürürsün.');
+    ? 'Zemine dokunun, oraya yürüyün. Sol altta parmağınızı kaydırarak da yürüyebilirsiniz.'
+    : 'W A S D ile yürüyün, fareyle sürükleyip bakın. Zemine tıklarsanız oraya yürürsünüz.');
 }
 $('kendin')?.addEventListener('click', () => basla(0));
 $('gezdir')?.addEventListener('click', () => basla(1));
@@ -1262,7 +1265,7 @@ $('gezdir')?.addEventListener('click', () => basla(1));
 // ---------- yükleme ----------
 cv.addEventListener('webglcontextlost', e => {
   e.preventDefault(); hazirMi = false;
-  $('yy').textContent = 'Görüntü durdu, sayfayı yenile';
+  $('yy').textContent = 'Görüntü durdu, sayfayı yenileyin';
   $('yb').parentNode.style.display = 'none';
   $('yuk').classList.remove('yok');
   try { if (!dusuk) { sessionStorage.setItem('villa-dusuk', '1'); location.reload(); } } catch {}
@@ -1286,7 +1289,7 @@ async function katlar() {
   G.parke.value = await doku('k6.webp', { say: 1, sar: 1, sarT: 1 });
 }
 
-import { al } from './ortak.js?s=20261228v17';
+import { al } from './ortak.js?s=20261229v18';
 const dokuRaw = u => al(u, sayac);
 
 (async () => {
@@ -1336,7 +1339,7 @@ const dokuRaw = u => al(u, sayac);
     requestAnimationFrame(kare);
   } catch (e) {
     console.error(e);
-    $('yy').textContent = 'Yüklenemedi. Bağlantını kontrol edip sayfayı yenile.';
+    $('yy').textContent = 'Yüklenemedi. Bağlantınızı kontrol edip sayfayı yenileyin.';
     $('yb').parentNode.style.display = 'none';
   }
 })();

@@ -1,5 +1,5 @@
-import { baslat, M_ } from './motor.js?s=20261228v17';
-import { $, lim, az, WA, fotografla, swKayit, urlParam } from './ortak.js?s=20261228v17';
+import { baslat, M_ } from './motor.js?s=20261229v18';
+import { $, lim, az, WA, fotografla, swKayit, urlParam } from './ortak.js?s=20261229v18';
 
 swKayit();
 const kok = document.documentElement;
@@ -518,7 +518,7 @@ baslat().then(() => {
   hazir = true;
   $('sahne').style.background = '#2a2f45';
   const d = $('dur');
-  if (d) d.textContent = 'Aşağı kaydır veya keşfet';
+  if (d) d.textContent = 'Aşağı kaydırın veya keşfedin';
   duraklar();
   etiketler();
   olc();

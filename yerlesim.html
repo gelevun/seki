@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Seki | Dokuz villanın yerleşimi</title>
-<meta name="description" content="Balıkesir Vali Konağı yanı başındaki dokuz müstakil villanın 3B yerleşimini, alan büyüklüklerini ve planlarını incele.">
+<meta name="description" content="Balıkesir Vali Konağı yanı başındaki dokuz müstakil villanın 3B yerleşimini, alan büyüklüklerini ve planlarını inceleyin.">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#1a2126">
 <meta name="referrer" content="strict-origin-when-cross-origin">
@@ -19,7 +19,7 @@
 <meta property="og:site_name" content="Seki">
 <meta property="og:locale" content="tr_TR">
 <meta property="og:title" content="Seki | Dokuz villanın yerleşimi">
-<meta property="og:description" content="Balıkesir Vali Konağı yanı başındaki dokuz müstakil villanın 3B yerleşimini, alan büyüklüklerini ve planlarını incele.">
+<meta property="og:description" content="Balıkesir Vali Konağı yanı başındaki dokuz müstakil villanın 3B yerleşimini, alan büyüklüklerini ve planlarını inceleyin.">
 <meta property="og:url" content="https://seki.live/yerlesim.html">
 <meta property="og:image" content="https://seki.live/paylas_yer.jpg">
 <meta property="og:image:width" content="1200">
@@ -27,7 +27,7 @@
 <meta property="og:image:alt" content="Seki dokuz villalık yerleşimin 3B görünümü">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Seki | Dokuz villanın yerleşimi">
-<meta name="twitter:description" content="Balıkesir Vali Konağı yanı başındaki dokuz müstakil villanın 3B yerleşimini, alan büyüklüklerini ve planlarını incele.">
+<meta name="twitter:description" content="Balıkesir Vali Konağı yanı başındaki dokuz müstakil villanın 3B yerleşimini, alan büyüklüklerini ve planlarını inceleyin.">
 <meta name="twitter:image" content="https://seki.live/paylas_yer.jpg">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Seki","item":"https://seki.live/"},{"@type":"ListItem","position":2,"name":"Dokuz villanın yerleşimi","item":"https://seki.live/yerlesim.html"}]}</script>
 
@@ -62,7 +62,8 @@ header>*{pointer-events:auto}
 .arac:hover{background:#1b252de6}
 .arac.vurgu{background:#fff;color:#141b20}
 @media(max-width:600px){.gen2{display:none}#kuzey{top:calc(112px + env(safe-area-inset-top))!important}}
-@media(max-width:860px){.snav{display:none}}
+@media(max-width:860px){.snav{padding:0;background:none}.snav a{height:40px;border-radius:20px;padding:0 14px}.snav a:not(.cta){display:none}.snav{flex:none}}
+@media(max-width:600px){header{display:grid;grid-template-columns:auto 1fr;grid-template-rows:auto 1fr;gap:8px 10px;align-items:start}.snav{grid-area:2/1;justify-self:start}.hsag{grid-area:1/2/3/3}}
 
 #sahne{position:fixed;inset:0;background:#8fa9c2 url(poster_yer.webp) center/cover}
 @media(max-aspect-ratio:3/4){#sahne{background-image:url(poster_yer_m.webp)}}
@@ -109,6 +110,7 @@ footer{position:fixed;inset:auto 0 0;padding:0 0 calc(10px + var(--sb))}
 footer p{margin:7px 16px 0;font-size:13px;color:#ffffffc7}.tel{display:none}@media(max-width:600px){.gen{display:none}.tel{display:inline}footer p{font-size:12px;white-space:nowrap}}
 @media(min-width:760px){#yer{justify-content:center}footer p{text-align:center}}
 @media(max-height:480px){footer p{display:none}}
+@media(max-width:600px){#ipucu{width:max-content;max-width:calc(100vw - 32px);white-space:normal;text-align:center}}
 #yuk{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);width:min(250px,70vw);text-align:center;font-weight:560;text-shadow:0 1px 12px #000b;transition:opacity .5s;pointer-events:none}
 #yuk b{display:block;height:4px;border-radius:2px;background:#ffffff4d;margin-top:10px;overflow:hidden}
 #yuk b i{display:block;height:100%;width:0;background:#fff}
@@ -129,7 +131,7 @@ footer p{margin:7px 16px 0;font-size:13px;color:#ffffffc7}.tel{display:none}@med
   </div>
 </header>
 <main id="sahne">
-  <canvas id="c" tabindex="0" aria-label="Dokuz villalık yerleşimin 3B görünümü. Sürükleyerek çevir, iki parmakla ya da tekerlekle yaklaştır."></canvas>
+  <canvas id="c" tabindex="0" aria-label="Dokuz villalık yerleşimin 3B görünümü. Sürükleyerek çevirin, iki parmakla ya da tekerlekle yaklaştırın."></canvas>
   <canvas id="eski"></canvas>
   <div id="nk"></div>
   <div id="vali-yon" class="yok" aria-hidden="true">↑ Vali Konağı yönü</div>
@@ -155,8 +157,8 @@ footer p{margin:7px 16px 0;font-size:13px;color:#ffffffc7}.tel{display:none}@med
   </div>
 </aside>
 
-<div id="ipucu" class="yok" role="status">Çevirmek için sürükle</div>
+<div id="ipucu" class="yok" role="status">Çevirmek için sürükleyin</div>
 <footer><nav id="yer" aria-label="Villalar"></nav><p>Bilgisayarda hesaplanmış görüntüdür.<span class="gen"> Malzeme, bitki ve çevre temsilîdir.</span><span class="tel"> Ayrıntılar temsilîdir.</span></p></footer>
 <div id="yuk" role="status"><span id="yy">Yükleniyor</span><b><i id="yb"></i></b></div>
-<script type="module" src="yerlesim.js?s=20261228v17"></script>
+<script type="module" src="yerlesim.js?s=20261229v18"></script>
 </body></html>

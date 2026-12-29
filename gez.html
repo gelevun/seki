@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Seki | Evin içinde yürü</title>
-<meta name="description" content="Seki villasının kapısından gir, odalarda yürüyerek gez, merdivenden üst kata çık ve havuz başına in.">
+<meta name="description" content="Seki villasının kapısından girin, odalarda yürüyerek gezin, merdivenden üst kata çıkın ve havuz başına inin.">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#1a2126">
 <meta name="referrer" content="strict-origin-when-cross-origin">
@@ -13,13 +13,13 @@
 <link rel="apple-touch-icon" href="isaret.png">
 <link rel="preload" href="geo.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="geoe.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" as="image" href="poster_gez.webp?s=20261228v17" media="(min-aspect-ratio: 3/4)" fetchpriority="high">
-<link rel="preload" as="image" href="poster_gez_m.webp?s=20261228v17" media="(max-aspect-ratio: 3/4)" fetchpriority="high">
+<link rel="preload" as="image" href="poster_gez.webp?s=20261229v18" media="(min-aspect-ratio: 3/4)" fetchpriority="high">
+<link rel="preload" as="image" href="poster_gez_m.webp?s=20261229v18" media="(max-aspect-ratio: 3/4)" fetchpriority="high">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Seki">
 <meta property="og:locale" content="tr_TR">
 <meta property="og:title" content="Seki | Evin içinde yürü">
-<meta property="og:description" content="Seki villasının kapısından gir, odalarda yürüyerek gez, merdivenden üst kata çık ve havuz başına in.">
+<meta property="og:description" content="Seki villasının kapısından girin, odalarda yürüyerek gezin, merdivenden üst kata çıkın ve havuz başına inin.">
 <meta property="og:url" content="https://seki.live/gez.html">
 <meta property="og:image" content="https://seki.live/paylas_gez.jpg">
 <meta property="og:image:width" content="1200">
@@ -27,7 +27,7 @@
 <meta property="og:image:alt" content="Seki villasının 36 m² salon ve bahçe görünümü">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Seki | Evin içinde yürü">
-<meta name="twitter:description" content="Seki villasının kapısından gir, odalarda yürüyerek gez, merdivenden üst kata çık ve havuz başına in.">
+<meta name="twitter:description" content="Seki villasının kapısından girin, odalarda yürüyerek gezin, merdivenden üst kata çıkın ve havuz başına inin.">
 <meta name="twitter:image" content="https://seki.live/paylas_gez.jpg">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Seki","item":"https://seki.live/"},{"@type":"ListItem","position":2,"name":"Evin içinde yürü","item":"https://seki.live/gez.html"}]}</script>
 
@@ -62,12 +62,13 @@ header>*{pointer-events:auto}
 .arac:hover{background:#1b252de6}
 .arac.vurgu{background:#fff;color:#141b20}
 @media(max-width:600px){.gen2{display:none}#kuzey{top:calc(112px + env(safe-area-inset-top))!important}}
-@media(max-width:860px){.snav{display:none}}
+@media(max-width:860px){.snav{padding:0;background:none}.snav a{height:40px;border-radius:20px;padding:0 14px}.snav a:not(.cta){display:none}.snav{flex:none}}
+@media(max-width:600px){header{display:grid;grid-template-columns:auto 1fr;grid-template-rows:auto 1fr;gap:8px 10px;align-items:start}.snav{grid-area:2/1;justify-self:start}.hsag{grid-area:1/2/3/3}}
 
 html,body{-webkit-user-select:none;user-select:none}
 .yok{opacity:0!important;pointer-events:none!important;visibility:hidden}
-#sahne{position:fixed;inset:0;background:#6d7f8f url(poster_gez.webp?s=20261228v17) center/cover;touch-action:none}
-@media(max-aspect-ratio:3/4){#sahne{background-image:url(poster_gez_m.webp?s=20261228v17)}}
+#sahne{position:fixed;inset:0;background:#6d7f8f url(poster_gez.webp?s=20261229v18) center/cover;touch-action:none}
+@media(max-aspect-ratio:3/4){#sahne{background-image:url(poster_gez_m.webp?s=20261229v18)}}
 
 #sahne canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none;outline:0}
 #eski{opacity:0;pointer-events:none}
@@ -88,12 +89,17 @@ html,body{-webkit-user-select:none;user-select:none}
 @media(min-width:760px){#mini{width:148px}}
 #ipucu,#tur-bilgi{position:fixed;z-index:7;left:50%;top:calc(74px + env(safe-area-inset-top));transform:translateX(-50%);width:max-content;max-width:min(480px,calc(100vw - 32px));background:#0f161be0;padding:10px 18px;border-radius:18px;font-size:15px;text-align:center;transition:opacity .45s,visibility .45s;pointer-events:none;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
 #tur-bilgi{top:calc(72px + env(safe-area-inset-top));border:1px solid #ffffff26;font-weight:520}
+@media(max-width:600px){#ipucu,#tur-bilgi{top:calc(96px + env(safe-area-inset-top))}}
 #bas{position:fixed;z-index:7;inset:0;display:flex;flex-direction:column;justify-content:flex-end;padding:0 max(20px,4vw) calc(34px + var(--sb));background:linear-gradient(#0a101400 45%,#0a1014c4);transition:opacity .5s,visibility .5s}
 #bas h1{margin:0;font-weight:380;font-size:clamp(38px,7vw,68px);line-height:1.02;letter-spacing:-.022em}
 #bas p{margin:10px 0 20px;font-size:18px;max-width:34ch}
 #bas div{display:flex;flex-wrap:wrap;gap:10px}
 #bas button{min-height:52px;padding:0 24px;border-radius:26px;font-size:17px;font-weight:560;background:#ffffff2e;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
 #bas #gezdir{background:#fff;color:#141b20}
+
+#tur-son{position:fixed;z-index:7;left:50%;bottom:calc(150px + var(--sb));transform:translateX(-50%);width:min(440px,calc(100vw - 32px));background:#11171df2;border:1px solid #ffffff2b;border-radius:18px;padding:18px 20px;box-shadow:0 16px 40px #0008}
+#tur-son h2{margin:0;font-size:21px;font-weight:600;line-height:1.2;outline:0}#tur-son p{margin:6px 0 14px;font-size:15px;color:#ffffffd9}
+#tur-son div{display:flex;flex-wrap:wrap;gap:8px}#tur-son a,#tur-son button{min-height:44px;padding:0 16px;border-radius:22px;display:inline-flex;align-items:center;font-size:15px;font-weight:560;text-decoration:none;background:#ffffff24}#tur-son a.ana{background:#ffc98a;color:#141b20}
 
 dialog#plan{width:100vw;height:100dvh;max-width:none;max-height:none;margin:0;border:0;padding:calc(18px + env(safe-area-inset-top)) max(18px,4vw) calc(24px + var(--sb));background:#f1efea;color:#171b22;overflow:auto;overscroll-behavior:contain}
 dialog#plan::backdrop{background:#0a1014b8;overflow:hidden;overscroll-behavior:contain}
@@ -134,7 +140,7 @@ dialog#plan::backdrop{background:#0a1014b8;overflow:hidden;overscroll-behavior:c
 </header>
 
 <main id="sahne">
-  <canvas id="c" tabindex="0" aria-label="Evin içi. Ok tuşlarıyla ya da W A S D ile yürü, sürükleyerek etrafına bak."></canvas>
+  <canvas id="c" tabindex="0" aria-label="Evin içi. Ok tuşlarıyla ya da W A S D ile yürüyün, sürükleyerek etrafınıza bakın."></canvas>
   <canvas id="eski"></canvas>
   <div id="kol" class="yok"><i></i></div>
 </main>
@@ -149,9 +155,19 @@ dialog#plan::backdrop{background:#0a1014b8;overflow:hidden;overscroll-behavior:c
 <div id="tur-bilgi" class="yok" role="status" aria-live="polite"></div>
 <div id="ipucu" class="yok" role="status"></div>
 
+<section id="tur-son" hidden aria-labelledby="tur-son-b">
+  <h2 id="tur-son-b" tabindex="-1">Evi gezdiniz, yerini de gösterelim</h2>
+  <p>Arsayı birlikte görmek ya da soru sormak için bize yazın.</p>
+  <div>
+    <a class="ana" href="./#iletisim">Randevu iste</a>
+    <a href="https://wa.me/905075941877?text=Merhaba%2C%20Seki%20villas%C4%B1n%C4%B1%203B%20gezdim.%20Bilgi%20almak%20ve%20arsay%C4%B1%20g%C3%B6rmek%20istiyorum." target="_blank" rel="noopener">WhatsApp</a>
+    <button id="tur-son-k" type="button">Gezmeye devam et</button>
+  </div>
+</section>
+
 <div id="bas" class="yok">
   <h1>Kapı açık</h1>
-  <p>Evi baştan sona yürüyerek gez. İstersen yolu biz gösterelim.</p>
+  <p>Evi baştan sona yürüyerek gezin. İsterseniz yolu biz gösterelim.</p>
   <div>
     <button id="gezdir" type="button">Beni gezdir</button>
     <button id="kendin" type="button">Kendim gezeyim</button>
@@ -161,7 +177,7 @@ dialog#plan::backdrop{background:#0a1014b8;overflow:hidden;overscroll-behavior:c
 <dialog id="plan" closedby="any" aria-labelledby="plan-baslik">
   <div>
     <div class="p-ust">
-      <h2 id="plan-baslik">Gitmek istediğin yere dokun</h2>
+      <h2 id="plan-baslik">Gitmek istediğiniz yere dokunun</h2>
       <button id="kapat" class="dg" type="button" autofocus>Kapat</button>
     </div>
     <div class="iki">
@@ -175,11 +191,11 @@ dialog#plan::backdrop{background:#0a1014b8;overflow:hidden;overscroll-behavior:c
 <div id="yardim-pop" popover="auto">
   <h2>Nasıl gezilir?</h2>
   <ul>
-    <li><strong>Tıkla / Dokun:</strong> Zeminde istediğin noktaya tıkla, evin içinde otomatik yürü.</li>
-    <li><strong>Etrafına bak:</strong> Parmağınla veya fareyle sürükle.</li>
-    <li><strong>Klavye:</strong> <code>W A S D</code> veya ok tuşlarıyla yürü, <code>Shift</code> ile hızlan.</li>
-    <li><strong>Mobil:</strong> Sol altta parmağını kaydırarak serbest yürü.</li>
-    <li><strong>Kat planı:</strong> Sol alttaki mini haritaya basıp istediğin odaya anında git.</li>
+    <li><strong>Tıkla / Dokun:</strong> Zeminde istediğiniz noktaya tıklayın, evin içinde oraya yürüyün.</li>
+    <li><strong>Etrafınıza bakın:</strong> Parmağınızla veya fareyle sürükleyin.</li>
+    <li><strong>Klavye:</strong> <code>W A S D</code> veya ok tuşlarıyla yürüyün, <code>Shift</code> ile hızlanın.</li>
+    <li><strong>Mobil:</strong> Sol altta parmağınızı kaydırarak serbestçe yürüyün.</li>
+    <li><strong>Kat planı:</strong> Sol alttaki mini haritaya basıp istediğiniz odaya geçin.</li>
   </ul>
   <button type="button" popovertarget="yardim-pop" popovertargetaction="hide">Anladım</button>
 </div>
@@ -189,5 +205,5 @@ dialog#plan::backdrop{background:#0a1014b8;overflow:hidden;overscroll-behavior:c
 <template id="tpl-pb"><svg class="pl" viewBox="-240 -90 1720 1260" role="img" aria-label="Ölçülü bodrum kat planı"><path d="M0 0L580 0L580 150L900 150L900 0L1225 0L1225 905L865 905L865 870L580 870L580 1110L0 1110Z" fill="#fff"/><rect x="395" y="25" width="165" height="265" fill="#dcebec"/><rect x="570" y="600" width="295" height="245" fill="#efece5"/><rect x="-120" y="562" width="120" height="370" fill="#e3ebee" stroke="#0d7f86" stroke-width="4" stroke-dasharray="16 11"/><rect x="1225" y="530" width="120" height="220" fill="#e3ebee" stroke="#0d7f86" stroke-width="4" stroke-dasharray="16 11"/><path d="M922 120.0H1022M922 148.5H1022M922 177.0H1022M922 205.5H1022M922 234.0H1022M922 262.5H1022M922 291.0H1022M922 319.5H1022M922 348.0H1022M1022 20V120M1049.7 20V120M1077.4 20V120M1105.1 20V120M1105 148.5H1205M1105 177.0H1205M1105 205.5H1205M1105 234.0H1205M1105 262.5H1205M1105 291.0H1205" fill="none" stroke="#c4c0b7" stroke-width="3" /><rect x="1022" y="120" width="83" height="180" fill="#efece5"/><rect x="1022" y="120" width="83" height="180" fill="none" stroke="#5d6068" stroke-width="5"/><circle cx="972" cy="334" r="9" fill="#171b22"/><path d="M972 334V70H1155V250" fill="none" stroke="#171b22" stroke-width="6" stroke-linejoin="round"/><path d="M1139 230L1155 252L1171 230" fill="none" stroke="#171b22" stroke-width="6" stroke-linejoin="round"/><clipPath id="pbk"><path d="M0 0L580 0L580 150L900 150L900 0L1225 0L1225 905L865 905L865 870L580 870L580 1110L0 1110Z"/></clipPath><path d="M0 0L580 0L580 150L900 150L900 0L1225 0L1225 905L865 905L865 870L580 870L580 1110L0 1110Z" fill="none" stroke="#171b22" stroke-width="50" clip-path="url(#pbk)"/><rect x="385" y="25" width="10" height="375" fill="#8d8a83"/><rect x="25" y="400" width="535" height="10" fill="#8d8a83"/><rect x="395" y="290" width="175" height="10" fill="#8d8a83"/><rect x="560" y="175" width="10" height="125" fill="#8d8a83"/><rect x="560" y="400" width="10" height="670" fill="#8d8a83"/><rect x="570" y="290" width="215" height="10" fill="#8d8a83"/><rect x="775" y="170" width="10" height="130" fill="#8d8a83"/><rect x="785" y="170" width="127" height="8" fill="#8d8a83"/><rect x="785" y="290" width="137" height="10" fill="#8d8a83"/><rect x="912" y="170" width="10" height="130" fill="#8d8a83"/><rect x="570" y="590" width="295" height="10" fill="#8d8a83"/><rect x="865" y="435" width="10" height="415" fill="#8d8a83"/><rect x="918" y="435" width="282" height="10" fill="#8d8a83"/><rect x="1025" y="300" width="10" height="135" fill="#8d8a83"/><rect x="1025" y="300" width="175" height="10" fill="#8d8a83"/><rect x="383" y="308" width="14" height="84" fill="#fff"/><path d="M385 392H301A84 84 0 0 1 385 308" fill="none" stroke="#5d6068" stroke-width="3.5" /><rect x="425" y="288" width="80" height="14" fill="#fff"/><path d="M505 290V210A80 80 0 0 0 425 290" fill="none" stroke="#5d6068" stroke-width="3.5" /><rect x="558" y="480" width="14" height="90" fill="#fff"/><path d="M560 480H470A90 90 0 0 0 560 570" fill="none" stroke="#5d6068" stroke-width="3.5" /><rect x="660" y="588" width="90" height="14" fill="#fff"/><path d="M660 600V690A90 90 0 0 0 750 600" fill="none" stroke="#5d6068" stroke-width="3.5" /><rect x="863" y="480" width="14" height="90" fill="#fff"/><path d="M875 480H965A90 90 0 0 1 875 570" fill="none" stroke="#5d6068" stroke-width="3.5" /><rect x="600" y="288" width="80" height="14" fill="#fff"/><rect x="600" y="291" width="48" height="6" fill="#0d7f86"/><rect x="1023" y="340" width="14" height="78" fill="#fff"/><rect x="1026" y="340" width="6" height="45" fill="#0d7f86"/><rect x="2" y="562" width="21" height="370" fill="#fff" stroke="#0d7f86" stroke-width="4"/><path d="M12.5 562V932" fill="none" stroke="#0d7f86" stroke-width="3" /><rect x="1202" y="530" width="21" height="220" fill="#fff" stroke="#0d7f86" stroke-width="4"/><path d="M1212.5 530V750" fill="none" stroke="#0d7f86" stroke-width="3" /><rect x="785" y="178" width="127" height="112" fill="#efece5"/><rect x="795" y="178" width="107" height="100" fill="none" stroke="#c4c0b7" stroke-width="3" rx="0"/><path d="M795 178L902 278M902 178L795 278" fill="none" stroke="#c4c0b7" stroke-width="2" /><rect x="808" y="288" width="82" height="14" fill="#fff"/><path d="M808 295H890" fill="none" stroke="#0d7f86" stroke-width="4" /><path d="M52 638H286Q300 638 300 652V726Q300 740 286 740H145V958Q145 972 131 972H52Q38 972 38 958V652Q38 638 52 638Z" stroke="#c4c0b7" stroke-width="3" fill="none" /><path d="M56 958V656H300" stroke="#c4c0b7" stroke-width="2" fill="none" /><path d="M56 740H145M222 656V740M56 850H145" stroke="#c4c0b7" stroke-width="2" fill="none" /><circle cx="233" cy="862" r="50" fill="none" stroke="#c4c0b7" stroke-width="3"/><circle cx="285" cy="792" r="29" fill="none" stroke="#c4c0b7" stroke-width="3"/><circle cx="407" cy="587" r="44" fill="none" stroke="#c4c0b7" stroke-width="3"/><circle cx="407" cy="587" r="27" fill="none" stroke="#c4c0b7" stroke-width="3"/><rect x="30" y="410" width="335" height="62" fill="none" stroke="#c4c0b7" stroke-width="3" rx="0"/><path d="M113.8 410V472" stroke="#c4c0b7" stroke-width="2" fill="none" /><path d="M197.5 410V472" stroke="#c4c0b7" stroke-width="2" fill="none" /><path d="M281.2 410V472" stroke="#c4c0b7" stroke-width="2" fill="none" /><circle cx="62" cy="562" r="18" fill="none" stroke="#c4c0b7" stroke-width="3"/><rect x="510" y="675" width="45" height="403" fill="none" stroke="#c4c0b7" stroke-width="3" rx="0"/><circle cx="75" cy="1038" r="30" fill="none" stroke="#c4c0b7" stroke-width="3"/><rect x="400" y="30" width="90" height="120" fill="none" stroke="#c4c0b7" stroke-width="3" rx="4"/><path d="M400 30L490 150M490 30L400 150" fill="none" stroke="#c4c0b7" stroke-width="2" /><rect x="500" y="34" width="50" height="42" fill="none" stroke="#c4c0b7" stroke-width="3" rx="18"/><rect x="512" y="96" width="38" height="50" fill="none" stroke="#c4c0b7" stroke-width="3" rx="16"/><rect x="900" y="785" width="228" height="96" fill="none" stroke="#c4c0b7" stroke-width="3" rx="8"/><path d="M900 865H1128M1014 785V865" stroke="#c4c0b7" stroke-width="2" fill="none" /><rect x="1122" y="540" width="78" height="196" fill="none" stroke="#c4c0b7" stroke-width="3" rx="4"/><circle cx="1092" cy="642" r="27" fill="none" stroke="#c4c0b7" stroke-width="3"/><rect x="975" y="447" width="225" height="56" fill="none" stroke="#c4c0b7" stroke-width="3" rx="0"/><path d="M1050 451V499M1125 451V499" stroke="#c4c0b7" stroke-width="2" fill="none" /><circle cx="897" cy="753" r="16" fill="none" stroke="#c4c0b7" stroke-width="3"/><rect x="1134" y="314" width="62" height="116" fill="none" stroke="#c4c0b7" stroke-width="3" rx="0"/><path d="M1134 372H1196" fill="none" stroke="#c4c0b7" stroke-width="3" /><rect x="585" y="178" width="185" height="34" fill="none" stroke="#c4c0b7" stroke-width="3" rx="0"/><circle cx="825" cy="725" r="27" fill="none" stroke="#c4c0b7" stroke-width="3"/><circle cx="825" cy="795" r="27" fill="none" stroke="#c4c0b7" stroke-width="3"/><rect x="600" y="797" width="178" height="46" fill="none" stroke="#c4c0b7" stroke-width="3" rx="4"/><rect x="0" y="0" width="30" height="55" fill="#171b22"/><rect x="555" y="0" width="25" height="170" fill="#171b22"/><rect x="900" y="0" width="25" height="170" fill="#171b22"/><rect x="1195" y="0" width="30" height="55" fill="#171b22"/><rect x="0" y="435" width="30" height="55" fill="#171b22"/><rect x="550" y="435" width="55" height="35" fill="#171b22"/><rect x="863" y="435" width="55" height="35" fill="#171b22"/><rect x="1170" y="435" width="55" height="35" fill="#171b22"/><rect x="555" y="845" width="25" height="225" fill="#171b22"/><rect x="1195" y="820" width="30" height="50" fill="#171b22"/><rect x="0" y="1010" width="30" height="60" fill="#171b22"/><rect x="865" y="820" width="30" height="50" fill="#171b22"/><g class="dim"><path d="M0 -50L580 -50" stroke="#5d6068" stroke-width="2.5" fill="none" /><path d="M0 -62V-38M580 -62V-38" stroke="#5d6068" stroke-width="2.5"/><text x="290" y="-50" text-anchor="middle" fill="#5d6068" class="" style="stroke:#f4f3f0"><tspan x="290" dy="0.34em" font-weight="700">5,80</tspan></text></g><g class="dim"><path d="M580 -50L900 -50" stroke="#5d6068" stroke-width="2.5" fill="none" /><path d="M580 -62V-38M900 -62V-38" stroke="#5d6068" stroke-width="2.5"/><text x="740" y="-50" text-anchor="middle" fill="#5d6068" class="" style="stroke:#f4f3f0"><tspan x="740" dy="0.34em" font-weight="700">3,20</tspan></text></g><g class="dim"><path d="M900 -50L1225 -50" stroke="#5d6068" stroke-width="2.5" fill="none" /><path d="M900 -62V-38M1225 -62V-38" stroke="#5d6068" stroke-width="2.5"/><text x="1062.5" y="-50" text-anchor="middle" fill="#5d6068" class="" style="stroke:#f4f3f0"><tspan x="1062.5" dy="0.34em" font-weight="700">3,25</tspan></text></g><g transform="translate(-135 0)"><g class="dim"><path d="M-50 0L-50 1110" stroke="#5d6068" stroke-width="2.5" fill="none" /><path d="M-62 0H-38M-62 1110H-38" stroke="#5d6068" stroke-width="2.5"/><g transform="rotate(-90 -50 555)"><text x="-50" y="555" text-anchor="middle" fill="#5d6068" class="" style="stroke:#f4f3f0"><tspan x="-50" dy="0.34em" font-weight="700">11,10</tspan></text></g></g></g><g transform="translate(150 0)"><g class="dim"><path d="M1275 0L1275 905" stroke="#5d6068" stroke-width="2.5" fill="none" /><path d="M1263 0H1287M1263 905H1287" stroke="#5d6068" stroke-width="2.5"/><g transform="rotate(-90 1275 452.5)"><text x="1275" y="452.5" text-anchor="middle" fill="#5d6068" class="" style="stroke:#f4f3f0"><tspan x="1275" dy="0.34em" font-weight="700">9,05</tspan></text></g></g></g><g class="dim"><path d="M0 1310L580 1310" stroke="#5d6068" stroke-width="2.5" fill="none" /><path d="M0 1298V1322M580 1298V1322" stroke="#5d6068" stroke-width="2.5"/><text x="290" y="1310" text-anchor="middle" fill="#5d6068" class="" style="stroke:#f4f3f0"><tspan x="290" dy="0.34em" font-weight="700">5,80</tspan></text></g><g class="dim"><path d="M580 1310L865 1310" stroke="#5d6068" stroke-width="2.5" fill="none" /><path d="M580 1298V1322M865 1298V1322" stroke="#5d6068" stroke-width="2.5"/><text x="722.5" y="1310" text-anchor="middle" fill="#5d6068" class="" style="stroke:#f4f3f0"><tspan x="722.5" dy="0.34em" font-weight="700">2,85</tspan></text></g><g class="dim"><path d="M865 1310L1225 1310" stroke="#5d6068" stroke-width="2.5" fill="none" /><path d="M865 1298V1322M1225 1298V1322" stroke="#5d6068" stroke-width="2.5"/><text x="1045" y="1310" text-anchor="middle" fill="#5d6068" class="" style="stroke:#f4f3f0"><tspan x="1045" dy="0.34em" font-weight="700">3,60</tspan></text></g><text x="205" y="205" text-anchor="middle" fill="#171b22" class="mm" style="stroke:#ffffff"><tspan x="205" dy="-0.18em" class="mm-ad">Seçenek odası</tspan><tspan x="205" dy="1.15em" class="mm-say">13,5 m²</tspan></text><text x="476" y="205" text-anchor="middle" fill="#171b22" class="mm" style="stroke:#dcebec"><tspan x="476" dy="-0.18em" class="mm-ad">Banyo</tspan><tspan x="476" dy="1.15em" class="mm-say">4,3 m²</tspan></text><text x="674" y="250" text-anchor="middle" fill="#171b22" class="mm" style="stroke:#ffffff"><tspan x="674" dy="-0.18em" class="mm-ad">Kiler</tspan><tspan x="674" dy="1.15em" class="mm-say">2,4 m²</tspan></text><text x="848" y="232" text-anchor="middle" fill="#5d6068" class="mm mm-tek" style="stroke:#efece5"><tspan x="848" dy="0.34em" font-weight="600">Asansör</tspan></text><text x="700" y="372" text-anchor="middle" fill="#171b22" class="mm" style="stroke:#ffffff"><tspan x="700" dy="-0.18em" class="mm-ad">Hol</tspan><tspan x="700" dy="1.15em" class="mm-say">11,9 m²</tspan></text><text x="1118" y="372" text-anchor="middle" fill="#171b22" class="mm" style="stroke:#ffffff"><tspan x="1118" dy="-0.18em" class="mm-ad">Çamaşır</tspan><tspan x="1118" dy="1.15em" class="mm-say">2,1 m²</tspan></text><text x="385" y="745" text-anchor="middle" fill="#171b22" class="mm" style="stroke:#ffffff"><tspan x="385" dy="-0.18em" class="mm-ad">Aile odası</tspan><tspan x="385" dy="1.15em" class="mm-say">35,9 m²</tspan></text><text x="712" y="725" text-anchor="middle" fill="#171b22" class="mm" style="stroke:#efece5"><tspan x="712" dy="-0.18em" class="mm-ad">Teknik oda</tspan><tspan x="712" dy="1.15em" class="mm-say">7,2 m²</tspan></text><text x="1050" y="800" text-anchor="middle" fill="#171b22" class="mm" style="stroke:#ffffff"><tspan x="1050" dy="-0.18em" class="mm-ad">Çok amaçlı oda</tspan><tspan x="1050" dy="1.15em" class="mm-say">13,8 m²</tspan></text><text x="-78" y="972" text-anchor="middle" fill="#5d6068" class="mm mm-tek" style="stroke:#f4f3f0"><tspan x="-78" dy="0.34em" font-weight="600">Kuranglez</tspan></text><text x="1322" y="790" text-anchor="middle" fill="#5d6068" class="mm mm-tek" style="stroke:#f4f3f0"><tspan x="1322" dy="0.34em" font-weight="600">Kuranglez</tspan></text></svg></template>
 
 <div id="yuk" role="status"><span id="yy">Ev yükleniyor</span><b><i id="yb"></i></b></div>
-<script type="module" src="gez.js?s=20261228v17"></script>
+<script type="module" src="gez.js?s=20261229v18"></script>
 </body></html>
